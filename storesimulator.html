@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AZKO Store Simulator 3D</title>
+<style>
+:root{--bg:#081522;--panel:#102337;--panel2:#173149;--line:#29465d;--txt:#edf5fb;--muted:#9bb0c1;--accent:#55b8ff;--green:#45cf91}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px Inter,Arial,sans-serif}
+header{height:62px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0b1b2a;position:sticky;top:0;z-index:5}
+.brand{font-weight:800;letter-spacing:.5px}.brand span{color:var(--accent)}.sub{font-size:11px;color:var(--muted);margin-top:3px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;padding:14px;max-width:1600px;margin:auto}
+.stage,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stagehead{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.stagehead strong{font-size:15px}.hint{font-size:11px;color:var(--muted)}
+#view{height: min(72vh,690px);min-height:390px;position:relative;background:radial-gradient(ellipse at 50% 45%,#1a3a51,#0b1d2c 68%);touch-action:none}
+#view canvas{display:block;width:100%;height:100%}
+.overlay{position:absolute;left:12px;bottom:12px;background:#071522d9;border:1px solid #35536b;border-radius:9px;padding:8px 10px;color:#bfd0dc;font-size:11px;pointer-events:none}
+.side{display:flex;flex-direction:column;gap:14px}.panel{padding:15px}
+.panel h3{margin:0 0 12px;font-size:14px}.muted{color:var(--muted)}.selected{border:1px solid var(--accent);background:#12314a}
+.pallet-title{display:flex;justify-content:space-between;align-items:center}.pill{font-size:10px;border-radius:20px;padding:4px 8px;background:#193b54;color:#8bd0ff}
+.product{display:flex;gap:10px;align-items:center;margin:10px 0 14px}.thumb{width:58px;height:58px;border-radius:10px;background:#1d3b52;display:grid;place-items:center;font-size:25px}
+.product b{display:block;margin-bottom:4px}.product small{color:var(--muted)}
+label{display:block;font-size:11px;color:var(--muted);margin:12px 0 6px}select,input{width:100%;background:#091a29;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px}
+button{border:0;border-radius:8px;padding:10px 12px;background:var(--accent);color:#061522;font-weight:750;cursor:pointer;width:100%;margin-top:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#0a1b2a;border:1px solid var(--line);padding:10px;border-radius:9px}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{display:block;margin-top:6px;font-size:16px}
+.pallet-list{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.pallet-chip{border:1px solid var(--line);border-radius:8px;padding:8px 5px;text-align:center;font-size:11px;color:#c5d6e2;cursor:pointer}.pallet-chip.active{border-color:var(--accent);background:#153650;color:#fff}
+.note{font-size:11px;line-height:1.5;color:var(--muted);margin-top:10px}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:9px}.side{display:grid;grid-template-columns:1fr 1fr}#view{height:55vh;min-height:350px}}
+@media(max-width:560px){header{padding:0 12px}.side{display:flex}#view{height:52vh;min-height:320px}.hint{max-width:120px;text-align:right}}
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<header><div><div class="brand">AZKO <span>STORE SIMULATOR</span></div><div class="sub">3D Store Layout • Prototype</div></div><div class="pill">LAYOUT TETAP</div></header>
+<main>
+<section class="stage">
+ <div class="stagehead"><div><strong>Denah Toko 3D</strong><div class="hint">Pilih palet display untuk melihat dan mengatur produk</div></div><div class="hint">Drag: putar • Scroll/pinch: zoom</div></div>
+ <div id="view"><div class="overlay">Klik palet P01–P06 untuk memilih display</div></div>
+</section>
+<aside class="side">
+ <section class="panel">
+  <div class="pallet-title"><h3>Palet Terpilih</h3><span class="pill" id="palletCode">P01</span></div>
+  <div class="product"><div class="thumb" id="productIcon">🌀</div><div><b id="productName">Kipas Angin</b><small id="productArticle">Artikel: AZ-10001</small></div></div>
+  <div class="stats">
+   <div class="stat"><small>Unit terjual</small><b id="units">45</b></div>
+   <div class="stat"><small>Omzet</small><b id="revenue">Rp13,5 jt</b></div>
+   <div class="stat"><small>Rata-rata / hari</small><b id="daily">1,5 unit</b></div>
+   <div class="stat"><small>Sell-through</small><b id="sell">75%</b></div>
+  </div>
+  <label for="productSelect">Ganti produk pada palet ini</label>
+  <select id="productSelect"></select>
+  <button id="apply">Terapkan Produk</button>
+  <div class="note">Prototype menggunakan data contoh. Penggantian produk tersimpan sementara di browser sampai koneksi Google Sheets diaktifkan.</div>
+ </section>
+ <section class="panel">
+  <h3>Daftar Area Display</h3><div class="pallet-list" id="palletList"></div>
+  <div class="note">Posisi palet merupakan bagian dari template layout dan tidak dapat dipindahkan. Setiap palet mempunyai ID permanen.</div>
+ </section>
+ <section class="panel">
+  <h3>Performa Display</h3>
+  <div class="stats">
+   <div class="stat"><small>Palet terbaik</small><b id="best">P03</b></div>
+   <div class="stat"><small>Total palet</small><b>6</b></div>
+  </div>
+  <div class="note">Analisis final akan menghitung penjualan selama periode display, membandingkan baseline sebelum display, dan memberi ranking efektivitas antar-pal et.</div>
+ </section>
+</aside>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+const products=[
+ {id:'AZ-10001',name:'Kipas Angin',icon:'🌀',units:45,revenue:13500000,daily:1.5,sell:75},
+ {id:'AZ-10002',name:'Rice Cooker',icon:'🍚',units:28,revenue:8400000,daily:.93,sell:56},
+ {id:'AZ-10003',name:'Lampu LED',icon:'💡',units:92,revenue:4600000,daily:3.06,sell:82},
+ {id:'AZ-10004',name:'Bor Listrik',icon:'🛠️',units:12,revenue:7200000,daily:.4,sell:30},
+ {id:'AZ-10005',name:'Blender',icon:'🥤',units:21,revenue:6300000,daily:.7,sell:42},
+ {id:'AZ-10006',name:'Rak Serbaguna',icon:'🗄️',units:9,revenue:4500000,daily:.3,sell:18}
+];
+const pallets=[
+ {id:'P01',x:-4,z:-2.5,product:0},{id:'P02',x:0,z:-2.5,product:1},{id:'P03',x:4,z:-2.5,product:2},
+ {id:'P04',x:-4,z:2.1,product:3},{id:'P05',x:0,z:2.1,product:4},{id:'P06',x:4,z:2.1,product:5}
+];
+let selected='P01', meshes={};
+const host=document.getElementById('view');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b1d2c);
+const camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.1,100);camera.position.set(10,12,15);
+let renderer;
+try { renderer=new THREE.WebGLRenderer({antialias:true}); } catch (err) { host.innerHTML='<div style="padding:24px;color:#fff;font:14px Arial">Browser ini tidak dapat menjalankan WebGL. Coba buka halaman melalui Chrome terbaru dan pastikan akselerasi grafis aktif.</div>'; throw err; }
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,0);controls.enableDamping=true;controls.maxPolarAngle=Math.PI/2.05;controls.minDistance=8;controls.maxDistance=28;
+scene.add(new THREE.HemisphereLight(0xd9efff,0x26394a,2));
+const light=new THREE.DirectionalLight(0xffffff,2.4);light.position.set(-5,12,8);light.castShadow=true;scene.add(light);
+const mat=(color,roughness=.8)=>new THREE.MeshStandardMaterial({color,roughness});
+function cube(parent,x,y,z,w,h,d,material){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+const floor=cube(scene,0,-.18,0,14,.3,10,mat(0xcbd4d9));floor.receiveShadow=true;
+const wallmat=mat(0x8fa5b2);
+cube(scene,0,1.3,-5,14,2.6,.18,wallmat);cube(scene,-7,1.3,0,.18,2.6,10,wallmat);cube(scene,7,1.3,0,.18,2.6,10,wallmat);
+// Perimeter shelving and fixed gondolas
+for(let x=-5.5;x<=5.6;x+=2.2){cube(scene,x,.65,-4.55,1.7,1.3,.65,mat(0x47677b));cube(scene,x,1.35,-4.55,1.75,.08,.7,mat(0xd5e0e5))}
+for(let z=-2;z<=3.5;z+=2.4){cube(scene,-6.25,.7,z,.7,1.4,1.5,mat(0x47677b));cube(scene,6.25,.7,z,.7,1.4,1.5,mat(0x47677b))}
+const palletMat=mat(0x9a744b),boxMat=mat(0xd3a65f),edgeMat=mat(0x31566c);
+function makePallet(p){
+ const g=new THREE.Group();g.position.set(p.x,0,p.z);scene.add(g);
+ cube(g,0,.13,0,1.9,.22,1.5,palletMat);
+ for(let i=-1;i<=1;i++)cube(g,i*.55,.28,0,.12,.12,1.4,mat(0x694a32));
+ const boxes=[];
+ for(let i=0;i<4;i++){const b=cube(g,(i%2-.5)*.78,.65,Math.floor(i/2)*.55-.27,.72,.55,.48,boxMat);boxes.push(b)}
+ const top=cube(g,0,1.04,0,1.35,.12,1.12,mat(0x3c718e));
+ const ring=new THREE.Mesh(new THREE.BoxGeometry(2.02,1.75,1.62),new THREE.MeshBasicMaterial({color:0x55b8ff,wireframe:true,transparent:true,opacity:0,depthWrite:false}));ring.position.y=.88;g.add(ring);
+ const labelSprite=makeLabel(p.id);labelSprite.position.set(0,1.5,.83);g.add(labelSprite);
+ g.userData.pallet=p;g.userData.ring=ring;g.userData.boxes=boxes;g.userData.top=top;
+ meshes[p.id]=g;
+}
+function makeLabel(text){const c=document.createElement('canvas');c.width=256;c.height=96;const ctx=c.getContext('2d');ctx.fillStyle='#102c40';ctx.fillRect(0,0,256,96);ctx.fillStyle='#ffffff';ctx.font='bold 48px Arial';ctx.textAlign='center';ctx.fillText(text,128,64);const t=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t}));s.scale.set(1.2,.45,1);return s}
+pallets.forEach(makePallet);
+// checkout counter
+cube(scene,0,.55,4.25,3,.9,.9,mat(0x27485e));cube(scene,0,1.04,4.25,3.1,.12,1,mat(0x9ab0bd));
+// floor markings
+for(let z=-.2;z<1.2;z+=.35)cube(scene,0,.002,z,11,.012,.025,mat(0xaab8c0));
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+function selectPallet(id){selected=id;const p=pallets.find(v=>v.id===id);document.getElementById('palletCode').textContent=id;document.getElementById('productSelect').value=String(p.product);pallets.forEach(v=>{meshes[v.id].userData.ring.material.opacity=v.id===id?.85:0;});renderInfo();renderList()}
+function renderInfo(){const p=pallets.find(v=>v.id===selected),d=products[p.product];document.getElementById('productName').textContent=d.name;document.getElementById('productArticle').textContent='Artikel: '+d.id;document.getElementById('productIcon').textContent=d.icon;document.getElementById('units').textContent=d.units;document.getElementById('revenue').textContent='Rp'+(d.revenue/1e6).toFixed(1).replace('.',',')+' jt';document.getElementById('daily').textContent=d.daily+' unit';document.getElementById('sell').textContent=d.sell+'%';}
+function renderList(){document.getElementById('palletList').innerHTML=pallets.map(p=>`<div class="pallet-chip ${p.id===selected?'active':''}" data-id="${p.id}">${p.id}<br><span style="color:#8ea8ba">${products[p.product].name}</span></div>`).join('');document.querySelectorAll('.pallet-chip').forEach(el=>el.onclick=()=>selectPallet(el.dataset.id))}
+const select=document.getElementById('productSelect');select.innerHTML=products.map((p,i)=>`<option value="${i}">${p.id} — ${p.name}</option>`).join('');
+document.getElementById('apply').onclick=()=>{const p=pallets.find(v=>v.id===selected);p.product=Number(select.value);const g=meshes[selected];g.userData.boxes.forEach((b,i)=>b.material=mat([0xd3a65f,0x79a6ba,0x9cba8d,0xc49a76,0x8e9fc3,0xb8a47c][p.product]));g.userData.top.material=mat(0x3c718e);renderInfo();renderList();};
+renderer.domElement.addEventListener('pointerdown',e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(Object.values(meshes),true);if(hits.length){let o=hits[0].object;while(o&&!o.userData.pallet)o=o.parent;if(o?.userData.pallet)selectPallet(o.userData.pallet.id)}});
+function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}
+window.addEventListener('resize',resize);resize();selectPallet('P01');
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+
+// Integrasi Sheets akan diaktifkan setelah URL Web App dan struktur kolom dikonfirmasi.
+const SHEETS_WEB_APP_URL='';
+if(SHEETS_WEB_APP_URL){/* TODO: panggil endpoint Apps Script JSONP untuk katalog, layout dan sales */}
+</script>
+</body>
+</html>
