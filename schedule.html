@@ -418,9 +418,7 @@ button {
 
 <script>
 
-/* =====================================================
-   KONFIGURASI
-===================================================== */
+/* KONFIGURASI */
 
 const API_URL =
 'https://script.google.com/macros/s/AKfycbwvcHhWWcXeEnhNHc-DlyhF7iFj6PefKlLW0TRw65BbdqzwQBj7l3mjb7BArfzM0StP/exec';
@@ -439,9 +437,7 @@ let selectedSheet = '';
 let selectedDay = null;
 
 
-/* =====================================================
-   LOGO WHATSAPP SVG
-===================================================== */
+/* LOGO WHATSAPP */
 
 const WHATSAPP_ICON = `
 <svg viewBox="0 0 32 32"
@@ -452,9 +448,7 @@ const WHATSAPP_ICON = `
 `;
 
 
-/* =====================================================
-   JSONP REQUEST
-===================================================== */
+/* JSONP REQUEST */
 
 function jsonpRequest(params) {
   return new Promise((resolve, reject) => {
@@ -499,9 +493,7 @@ function jsonpRequest(params) {
 }
 
 
-/* =====================================================
-   NORMALISASI DATA
-===================================================== */
+/* NORMALISASI DATA */
 
 function normalizeText(value) {
   return String(value ?? '')
@@ -542,9 +534,7 @@ function escapeHtml(value) {
 }
 
 
-/* =====================================================
-   LOAD DATA USER UNTUK WHATSAPP
-===================================================== */
+/* LOAD USER */
 
 async function loadUsers() {
   try {
@@ -586,9 +576,7 @@ function findEmployeePhone(nik, name) {
 }
 
 
-/* =====================================================
-   LOAD DAFTAR BULAN
-===================================================== */
+/* LOAD BULAN */
 
 async function loadMonths() {
   const monthSelect = document.getElementById('monthSelect');
@@ -662,9 +650,7 @@ async function loadMonths() {
 }
 
 
-/* =====================================================
-   LOAD DATA SCHEDULE
-===================================================== */
+/* LOAD SCHEDULE */
 
 async function loadSchedule(resetDate = false) {
   const result = document.getElementById('result');
@@ -712,9 +698,7 @@ async function loadSchedule(resetDate = false) {
 }
 
 
-/* =====================================================
-   DETEKSI KOLOM TANGGAL
-===================================================== */
+/* DETEKSI TANGGAL */
 
 const MONTH_NAMES = [
   'januari', 'februari', 'maret', 'april',
@@ -766,9 +750,7 @@ function parseDateHeader(value) {
 }
 
 
-/* =====================================================
-   DETEKSI HEADER
-===================================================== */
+/* DETEKSI HEADER */
 
 function findHeaderInfo(data) {
   let headerRow = -1;
@@ -842,9 +824,7 @@ function findDateColumns(data, startRow) {
 }
 
 
-/* =====================================================
-   PILIH TANGGAL
-===================================================== */
+/* PILIH TANGGAL */
 
 function createDayOptions(resetDate) {
   const daySelect = document.getElementById('daySelect');
@@ -918,9 +898,7 @@ function createDayOptions(resetDate) {
 }
 
 
-/* =====================================================
-   AMBIL DATA KARYAWAN
-===================================================== */
+/* AMBIL DATA KARYAWAN */
 
 function getEmployeesForSelectedDay() {
   const header = findHeaderInfo(scheduleData);
@@ -980,9 +958,7 @@ function getEmployeesForSelectedDay() {
 }
 
 
-/* =====================================================
-   RENDER TANGGAL
-===================================================== */
+/* RENDER TANGGAL */
 
 function renderSelectedDate() {
   const dateTitle = document.getElementById('dateTitle');
@@ -1015,8 +991,9 @@ function renderSelectedDate() {
     year = date.getFullYear();
   }
 
+  // Judul tanggal tanpa tulisan "SCHEDULE -"
   dateTitle.textContent =
-    'SCHEDULE - ' + selectedDay + ' ' +
+    selectedDay + ' ' +
     monthName + (year ? ' ' + year : '');
 
   try {
@@ -1029,9 +1006,7 @@ function renderSelectedDate() {
 }
 
 
-/* =====================================================
-   RENDER KARTU SHIFT DAN TOMBOL WHATSAPP
-===================================================== */
+/* RENDER KARTU SHIFT */
 
 function renderShiftCards(employees) {
   const result = document.getElementById('result');
@@ -1050,7 +1025,6 @@ function renderShiftCards(employees) {
              style="background:${shift.color}"></div>
 
         <div class="shift-header">
-
           <div class="shift-name"
                style="color:${shift.color}">
             ${shift.name}
@@ -1061,7 +1035,6 @@ function renderShiftCards(employees) {
                       color:${shift.color}">
             ${list.length} Karyawan
           </div>
-
         </div>
 
         <div class="shift-content">
@@ -1095,7 +1068,6 @@ function renderShiftCards(employees) {
           <div class="employee">
 
             <div class="employee-info">
-
               <div class="employee-name">
                 ${escapeHtml(employee.name)}
               </div>
@@ -1103,7 +1075,6 @@ function renderShiftCards(employees) {
               <div class="employee-nik">
                 NIK: ${escapeHtml(employee.nik || '-')}
               </div>
-
             </div>
 
             ${
@@ -1138,9 +1109,7 @@ function renderShiftCards(employees) {
 }
 
 
-/* =====================================================
-   REFRESH MANUAL
-===================================================== */
+/* REFRESH MANUAL */
 
 async function refreshData() {
   const status = document.getElementById('status');
@@ -1152,9 +1121,7 @@ async function refreshData() {
 }
 
 
-/* =====================================================
-   TAMPILKAN ERROR
-===================================================== */
+/* TAMPILKAN ERROR */
 
 function showError(message) {
   document.getElementById('result').innerHTML = `
@@ -1166,9 +1133,7 @@ function showError(message) {
 }
 
 
-/* =====================================================
-   START PROGRAM
-===================================================== */
+/* START PROGRAM */
 
 async function startProgram() {
   await loadUsers();
