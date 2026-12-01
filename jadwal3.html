@@ -198,9 +198,10 @@ button {
   flex: 1;
 }
 
+/* NAMA DAN DEPT */
 .employee-name-line {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   flex-wrap: wrap;
   gap: 4px 7px;
   min-width: 0;
@@ -1060,6 +1061,7 @@ function getEmployeesForSelectedDay() {
   return employees;
 }
 
+
 /* RENDER TANGGAL */
 
 function renderSelectedDate() {
@@ -1093,7 +1095,6 @@ function renderSelectedDate() {
     year = date.getFullYear();
   }
 
-  // Judul tanggal tanpa tulisan "SCHEDULE -"
   dateTitle.textContent =
     selectedDay + ' ' +
     monthName + (year ? ' ' + year : '');
@@ -1176,10 +1177,10 @@ function renderShiftCards(employees) {
 
             <div class="employee-info">
               <div class="employee-name-line">
-                ${dept ? `<span class="employee-dept">${escapeHtml(dept)}</span>` : ''}
                 <span class="employee-name">
                   ${escapeHtml(employee.name)}
                 </span>
+                ${dept ? `<span class="employee-dept">${escapeHtml(dept)}</span>` : ''}
               </div>
 
               <div class="employee-nik">
