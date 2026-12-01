@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jadwal Bulanan</title>
+
+<style>
+:root {
+  --bg: #071525;
+  --panel: #102b46;
+  --panel2: #163957;
+  --text: #ffffff;
+  --muted: #a9c1d8;
+  --accent: #42d9a0;
+  --border: rgba(255,255,255,0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 24px 20px;
+  background: linear-gradient(135deg, #102b46, #071525);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+select,
+button {
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+select {
+  min-width: 190px;
+  cursor: pointer;
+}
+
+button {
+  background: var(--accent);
+  color: #06261b;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+main {
+  max-width: 1400px;
+  margin: auto;
+  padding: 24px 20px;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.month-title {
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.table-container {
+  width: 100%;
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  max-height: calc(100vh - 190px);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+thead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+th {
+  background: #1a4568;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  font-size: 14px;
+  color: #e8f2fb;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+  background: rgba(255,255,255,0.035);
+}
+
+tbody tr:hover {
+  background: rgba(66,217,160,0.10);
+}
+
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+}
+
+.loading {
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--muted);
+}
+
+.error {
+  color: #ff8b8b;
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 20px;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 18px 14px;
+  }
+
+  .brand {
+    font-size: 23px;
+  }
+
+  main {
+    padding: 16px 12px;
+  }
+
+  .controls {
+    width: 100%;
+  }
+
+  select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .month-title {
+    font-size: 20px;
+  }
+
+  th,
+  td {
+    padding: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+
+    <div>
+      <div class="brand">JADWAL BULANAN</div>
+      <div class="subtitle">Informasi jadwal dari Google Spreadsheet</div>
+    </div>
+
+    <div class="controls">
+      <select id="monthSelect">
+        <option value="">Memuat bulan...</option>
+      </select>
+
+      <button id="refreshBtn" onclick="refreshData()">
+        ↻ Muat Ulang
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+  <div class="info">
+    <div class="month-title" id="monthTitle">Jadwal</div>
+    <div class="status" id="statusText">Menghubungkan...</div>
+  </div>
+
+  <div class="table-container" id="tableContainer">
+    <div class="loading">Memuat data jadwal...</div>
+  </div>
+
+</main>
+
+<div class="footer">
+  Jadwal diperbarui langsung dari Google Spreadsheet
+</div>
+
+<script>
+const API_URL = 'https://script.google.com/macros/s/AKfycbwvcHhWWcXeEnhNHc-DlyhF7iFj6PefKlLW0TRw65BbdqzwQBj7l3mjb7BArfzM0StP/exec';
+
+let currentSheet = '';
+let callbackCounter = 0;
+
+// Memanggil Apps Script menggunakan JSONP
+function callApi(params, callback) {
+  const callbackName =
+    'scheduleCallback_' + Date.now() + '_' + (++callbackCounter);
+
+  const script = document.createElement('script');
+
+  const query = new URLSearchParams({
+    ...params,
+    callback: callbackName,
+    _: Date.now()
+  });
+
+  script.src = API_URL + '?' + query.toString();
+
+  let finished = false;
+
+  function cleanup() {
+    if (script.parentNode) {
+      script.parentNode.removeChild(script);
+    }
+
+    try {
+      delete window[callbackName];
+    } catch (e) {
+      window[callbackName] = undefined;
+    }
+  }
+
+  window[callbackName] = function(data) {
+    if (finished) return;
+    finished = true;
+    cleanup();
+    callback(null, data);
+  };
+
+  script.onerror = function() {
+    if (finished) return;
+    finished = true;
+    cleanup();
+    callback(new Error('Gagal menghubungkan ke Google Apps Script.'));
+  };
+
+  document.body.appendChild(script);
+}
+
+// Memuat daftar bulan dari nama sheet
+function loadMonths() {
+  setStatus('Memuat daftar bulan...');
+
+  callApi(
+    { action: 'months' },
+    function(error, data) {
+      if (error) {
+        showError(error.message);
+        return;
+      }
+
+      if (data && data.error) {
+        showError(data.message);
+        return;
+      }
+
+      if (!Array.isArray(data) || data.length === 0) {
+        showError('Tidak ditemukan sheet dengan format BULAN TAHUN.');
+        return;
+      }
+
+      const select = document.getElementById('monthSelect');
+      select.innerHTML = '';
+
+      data.forEach(function(item) {
+        const option = document.createElement('option');
+        option.value = item.name;
+        option.textContent = item.month + ' ' + item.year;
+        select.appendChild(option);
+      });
+
+      // Pilih bulan sekarang jika tersedia
+      const now = new Date();
+      const currentMonth = now.getMonth();
+      const currentYear = now.getFullYear();
+
+      const current = data.find(function(item) {
+        return item.monthIndex === currentMonth &&
+               item.year === currentYear;
+      });
+
+      // Jika bulan sekarang tidak tersedia, pilih bulan terbaru
+      const selected = current || data[data.length - 1];
+
+      select.value = selected.name;
+      currentSheet = selected.name;
+
+      loadSchedule(currentSheet);
+    }
+  );
+}
+
+// Memuat jadwal berdasarkan sheet yang dipilih
+function loadSchedule(sheetName) {
+  if (!sheetName) return;
+
+  currentSheet = sheetName;
+
+  document.getElementById('monthTitle').textContent = sheetName;
+  document.getElementById('tableContainer').innerHTML =
+    '<div class="loading">Memuat jadwal...</div>';
+
+  setStatus('Mengambil data...');
+
+  callApi(
+    {
+      action: 'schedule',
+      sheet: sheetName
+    },
+    function(error, data) {
+      if (error) {
+        showError(error.message);
+        return;
+      }
+
+      if (data && data.error) {
+        showError(data.message);
+        return;
+      }
+
+      if (!data || !Array.isArray(data.values)) {
+        showError('Format data tidak sesuai.');
+        return;
+      }
+
+      renderTable(data.values);
+      setStatus('Berhasil dimuat • ' + new Date().toLocaleTimeString('id-ID'));
+    }
+  );
+}
+
+// Membuat tabel dari data spreadsheet
+function renderTable(values) {
+  const container = document.getElementById('tableContainer');
+
+  if (!values || values.length === 0) {
+    container.innerHTML =
+      '<div class="empty">Belum ada data jadwal.</div>';
+    return;
+  }
+
+  const headers = values[0];
+  const rows = values.slice(1);
+
+  const table = document.createElement('table');
+  const thead = document.createElement('thead');
+  const headerRow = document.createElement('tr');
+
+  headers.forEach(function(header) {
+    const th = document.createElement('th');
+    th.textContent = header;
+    headerRow.appendChild(th);
+  });
+
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
+
+  const tbody = document.createElement('tbody');
+
+  rows.forEach(function(row) {
+    // Abaikan baris yang seluruh selnya kosong
+    if (row.every(function(cell) {
+      return cell === '';
+    })) {
+      return;
+    }
+
+    const tr = document.createElement('tr');
+
+    headers.forEach(function(header, index) {
+      const td = document.createElement('td');
+      td.textContent = row[index] !== undefined ? row[index] : '';
+      tr.appendChild(td);
+    });
+
+    tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+
+  container.innerHTML = '';
+  container.appendChild(table);
+
+  if (tbody.children.length === 0) {
+    container.innerHTML =
+      '<div class="empty">Belum ada data jadwal.</div>';
+  }
+}
+
+// Status tampilan
+function setStatus(message) {
+  document.getElementById('statusText').textContent = message;
+}
+
+function showError(message) {
+  document.getElementById('statusText').textContent = 'Terjadi kesalahan';
+
+  document.getElementById('tableContainer').innerHTML =
+    '<div class="empty error">' + escapeHTML(message) + '</div>';
+}
+
+function escapeHTML(text) {
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+// Event pilihan bulan
+document.getElementById('monthSelect').addEventListener('change', function() {
+  loadSchedule(this.value);
+});
+
+// Tombol refresh
+function refreshData() {
+  const button = document.getElementById('refreshBtn');
+  button.textContent = 'Memuat...';
+  button.disabled = true;
+
+  loadMonths();
+
+  setTimeout(function() {
+    button.textContent = '↻ Muat Ulang';
+    button.disabled = false;
+  }, 2500);
+}
+
+// Mulai aplikasi
+loadMonths();
+
+// Refresh otomatis setiap 2 menit
+setInterval(function() {
+  if (currentSheet) {
+    loadSchedule(currentSheet);
+  }
+}, 120000);
+</script>
+
+</body>
+</html>
