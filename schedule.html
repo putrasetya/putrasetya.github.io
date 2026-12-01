@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -13,28 +12,38 @@
   --blue: #2563eb;
   --red: #dc2626;
   --purple: #9333ea;
+
+  --header-height: 100px;
+  --footer-height: 85px;
 }
 
 * {
   box-sizing: border-box;
 }
 
-body {
+html, body {
   margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
   font-family: Arial, Helvetica, sans-serif;
   color: #202124;
   background:
     radial-gradient(circle at top left, #eef5ff 0, transparent 35%),
     #f7f8fa;
-  min-height: 100vh;
-  padding-bottom: 105px;
 }
 
-/* HEADER */
+/* HEADER ATAS - LOCK */
 .header {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: var(--header-height);
   background: linear-gradient(115deg, #050505, #171717 65%, #292929);
   color: white;
-  padding: 22px 20px;
+  padding: 18px 20px;
   box-shadow: 0 4px 18px rgba(0,0,0,.16);
 }
 
@@ -104,7 +113,30 @@ button {
   cursor: wait;
 }
 
-/* MAIN */
+/* AREA SCROLL UTAMA */
+.main-scroll {
+  position: fixed;
+  top: var(--header-height);
+  bottom: var(--footer-height);
+  left: 0;
+  right: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #aaa transparent;
+}
+
+.main-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.main-scroll::-webkit-scrollbar-thumb {
+  background: #bdbdbd;
+  border-radius: 10px;
+}
+
 .container {
   max-width: 1250px;
   margin: 25px auto;
@@ -198,7 +230,6 @@ button {
   flex: 1;
 }
 
-/* NAMA DAN DEPT */
 .employee-name-line {
   display: flex;
   align-items: center;
@@ -236,7 +267,7 @@ button {
   margin-top: 3px;
 }
 
-/* WHATSAPP BUTTON */
+/* WHATSAPP */
 .wa-btn {
   flex: 0 0 36px;
   width: 36px;
@@ -299,18 +330,23 @@ button {
   line-height: 1.5;
 }
 
-/* FOOTER */
+/* FOOTER BAWAH - LOCK */
 .footer {
   position: fixed;
-  z-index: 10;
+  z-index: 1001;
   bottom: 0;
   left: 0;
   width: 100%;
+  height: var(--footer-height);
   background: linear-gradient(115deg, #050505, #171717 65%, #292929);
   color: white;
-  padding: 13px 18px;
+  padding: 12px 18px;
   text-align: center;
   box-shadow: 0 -4px 18px rgba(0,0,0,.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
 
 .footer-area {
@@ -340,37 +376,48 @@ button {
 }
 
 @media (max-width: 600px) {
+  :root {
+    --header-height: 145px;
+    --footer-height: 78px;
+  }
+
   .header {
-    padding: 17px 14px;
+    padding: 14px 14px;
   }
 
   .header-inner {
-    gap: 15px;
+    gap: 12px;
   }
 
   .brand-title {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .brand-subtitle {
-    font-size: 11px;
+    font-size: 10px;
   }
 
   .header-controls {
     width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 7px;
   }
 
   .header-controls select {
-    flex: 1;
+    width: 100%;
     min-width: 0;
+    padding: 10px 7px;
+    font-size: 12px;
   }
 
   .refresh-btn {
-    flex: 0 0 auto;
+    padding: 10px 11px;
+    font-size: 12px;
   }
 
   .container {
-    margin: 17px auto;
+    margin: 15px auto;
     padding: 0 12px;
   }
 
@@ -379,12 +426,68 @@ button {
     gap: 12px;
   }
 
+  .date-card {
+    padding: 15px;
+    margin-bottom: 14px;
+  }
+
   .date-title {
     font-size: 18px;
   }
 
   .shift-card {
     min-height: auto;
+  }
+
+  .footer {
+    padding: 9px 12px;
+  }
+
+  .footer-area {
+    font-size: 14px;
+  }
+
+  .footer-store {
+    font-size: 10px;
+  }
+
+  .footer-note {
+    font-size: 9px;
+  }
+}
+
+/* LAYAR PENDEK */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --header-height: 90px;
+    --footer-height: 65px;
+  }
+
+  .header {
+    padding: 8px 15px;
+  }
+
+  .brand-title {
+    font-size: 18px;
+  }
+
+  .brand-subtitle {
+    font-size: 9px;
+    margin-top: 3px;
+  }
+
+  .footer {
+    padding: 5px;
+  }
+
+  .footer-area {
+    font-size: 12px;
+  }
+
+  .footer-store,
+  .footer-note {
+    font-size: 9px;
+    margin-top: 2px;
   }
 }
 </style>
@@ -419,19 +522,29 @@ button {
   </div>
 </header>
 
-<main class="container">
+<!-- HANYA BAGIAN INI YANG BISA SCROLL -->
+<div class="main-scroll" id="mainScroll">
 
-  <section class="date-card">
-    <div class="date-title" id="dateTitle">Memuat schedule...</div>
-    <div class="status" id="status">Menghubungkan...</div>
-  </section>
+  <main class="container">
 
-  <div id="result">
-    <div class="loading">Mengambil data schedule...</div>
-  </div>
+    <section class="date-card">
+      <div class="date-title" id="dateTitle">
+        Memuat schedule...
+      </div>
+      <div class="status" id="status">
+        Menghubungkan...
+      </div>
+    </section>
 
-</main>
+    <div id="result">
+      <div class="loading">Mengambil data schedule...</div>
+    </div>
 
+  </main>
+
+</div>
+
+<!-- FOOTER TERKUNCI -->
 <footer class="footer">
   <div class="footer-area">AREA 9</div>
   <div class="footer-store">AZKO CITIMALL TUBAN</div>
@@ -448,9 +561,9 @@ const API_URL =
 'https://script.google.com/macros/s/AKfycbwvcHhWWcXeEnhNHc-DlyhF7iFj6PefKlLW0TRw65BbdqzwQBj7l3mjb7BArfzM0StP/exec';
 
 const SHIFT_CONFIG = [
-  { code: 'P',  name: 'PAGI', color: '#16a34a', light: '#dcfce7' },
-  { code: 'X',  name: 'SIANG', color: '#2563eb', light: '#dbeafe' },
-  { code: 'O',  name: 'OFF', color: '#dc2626', light: '#fee2e2' },
+  { code: 'P', name: 'PAGI', color: '#16a34a', light: '#dcfce7' },
+  { code: 'X', name: 'SIANG', color: '#2563eb', light: '#dbeafe' },
+  { code: 'O', name: 'OFF', color: '#dc2626', light: '#fee2e2' },
   { code: 'AL', name: 'CUTI', color: '#9333ea', light: '#f3e8ff' }
 ];
 
@@ -459,7 +572,6 @@ let scheduleData = [];
 let usersData = [];
 let selectedSheet = '';
 let selectedDay = null;
-
 
 /* LOGO WHATSAPP */
 
@@ -470,7 +582,6 @@ const WHATSAPP_ICON = `
   <path d="M16.04 2.67C8.73 2.67 2.78 8.58 2.78 15.86c0 2.31.61 4.57 1.78 6.56L2.67 29.33l7.1-1.86a13.4 13.4 0 0 0 6.27 1.55h.01c7.31 0 13.26-5.91 13.26-13.19 0-3.53-1.38-6.85-3.89-9.35a13.2 13.2 0 0 0-9.38-3.81zm0 24.12h-.01a11.1 11.1 0 0 1-5.65-1.54l-.4-.24-4.21 1.1 1.12-4.09-.26-.42a10.94 10.94 0 0 1-1.68-5.74c0-6.1 4.99-11.06 11.12-11.06 2.97 0 5.76 1.15 7.86 3.25a10.95 10.95 0 0 1 3.26 7.82c0 6.1-4.99 11.06-11.15 11.06zm6.1-8.28c-.33-.16-1.96-.96-2.26-1.07-.3-.11-.52-.16-.74.16-.22.32-.85 1.07-1.04 1.29-.19.22-.38.24-.71.08-.33-.16-1.39-.51-2.65-1.62-.98-.87-1.64-1.94-1.83-2.27-.19-.32-.02-.5.14-.66.15-.15.33-.38.49-.57.16-.19.22-.32.33-.54.11-.22.05-.4-.03-.56-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.11-1.14 2.7s1.17 3.13 1.33 3.35c.16.22 2.29 3.48 5.55 4.88.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.96-.8 2.24-1.56.27-.76.27-1.4.19-1.54-.08-.13-.3-.22-.63-.38z"/>
 </svg>
 `;
-
 
 /* JSONP REQUEST */
 
@@ -516,7 +627,6 @@ function jsonpRequest(params) {
   });
 }
 
-
 /* NORMALISASI DATA */
 
 function normalizeText(value) {
@@ -557,7 +667,6 @@ function escapeHtml(value) {
   })[char]);
 }
 
-
 /* LOAD USER */
 
 async function loadUsers() {
@@ -566,11 +675,9 @@ async function loadUsers() {
       action: 'users'
     });
 
-    if (response && Array.isArray(response.users)) {
-      usersData = response.users;
-    } else {
-      usersData = [];
-    }
+    usersData = response && Array.isArray(response.users)
+      ? response.users
+      : [];
 
   } catch (error) {
     console.warn('Data USER tidak berhasil dimuat:', error);
@@ -620,7 +727,6 @@ function findEmployeeDept(nik, name) {
   return String(user?.dept || user?.department || '').trim();
 }
 
-
 /* LOAD BULAN */
 
 async function loadMonths() {
@@ -654,10 +760,10 @@ async function loadMonths() {
 
     const now = new Date();
 
-    let currentIndex = months.findIndex(item => {
-      return Number(item.monthIndex) === now.getMonth() &&
-             Number(item.year) === now.getFullYear();
-    });
+    let currentIndex = months.findIndex(item =>
+      Number(item.monthIndex) === now.getMonth() &&
+      Number(item.year) === now.getFullYear()
+    );
 
     if (currentIndex < 0) {
       const currentMonthName = normalizeText(
@@ -693,7 +799,6 @@ async function loadMonths() {
     showError(error.message);
   }
 }
-
 
 /* LOAD SCHEDULE */
 
@@ -740,7 +845,6 @@ async function loadSchedule(resetDate = false) {
     refreshBtn.disabled = false;
   }
 }
-
 
 /* DETEKSI TANGGAL */
 
@@ -792,7 +896,6 @@ function parseDateHeader(value) {
 
   return null;
 }
-
 
 /* DETEKSI HEADER */
 
@@ -879,7 +982,6 @@ function findDateColumns(data, startRow) {
   return { columns: bestColumns };
 }
 
-
 /* PILIH TANGGAL */
 
 function createDayOptions(resetDate) {
@@ -926,9 +1028,7 @@ function createDayOptions(resetDate) {
       Number(monthItem.monthIndex) === now.getMonth() &&
       Number(monthItem.year) === now.getFullYear();
 
-    if (!isCurrentMonth) {
-      targetDay = 1;
-    }
+    if (!isCurrentMonth) targetDay = 1;
 
     if (!availableDays.includes(targetDay)) {
       targetDay = availableDays[0];
@@ -950,11 +1050,13 @@ function createDayOptions(resetDate) {
   daySelect.onchange = function() {
     selectedDay = Number(this.value);
     renderSelectedDate();
+
+    // Kembali ke bagian atas saat tanggal diganti
+    document.getElementById('mainScroll').scrollTop = 0;
   };
 }
 
-
-/* AMBIL DATA KARYAWAN - DUKUNG MERGED CELL DEPT */
+/* AMBIL DATA KARYAWAN */
 
 function cleanCell(value) {
   if (value === null || value === undefined) return '';
@@ -981,6 +1083,7 @@ function getEmployeesForSelectedDay() {
   }
 
   const dateInfo = findDateColumns(scheduleData, header.headerRow);
+
   const dateColumn = dateInfo.columns.find(item =>
     item.day === Number(selectedDay)
   );
@@ -989,9 +1092,6 @@ function getEmployeesForSelectedDay() {
 
   const employees = [];
 
-  // Google Sheets hanya mengirim isi sel pertama pada area merge.
-  // Karena kolom DEPT dapat di-merge vertikal melewati beberapa nama,
-  // nilai DEPT terakhir harus tetap dipakai sampai ada DEPT baru.
   let lastNik = '';
   let lastName = '';
   let lastDept = '';
@@ -1015,17 +1115,10 @@ function getEmployeesForSelectedDay() {
 
     const shift = cleanCell(row[dateColumn.col]).toUpperCase();
 
-    // Simpan DEPT setiap kali menemukan nilai baru.
-    // Jangan kosongkan saat baris nama berikutnya berada di dalam
-    // rentang merged cell DEPT yang sama.
     if (rawDept) lastDept = rawDept;
-
-    // NIK dan nama juga bisa berupa merged cell, jadi simpan nilai terakhir.
     if (rawNik) lastNik = rawNik;
     if (rawName) lastName = rawName;
 
-    // Baris pemisah kosong mengakhiri konteks merge sebelumnya,
-    // agar DEPT tidak terbawa ke kelompok karyawan berikutnya.
     if (!rawNik && !rawName && !rawDept && !shift) {
       lastNik = '';
       lastName = '';
@@ -1033,8 +1126,6 @@ function getEmployeesForSelectedDay() {
       continue;
     }
 
-    // Hanya tampilkan karyawan yang memiliki kode shift valid
-    // pada tanggal yang sedang dipilih.
     if (!isValidShift(shift)) continue;
 
     const nik = rawNik || lastNik;
@@ -1043,7 +1134,6 @@ function getEmployeesForSelectedDay() {
 
     if (!name) continue;
 
-    // Hindari duplikasi jika satu identitas terbaca lebih dari sekali.
     const identityKey = normalizeNik(nik) || normalizeText(name);
     const uniqueKey = identityKey + '|' + shift;
 
@@ -1060,7 +1150,6 @@ function getEmployeesForSelectedDay() {
 
   return employees;
 }
-
 
 /* RENDER TANGGAL */
 
@@ -1107,7 +1196,6 @@ function renderSelectedDate() {
     showError(error.message);
   }
 }
-
 
 /* RENDER KARTU SHIFT */
 
@@ -1219,7 +1307,6 @@ function renderShiftCards(employees) {
   result.innerHTML = html;
 }
 
-
 /* REFRESH MANUAL */
 
 async function refreshData() {
@@ -1231,7 +1318,6 @@ async function refreshData() {
   await loadSchedule(false);
 }
 
-
 /* TAMPILKAN ERROR */
 
 function showError(message) {
@@ -1242,7 +1328,6 @@ function showError(message) {
     </div>
   `;
 }
-
 
 /* START PROGRAM */
 
