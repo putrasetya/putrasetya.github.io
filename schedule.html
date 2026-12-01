@@ -524,6 +524,80 @@ button {
     margin-top: 2px;
   }
 }
+
+
+/* PERBAIKAN DROPDOWN HEADER MOBILE */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  width: 100%;
+  min-width: 0;
+}
+
+#monthSelect {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
+  padding: 9px 22px 9px 7px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+#daySelect {
+  flex: 0 0 90px;
+  width: 90px;
+  min-width: 90px;
+  box-sizing: border-box;
+  padding: 9px 20px 9px 7px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.refresh-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .header-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 90px 42px;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #monthSelect {
+    width: 100%;
+    min-width: 0;
+    font-size: 12px;
+    padding: 9px 20px 9px 6px;
+  }
+
+  #daySelect {
+    width: 90px;
+    min-width: 90px;
+    font-size: 12px;
+    padding: 9px 18px 9px 6px;
+  }
+
+  .refresh-btn {
+    width: 42px;
+    min-width: 42px;
+    padding: 9px 5px;
+    font-size: 0;
+  }
+
+  .refresh-btn::after {
+    content: "↻";
+    font-size: 19px;
+  }
+}
+
 </style>
 </head>
 
