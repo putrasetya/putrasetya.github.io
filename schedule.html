@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jadwal Karyawan</title>
+<title>SCHEDULE KARYAWAN - AZKO CITIMALL TUBAN</title>
 
 <style>
 :root {
@@ -15,10 +16,13 @@
   --green:#31d69a;
   --blue:#42a5f5;
   --red:#ff7777;
+  --purple:#c9a7ff;
   --border:rgba(255,255,255,.12);
 }
 
-* { box-sizing:border-box; }
+* {
+  box-sizing:border-box;
+}
 
 body {
   margin:0;
@@ -26,10 +30,13 @@ body {
   color:var(--text);
   font-family:Arial,Helvetica,sans-serif;
   min-height:100vh;
-  padding-bottom:92px;
+  padding-bottom:112px;
 }
 
-/* HEADER ATAS TERKUNCI */
+/* =====================================
+   HEADER ATAS TERKUNCI
+===================================== */
+
 header {
   position:sticky;
   top:0;
@@ -97,6 +104,10 @@ button:disabled {
   opacity:.5;
 }
 
+/* =====================================
+   KONTEN
+===================================== */
+
 main {
   padding:25px 20px;
 }
@@ -120,7 +131,10 @@ main {
   font-size:13px;
 }
 
-/* EMPAT KOLOM JADWAL */
+/* =====================================
+   KARTU SHIFT
+===================================== */
+
 .shift-grid {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -162,7 +176,7 @@ main {
 
 .cuti .shift-header {
   background:rgba(186,135,255,.16);
-  color:#c9a7ff;
+  color:var(--purple);
 }
 
 .count {
@@ -171,6 +185,10 @@ main {
   border-radius:20px;
   font-size:13px;
 }
+
+/* =====================================
+   TABEL KARYAWAN
+===================================== */
 
 .employee-table {
   padding:0 15px 10px;
@@ -228,42 +246,14 @@ main {
   border-radius:12px;
 }
 
-.error { color:var(--red); }
-
-.note {
-  margin-top:24px;
-  color:var(--muted);
-  font-size:12px;
-  text-align:center;
+.error {
+  color:var(--red);
 }
 
-.legend {
-  display:flex;
-  justify-content:center;
-  gap:18px;
-  flex-wrap:wrap;
-  margin-top:14px;
-}
+/* =====================================
+   FOOTER BAWAH TERKUNCI
+===================================== */
 
-.legend span {
-  display:flex;
-  align-items:center;
-  gap:6px;
-}
-
-.dot {
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  display:inline-block;
-}
-
-.dot.p { background:var(--green); }
-.dot.x { background:var(--blue); }
-.dot.o { background:var(--red); }
-.dot.al { background:#c9a7ff; }
-
-/* FOOTER BAWAH TERKUNCI */
 .page-footer {
   position:fixed;
   left:0;
@@ -275,47 +265,93 @@ main {
   border-top:1px solid var(--border);
   box-shadow:0 -5px 18px rgba(0,0,0,.22);
   backdrop-filter:blur(10px);
+  text-align:center;
 }
 
-.page-footer .note {
-  margin:0;
-  font-size:12px;
+.footer-brand {
+  color:var(--green);
+  font-size:16px;
+  font-weight:900;
+  letter-spacing:1.5px;
 }
 
-.page-footer .legend {
-  margin-top:8px;
-  gap:14px;
+.footer-store {
+  color:#fff;
+  font-size:13px;
+  font-weight:900;
+  margin-top:3px;
+  letter-spacing:.6px;
 }
 
-/* RESPONSIVE */
-@media(max-width:900px) {
+.footer-message {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media(max-width:1100px) {
   .shift-grid {
-    grid-template-columns:1fr;
+    grid-template-columns:repeat(2,minmax(0,1fr));
   }
 }
 
 @media(max-width:600px) {
-  header { padding:18px 14px; }
-  .brand { font-size:23px; }
-  main { padding:18px 12px; }
-  .controls { width:100%; }
-  select { flex:1; min-width:0; }
-  .date-title { font-size:22px; }
+  header {
+    padding:18px 14px;
+  }
+
+  .brand {
+    font-size:23px;
+  }
+
+  main {
+    padding:18px 12px;
+  }
+
+  .controls {
+    width:100%;
+  }
+
+  select {
+    flex:1;
+    min-width:0;
+  }
+
+  .date-title {
+    font-size:22px;
+  }
+
+  .shift-grid {
+    grid-template-columns:1fr;
+  }
+
+  .page-footer {
+    padding:11px 10px calc(11px + env(safe-area-inset-bottom));
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- HEADER ATAS -->
+<!-- =====================================
+     HEADER ATAS
+===================================== -->
+
 <header>
   <div class="header-inner">
+
     <div>
-      <div class="brand">JADWAL KARYAWAN</div>
-      <div class="subtitle">Informasi jadwal kerja karyawan</div>
+      <div class="brand">SCHEDULE KARYAWAN</div>
+      <div class="subtitle">Pilih tanggal</div>
     </div>
 
     <div class="controls">
+
       <select id="monthSelect">
         <option value="">Memuat bulan...</option>
       </select>
@@ -325,13 +361,21 @@ main {
       <button id="refreshBtn" onclick="refreshData()">
         ↻ Refresh
       </button>
+
     </div>
+
   </div>
 </header>
 
-<!-- KONTEN UTAMA -->
+
+<!-- =====================================
+     KONTEN UTAMA
+===================================== -->
+
 <main>
+
   <div class="date-heading">
+
     <div class="date-title" id="dateTitle">
       Memuat jadwal...
     </div>
@@ -339,25 +383,38 @@ main {
     <div class="status" id="status">
       Menghubungkan...
     </div>
+
   </div>
 
   <div id="result">
-    <div class="loading">Mengambil data jadwal...</div>
-  </div>
-</main>
-
-<!-- FOOTER BAWAH -->
-<footer class="page-footer">
-  <div class="note">
-    Keterangan kode jadwal
-    <div class="legend">
-      <span><i class="dot p"></i> P = Pagi</span>
-      <span><i class="dot x"></i> X = Siang</span>
-      <span><i class="dot o"></i> O = Off</span>
-      <span><i class="dot al"></i> AL = Cuti</span>
+    <div class="loading">
+      Mengambil data jadwal...
     </div>
   </div>
+
+</main>
+
+
+<!-- =====================================
+     FOOTER BAWAH
+===================================== -->
+
+<footer class="page-footer">
+
+  <div class="footer-brand">
+    AREA 9
+  </div>
+
+  <div class="footer-store">
+    AZKO CITIMALL TUBAN
+  </div>
+
+  <div class="footer-message">
+    Silahkan klik tombol WhatsApp untuk menghubungi
+  </div>
+
 </footer>
+
 
 <script>
 
@@ -386,6 +443,7 @@ const daySelect = document.getElementById('daySelect');
 ===================================== */
 
 function callApi(params, callback) {
+
   const callbackName =
     'jadwalCallback_' + Date.now() + '_' + (++callbackCounter);
 
@@ -407,17 +465,25 @@ function callApi(params, callback) {
   }
 
   window[callbackName] = function(data) {
+
     if (finished) return;
+
     finished = true;
     cleanup();
+
     callback(null,data);
   };
 
   script.onerror = function() {
+
     if (finished) return;
+
     finished = true;
     cleanup();
-    callback(new Error('Gagal terhubung ke Google Spreadsheet.'));
+
+    callback(
+      new Error('Gagal terhubung ke Google Spreadsheet.')
+    );
   };
 
   document.body.appendChild(script);
@@ -433,6 +499,7 @@ function setStatus(message) {
 }
 
 function escapeHTML(value) {
+
   return String(value ?? '')
     .replace(/&/g,'&amp;')
     .replace(/</g,'&lt;')
@@ -442,6 +509,7 @@ function escapeHTML(value) {
 }
 
 function showError(message) {
+
   document.getElementById('result').innerHTML =
     '<div class="error">' + escapeHTML(message) + '</div>';
 
@@ -454,6 +522,7 @@ function showError(message) {
 ===================================== */
 
 function normalizeHeader(value) {
+
   return String(value || '')
     .trim()
     .toUpperCase()
@@ -461,6 +530,7 @@ function normalizeHeader(value) {
 }
 
 function isNikHeader(value) {
+
   const h = normalizeHeader(value);
 
   return [
@@ -473,6 +543,7 @@ function isNikHeader(value) {
 }
 
 function isNameHeader(value) {
+
   const h = normalizeHeader(value);
 
   return [
@@ -484,29 +555,36 @@ function isNameHeader(value) {
   ].includes(h);
 }
 
+
 /*
   Cari baris header yang memiliki kolom NIK/NIP
   dan kolom EMPLOYEE NAME/NAMA.
 */
 
 function detectEmployeeColumns(values) {
+
   for (let r = 0; r < values.length; r++) {
+
     const row = values[r] || [];
 
     let nikCol = -1;
     let nameCol = -1;
 
     row.forEach((cell,c) => {
+
       if (isNikHeader(cell)) nikCol = c;
       if (isNameHeader(cell)) nameCol = c;
+
     });
 
     if (nikCol !== -1 && nameCol !== -1) {
+
       return {
         headerRow:r,
         nikCol:nikCol,
         nameCol:nameCol
       };
+
     }
   }
 
@@ -519,12 +597,16 @@ function detectEmployeeColumns(values) {
 ===================================== */
 
 function loadMonths() {
+
   setStatus('Memuat daftar bulan...');
 
   callApi({action:'months'},function(error,data) {
 
     if (error) return showError(error.message);
-    if (data && data.error) return showError(data.message);
+
+    if (data && data.error) {
+      return showError(data.message);
+    }
 
     if (!Array.isArray(data) || !data.length) {
       return showError('Sheet bulanan tidak ditemukan.');
@@ -534,10 +616,14 @@ function loadMonths() {
     monthSelect.innerHTML = '';
 
     sheets.forEach(item => {
+
       const option = document.createElement('option');
+
       option.value = item.name;
       option.textContent = item.month + ' ' + item.year;
+
       monthSelect.appendChild(option);
+
     });
 
     const now = new Date();
@@ -552,6 +638,7 @@ function loadMonths() {
 
     populateDays(selected);
     loadSchedule();
+
   });
 }
 
@@ -561,6 +648,7 @@ function loadMonths() {
 ===================================== */
 
 function populateDays(sheet) {
+
   const totalDays = new Date(
     sheet.year,
     sheet.monthIndex+1,
@@ -570,10 +658,14 @@ function populateDays(sheet) {
   daySelect.innerHTML = '';
 
   for (let day=1; day<=totalDays; day++) {
+
     const option = document.createElement('option');
+
     option.value = day;
     option.textContent = String(day).padStart(2,'0');
+
     daySelect.appendChild(option);
+
   }
 
   const now = new Date();
@@ -591,7 +683,9 @@ function populateDays(sheet) {
 ===================================== */
 
 function loadSchedule() {
+
   const sheetName = monthSelect.value;
+
   if (!sheetName) return;
 
   document.getElementById('result').innerHTML =
@@ -605,14 +699,19 @@ function loadSchedule() {
   },function(error,data) {
 
     if (error) return showError(error.message);
-    if (data && data.error) return showError(data.message);
+
+    if (data && data.error) {
+      return showError(data.message);
+    }
 
     if (!data || !Array.isArray(data.values)) {
       return showError('Format spreadsheet tidak sesuai.');
     }
 
     currentData = data;
+
     renderSelectedDate();
+
   });
 }
 
@@ -622,6 +721,7 @@ function loadSchedule() {
 ===================================== */
 
 function isTargetDate(value,day,monthIndex,year) {
+
   const text = String(value || '').trim().toUpperCase();
 
   if (!text) return false;
@@ -637,10 +737,12 @@ function isTargetDate(value,day,monthIndex,year) {
   );
 
   if (numeric) {
+
     const d = Number(numeric[1]);
     const m = Number(numeric[2]);
 
     let y = numeric[3] ? Number(numeric[3]) : year;
+
     if (y < 100) y += 2000;
 
     return d === day &&
@@ -668,9 +770,11 @@ function isTargetDate(value,day,monthIndex,year) {
   );
 
   if (iso) {
+
     return Number(iso[1]) === year &&
       Number(iso[2]) === monthIndex+1 &&
       Number(iso[3]) === day;
+
   }
 
   return false;
@@ -682,9 +786,11 @@ function isTargetDate(value,day,monthIndex,year) {
 ===================================== */
 
 function isShift(value) {
+
   return ['P','X','O','AL'].includes(
     String(value || '').trim().toUpperCase()
   );
+
 }
 
 
@@ -693,6 +799,7 @@ function isShift(value) {
 ===================================== */
 
 function getEmployee(row,columns) {
+
   const nik = String(
     row[columns.nikCol] || ''
   ).trim();
@@ -705,6 +812,7 @@ function getEmployee(row,columns) {
     nik:nik,
     name:name
   };
+
 }
 
 
@@ -725,30 +833,40 @@ function findEmployees(values,day,monthIndex,year) {
   const columns = detectEmployeeColumns(values);
 
   if (!columns) {
+
     throw new Error(
       'Header NIK/NIP dan EMPLOYEE NAME/NAMA KARYAWAN tidak ditemukan. Periksa judul kolom di spreadsheet.'
     );
+
   }
 
   const foundColumns = [];
 
   // Cari tanggal di seluruh isi sheet
   values.forEach((row,rowIndex) => {
+
     row.forEach((cell,colIndex) => {
+
       if (isTargetDate(cell,day,monthIndex,year)) {
+
         foundColumns.push({
           row:rowIndex,
           col:colIndex
         });
+
       }
+
     });
+
   });
 
   if (!foundColumns.length) {
+
     return {
       employees:employees,
       found:false
     };
+
   }
 
   foundColumns.forEach(dateCell => {
@@ -779,23 +897,28 @@ function findEmployees(values,day,monthIndex,year) {
 
       // Hindari nama yang sama terhitung dua kali
       const exists = employees[code].some(item => {
+
         if (employee.nik) {
           return item.nik === employee.nik;
         }
 
         return item.name === employee.name;
+
       });
 
       if (!exists) {
         employees[code].push(employee);
       }
+
     }
+
   });
 
   return {
     employees:employees,
     found:true
   };
+
 }
 
 
@@ -804,6 +927,7 @@ function findEmployees(values,day,monthIndex,year) {
 ===================================== */
 
 function renderSelectedDate() {
+
   if (!currentData) return;
 
   const sheet = sheets.find(
@@ -822,17 +946,22 @@ function renderSelectedDate() {
   let result;
 
   try {
+
     result = findEmployees(
       currentData.values,
       day,
       monthIndex,
       year
     );
+
   } catch(error) {
+
     return showError(error.message);
+
   }
 
   if (!result.found) {
+
     document.getElementById('result').innerHTML =
       '<div class="loading">Tanggal ' +
       day + ' ' +
@@ -840,15 +969,37 @@ function renderSelectedDate() {
       ' tidak ditemukan di spreadsheet.</div>';
 
     setStatus('Tanggal tidak ditemukan');
+
     return;
   }
 
   // Empat kelompok jadwal
   const groups = [
-    {code:'P',title:'SHIFT PAGI',type:'pagi'},
-    {code:'X',title:'SHIFT SIANG',type:'siang'},
-    {code:'O',title:'OFF',type:'off'},
-    {code:'AL',title:'CUTI',type:'cuti'}
+
+    {
+      code:'P',
+      title:'SHIFT PAGI',
+      type:'pagi'
+    },
+
+    {
+      code:'X',
+      title:'SHIFT SIANG',
+      type:'siang'
+    },
+
+    {
+      code:'O',
+      title:'OFF',
+      type:'off'
+    },
+
+    {
+      code:'AL',
+      title:'CUTI',
+      type:'cuti'
+    }
+
   ];
 
   let html = '<div class="shift-grid">';
@@ -859,9 +1010,15 @@ function renderSelectedDate() {
 
     html += `
       <section class="shift-card ${group.type}">
+
         <div class="shift-header">
+
           <span>${group.title}</span>
-          <span class="count">${employees.length} orang</span>
+
+          <span class="count">
+            ${employees.length} orang
+          </span>
+
         </div>
     `;
 
@@ -869,6 +1026,7 @@ function renderSelectedDate() {
 
       html += `
         <div class="employee-table">
+
           <div class="employee-row employee-head">
             <span>NIK</span>
             <span>NAMA KARYAWAN</span>
@@ -876,36 +1034,44 @@ function renderSelectedDate() {
       `;
 
       employees.forEach(employee => {
+
         html += `
           <div class="employee-row">
+
             <span class="nik">
               ${escapeHTML(employee.nik || '-')}
             </span>
+
             <span class="employee-name">
               ${escapeHTML(employee.name || '-')}
             </span>
+
           </div>
         `;
+
       });
 
       html += '</div>';
 
     } else {
+
       html += `
         <div class="no-data">
           Tidak ada data karyawan.
         </div>
       `;
+
     }
 
     html += '</section>';
+
   });
 
   html += '</div>';
 
   document.getElementById('result').innerHTML = html;
 
-  // Total karyawan termasuk yang cuti
+  // Total seluruh karyawan termasuk cuti
   const total =
     result.employees.P.length +
     result.employees.X.length +
@@ -913,6 +1079,7 @@ function renderSelectedDate() {
     result.employees.AL.length;
 
   setStatus('Ditemukan • ' + total + ' karyawan');
+
 }
 
 
@@ -921,18 +1088,23 @@ function renderSelectedDate() {
 ===================================== */
 
 monthSelect.addEventListener('change',function() {
-  const sheet = sheets.find(s => s.name === this.value);
+
+  const sheet = sheets.find(
+    s => s.name === this.value
+  );
 
   if (!sheet) return;
 
   populateDays(sheet);
   loadSchedule();
+
 });
 
 daySelect.addEventListener('change',renderSelectedDate);
 
 
 function refreshData() {
+
   const button = document.getElementById('refreshBtn');
 
   button.disabled = true;
@@ -941,9 +1113,12 @@ function refreshData() {
   loadSchedule();
 
   setTimeout(() => {
+
     button.disabled = false;
     button.textContent = '↻ Refresh';
+
   },1500);
+
 }
 
 
@@ -955,11 +1130,14 @@ loadMonths();
 
 // Refresh otomatis setiap 2 menit
 setInterval(() => {
+
   if (monthSelect.value) {
     loadSchedule();
   }
+
 },120000);
 
 </script>
+
 </body>
 </html>
