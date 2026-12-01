@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -28,7 +29,7 @@ html, body {
   background: radial-gradient(circle at top left, #eef5ff 0, transparent 35%), #f7f8fa;
 }
 
-/* HEADER TERKUNCI */
+/* HEADER */
 .header {
   position: fixed;
   z-index: 1000;
@@ -107,7 +108,7 @@ button {
   cursor: wait;
 }
 
-/* AREA SCROLL UTAMA */
+/* AREA SCROLL */
 .main-scroll {
   position: fixed;
   top: var(--header-height);
@@ -156,6 +157,7 @@ button {
   margin-top: 7px;
 }
 
+/* GRID SHIFT */
 .shift-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -200,13 +202,15 @@ button {
 
 .shift-content { padding: 0 13px 14px; }
 
+/* KARYAWAN */
 .employee {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 11px 2px;
+  padding: 11px 8px;
   border-bottom: 1px solid rgba(0,0,0,.07);
+  border-radius: 7px;
 }
 
 .employee:last-child { border-bottom: none; }
@@ -251,6 +255,40 @@ button {
   font-size: 10px;
   color: #888;
   margin-top: 3px;
+}
+
+/* WARNA KHUSUS SM */
+.employee.employee-sm {
+  background: #fff4c2;
+  border: 1px solid #ead17a;
+  margin: 5px 0;
+  padding: 10px 8px;
+}
+
+.employee-sm .employee-name {
+  color: #805500;
+}
+
+.employee-sm .employee-dept {
+  background: #f8df8c;
+  color: #704900;
+}
+
+/* WARNA KHUSUS DSM */
+.employee.employee-dsm {
+  background: #e4efff;
+  border: 1px solid #a9c8f1;
+  margin: 5px 0;
+  padding: 10px 8px;
+}
+
+.employee-dsm .employee-name {
+  color: #174a91;
+}
+
+.employee-dsm .employee-dept {
+  background: #cbdffb;
+  color: #174a91;
 }
 
 /* WHATSAPP */
@@ -316,70 +354,7 @@ button {
   line-height: 1.5;
 }
 
-/* AREA KHUSUS SM DAN DSM */
-.leadership-section {
-  border-radius: 18px;
-  padding: 16px;
-  margin-bottom: 18px;
-  border: 1px solid transparent;
-  box-shadow: 0 6px 20px rgba(0,0,0,.07);
-}
-
-.leadership-section.sm {
-  background: linear-gradient(135deg, #fff4c2, #fffdf2);
-  border-color: #e9c85b;
-}
-
-.leadership-section.dsm {
-  background: linear-gradient(135deg, #e4efff, #f7faff);
-  border-color: #91b9f0;
-}
-
-.leadership-title {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 18px;
-  font-weight: 900;
-  margin: 0 0 13px;
-}
-
-.leadership-section.sm .leadership-title {
-  color: #805500;
-}
-
-.leadership-section.dsm .leadership-title {
-  color: #174a91;
-}
-
-.leadership-badge {
-  font-size: 11px;
-  border-radius: 20px;
-  padding: 6px 10px;
-  white-space: nowrap;
-  background: rgba(255,255,255,.75);
-  border: 1px solid rgba(0,0,0,.08);
-}
-
-.leadership-section .shift-card {
-  min-height: 0;
-  background: rgba(255,255,255,.88);
-}
-
-.leadership-section.sm .shift-card {
-  border-color: #f0d98b;
-}
-
-.leadership-section.dsm .shift-card {
-  border-color: #c0d6f5;
-}
-
-.leadership-section .employee-name {
-  color: #111827;
-}
-
-/* FOOTER TERKUNCI */
+/* FOOTER */
 .footer {
   position: fixed;
   z-index: 1001;
@@ -480,16 +455,6 @@ button {
 
   .date-title { font-size: 18px; }
   .shift-card { min-height: auto; }
-
-  .leadership-section {
-    padding: 11px;
-    border-radius: 14px;
-  }
-
-  .leadership-title {
-    font-size: 16px;
-    margin-bottom: 10px;
-  }
 
   .footer { padding: 9px 12px; }
   .footer-area { font-size: 14px; }
@@ -1118,7 +1083,7 @@ function classifyLeadership(employee) {
     getEmployeeResolvedDept(employee)
   ).toUpperCase();
 
-  // DSM dicek lebih dahulu agar tidak terbaca sebagai SM.
+  // DSM diperiksa dahulu agar tidak terbaca sebagai SM.
   if (/(^|[^A-Z0-9])DSM([^A-Z0-9]|$)/.test(dept)) {
     return 'DSM';
   }
@@ -1178,6 +1143,13 @@ function renderSelectedDate() {
 function employeeHtml(employee) {
   const phone = findEmployeePhone(employee.nik, employee.name);
   const dept = getEmployeeResolvedDept(employee);
+  const role = classifyLeadership(employee);
+
+  const roleClass = role === 'SM'
+    ? 'employee-sm'
+    : role === 'DSM'
+      ? 'employee-dsm'
+      : '';
 
   const message =
     `HALO, ${employee.name} 👋\n\n` +
@@ -1189,7 +1161,7 @@ function employeeHtml(employee) {
     : '';
 
   return `
-    <div class="employee">
+    <div class="employee ${roleClass}">
       <div class="employee-info">
         <div class="employee-name-line">
           <span class="employee-name">
@@ -1260,80 +1232,35 @@ function renderShiftCard(shift, list) {
   return html;
 }
 
-/* RENDER AREA SM / DSM */
-function renderLeadershipSection(role, employees) {
-  const isSM = role === 'SM';
-  const sectionClass = isSM ? 'sm' : 'dsm';
+/*
+  RENDER SEMUA SHIFT
 
-  const title = isSM
-    ? 'STORE MANAGER (SM)'
-    : 'DEPUTY STORE MANAGER (DSM)';
-
-  const list = employees.filter(employee =>
-    classifyLeadership(employee) === role
-  );
-
-  let html = `
-    <section class="leadership-section ${sectionClass}">
-      <h2 class="leadership-title">
-        <span>${title}</span>
-        <span class="leadership-badge">${list.length} orang</span>
-      </h2>
-
-      <div class="shift-grid">
-  `;
-
-  SHIFT_CONFIG.forEach(shift => {
-    const shiftEmployees = list.filter(employee =>
-      employee.shift === shift.code
-    );
-
-    html += renderShiftCard(shift, shiftEmployees);
-  });
-
-  html += `
-      </div>
-    </section>
-  `;
-
-  return html;
-}
-
-/* RENDER SEMUA DATA */
+  Setiap shift hanya dibuat satu kali.
+  Urutan dalam setiap shift:
+  1. SM
+  2. DSM
+  3. Karyawan lainnya
+*/
 function renderShiftCards(employees) {
   const result = document.getElementById('result');
 
-  const smEmployees = employees.filter(employee =>
-    classifyLeadership(employee) === 'SM'
-  );
-
-  const dsmEmployees = employees.filter(employee =>
-    classifyLeadership(employee) === 'DSM'
-  );
-
-  const regularEmployees = employees.filter(employee =>
-    !classifyLeadership(employee)
-  );
-
-  let html = '';
-
-  // SM paling atas
-  if (smEmployees.length) {
-    html += renderLeadershipSection('SM', employees);
-  }
-
-  // DSM tepat di bawah SM
-  if (dsmEmployees.length) {
-    html += renderLeadershipSection('DSM', employees);
-  }
-
-  // Karyawan lainnya tetap seperti tampilan sebelumnya
-  html += '<div class="shift-grid">';
+  let html = '<div class="shift-grid">';
 
   SHIFT_CONFIG.forEach(shift => {
-    const list = regularEmployees.filter(employee =>
-      employee.shift === shift.code
-    );
+    const list = employees
+      .filter(employee => employee.shift === shift.code)
+      .sort((a, b) => {
+        const priority = {
+          SM: 1,
+          DSM: 2,
+          REGULAR: 3
+        };
+
+        const roleA = classifyLeadership(a) || 'REGULAR';
+        const roleB = classifyLeadership(b) || 'REGULAR';
+
+        return priority[roleA] - priority[roleB];
+      });
 
     html += renderShiftCard(shift, list);
   });
