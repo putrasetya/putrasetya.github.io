@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071525">
+<title>Schedule Karyawan - AZKO Citimall Tuban</title>
+<style>
+:root{--bg:#071525;--panel:#102b46;--panel2:#173b5b;--text:#fff;--muted:#a9bfd3;--green:#31d69a;--blue:#42a5f5;--red:#ff7777;--purple:#c9a7ff;--border:rgba(255,255,255,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh;padding-bottom:100px}
+header{position:sticky;top:0;z-index:1000;padding:18px 22px;background:linear-gradient(130deg,#153b5b,#071525);border-bottom:1px solid var(--border);box-shadow:0 5px 18px rgba(0,0,0,.22)}
+.header-inner,main{max-width:1400px;margin:auto}.header-inner{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-size:28px;font-weight:900;letter-spacing:1px}.subtitle{color:var(--muted);font-size:13px;margin-top:6px}
+.controls{display:flex;gap:9px;flex-wrap:wrap}select,button{padding:12px 15px;border-radius:9px;border:1px solid var(--border);font-size:14px;font-weight:bold}
+select{background:var(--panel2);color:white;min-width:145px;cursor:pointer}button{background:var(--green);color:#06251b;cursor:pointer;border:none}button:disabled{opacity:.5;cursor:not-allowed}
+main{padding:25px 20px}.date-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}.date-title{font-size:27px;font-weight:900}.status{color:var(--muted);font-size:13px}
+.shift-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;align-items:start}.shift-card{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden;min-width:0}
+.shift-header{padding:17px;font-size:17px;font-weight:900;display:flex;justify-content:space-between;align-items:center}.pagi .shift-header{background:rgba(49,214,154,.15);color:var(--green)}.siang .shift-header{background:rgba(66,165,245,.15);color:var(--blue)}.off .shift-header{background:rgba(255,119,119,.13);color:var(--red)}.cuti .shift-header{background:rgba(186,135,255,.16);color:var(--purple)}
+.count{background:rgba(255,255,255,.12);padding:5px 10px;border-radius:20px;font-size:13px}.employee-table{padding:0 15px 10px;width:100%}
+.employee-row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;padding:13px 3px;border-bottom:1px solid var(--border);align-items:center;font-size:13px}.employee-head{color:var(--muted);font-size:10px;font-weight:900;letter-spacing:.6px;padding-top:15px;padding-bottom:12px}.employee-row:last-child{border-bottom:none}
+.nik{color:var(--muted);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.employee-name-wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}.employee-name{color:white;font-weight:bold;line-height:1.4;overflow-wrap:anywhere;min-width:0}
+.wa-button{width:31px;height:31px;min-width:31px;padding:0;border:0;border-radius:50%;background:#25D366;color:white;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 2px 8px rgba(37,211,102,.2)}.wa-button svg{width:19px;height:19px;fill:currentColor}.wa-disabled{background:#536273;opacity:.55;cursor:not-allowed;box-shadow:none}
+.no-data{color:var(--muted);padding:22px 5px;font-size:13px;text-align:center}.loading,.error{text-align:center;padding:45px 15px;color:var(--muted);background:var(--panel);border-radius:12px}.error{color:var(--red)}
+.page-footer{position:fixed;left:0;right:0;bottom:0;z-index:999;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(7,21,37,.97);border-top:1px solid var(--border);box-shadow:0 -5px 18px rgba(0,0,0,.22);backdrop-filter:blur(10px);text-align:center}
+.footer-area{font-size:13px;font-weight:900;letter-spacing:1px}.footer-store{font-size:12px;color:var(--muted);margin-top:3px}.footer-help{font-size:11px;color:var(--muted);margin-top:5px}
+.legend{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:11px}.legend span{display:flex;align-items:center;gap:6px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.dot.p{background:var(--green)}.dot.x{background:var(--blue)}.dot.o{background:var(--red)}.dot.al{background:var(--purple)}
+@media(max-width:900px){.shift-grid{grid-template-columns:1fr}}@media(max-width:600px){header{padding:16px 14px}.brand{font-size:23px}main{padding:18px 12px}.controls{width:100%}select{flex:1;min-width:0}.date-title{font-size:22px}.employee-row{grid-template-columns:76px minmax(0,1fr);gap:8px}.page-footer{padding-top:9px}.legend{gap:10px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="header-inner">
+  <div><div class="brand">SCHEDULE KARYAWAN</div><div class="subtitle">Pilih tanggal</div></div>
+  <div class="controls">
+   <select id="monthSelect"><option value="">Memuat bulan...</option></select>
+   <select id="daySelect" aria-label="Pilih tanggal"></select>
+   <button id="refreshBtn" type="button" onclick="refreshData()">↻ Refresh</button>
+  </div>
+ </div>
+</header>
+<main>
+ <div class="date-heading"><div class="date-title" id="dateTitle">Memuat jadwal...</div><div class="status" id="status">Menghubungkan...</div></div>
+ <div id="result"><div class="loading">Mengambil data jadwal...</div></div>
+</main>
+<footer class="page-footer">
+ <div class="footer-area">AREA 9</div><div class="footer-store">AZKO CITIMALL TUBAN</div>
+ <div class="footer-help">Silahkan klik tombol WhatsApp untuk menghubungi</div>
+ <div class="legend"><span><i class="dot p"></i>P = Pagi</span><span><i class="dot x"></i>X = Siang</span><span><i class="dot o"></i>O = Off</span><span><i class="dot al"></i>AL = Cuti</span></div>
+</footer>
+<script>
+/* KONFIGURASI */
+const API_URL='https://script.google.com/macros/s/AKfycbwvcHhWWcXeEnhNHc-DlyhF7iFj6PefKlLW0TRw65BbdqzwQBj7l3mjb7BArfzM0StP/exec';
+const MONTH_NAMES=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+let sheets=[],currentData=null,userByNik={},userByName={},callbackCounter=0;
+const monthSelect=document.getElementById('monthSelect'),daySelect=document.getElementById('daySelect');
+
+/* JSONP API */
+function callApi(params,callback){
+ const callbackName='jadwalCallback_'+Date.now()+'_'+(++callbackCounter),script=document.createElement('script');
+ const query=new URLSearchParams({...params,callback:callbackName,_:Date.now()});script.src=API_URL+'?'+query.toString();let finished=false;
+ function cleanup(){script.remove();delete window[callbackName]}
+ window[callbackName]=data=>{if(finished)return;finished=true;cleanup();callback(null,data)};
+ script.onerror=()=>{if(finished)return;finished=true;cleanup();callback(new Error('Gagal terhubung ke Google Spreadsheet.'))};document.body.appendChild(script);
+}
+function setStatus(message){document.getElementById('status').textContent=message}
+function escapeHTML(value){return String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;')}
+function showError(message){document.getElementById('result').innerHTML='<div class="error">'+escapeHTML(message)+'</div>';setStatus('Gagal memuat data')}
+function normalizeHeader(value){return String(value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'')}
+function normalizeNik(value){return String(value??'').trim().toUpperCase().replace(/\s+/g,'')}
+function normalizePhone(value){let p=String(value??'').trim().replace(/[^0-9]/g,'');if(p.startsWith('0'))p='62'+p.slice(1);else if(p.startsWith('8'))p='62'+p;return p}
+function isNikHeader(v){return ['NIK','NIP','EMPLOYEENIK','EMPLOYEENIP','NOMORINDUKKARYAWAN'].includes(normalizeHeader(v))}
+function isNameHeader(v){return ['EMPLOYEENAME','NAME','NAMA','NAMAKARYAWAN','NAMAEMPLOYEE'].includes(normalizeHeader(v))}
+
+/* MEMUAT DATA NOMOR WHATSAPP DARI SHEET USER */
+function loadUsers(done){
+ callApi({action:'users'},(error,data)=>{
+  if(error){console.warn('Data USER tidak berhasil dimuat:',error);userByNik={};userByName={};if(done)done();return}
+  if(data&&data.error){console.warn(data.message);userByNik={};userByName={};if(done)done();return}
+  userByNik={};userByName={};const users=Array.isArray(data?.users)?data.users:[];
+  users.forEach(user=>{const nik=normalizeNik(user.nik),name=String(user.name||'').trim(),phone=normalizePhone(user.phone);const record={nik,name,phone};if(nik)userByNik[nik]=record;if(name)userByName[name.toUpperCase()]=record});
+  if(done)done();
+ });
+}
+function findUser(employee){const nik=normalizeNik(employee.nik);if(nik&&userByNik[nik])return userByNik[nik];const name=String(employee.name||'').trim().toUpperCase();return name?userByName[name]||null:null}
+function whatsappLink(employee){
+ const user=findUser(employee),phone=normalizePhone(user?.phone||'');if(!phone||phone.length<10)return '';
+ const name=String(employee.name||user?.name||'').trim();
+ const message='HALO, '+name+' 👋\n\n*This message is auto sent by "program schedule"*';
+ return 'https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+}
+const WA_ICON='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.87 3 3.04 8.82 3.04 15.99c0 2.29.6 4.52 1.74 6.48L3 29l6.7-1.75a13 13 0 0 0 6.33 1.62h.01c7.17 0 13-5.83 13-13S23.21 3 16.04 3zm0 23.67h-.01c-1.97 0-3.9-.53-5.58-1.54l-.4-.24-3.98 1.04 1.06-3.88-.26-.4a10.64 10.64 0 1 1 9.17 5.02zm5.84-7.97c-.32-.16-1.9-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.84 1.05-1.03 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.86-1.61-1.92-1.8-2.24-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.63-.53-.54-.73-.55h-.62c-.21 0-.56.08-.86.4-.3.32-1.12 1.1-1.12 2.67s1.15 3.1 1.31 3.32c.16.21 2.26 3.45 5.48 4.84.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg>';
+
+/* DETEKSI KOLOM NIK DAN NAMA */
+function detectEmployeeColumns(values){for(let r=0;r<values.length;r++){const row=values[r]||[];let nikCol=-1,nameCol=-1;row.forEach((cell,c)=>{if(isNikHeader(cell))nikCol=c;if(isNameHeader(cell))nameCol=c});if(nikCol!==-1&&nameCol!==-1)return{headerRow:r,nikCol,nameCol}}return null}
+function loadMonths(){setStatus('Memuat daftar bulan...');callApi({action:'months'},(error,data)=>{
+ if(error)return showError(error.message);if(data&&data.error)return showError(data.message);if(!Array.isArray(data)||!data.length)return showError('Sheet bulanan tidak ditemukan.');
+ sheets=data;monthSelect.innerHTML='';sheets.forEach(item=>{const option=document.createElement('option');option.value=item.name;option.textContent=item.month+' '+item.year;monthSelect.appendChild(option)});
+ const now=new Date(),selected=sheets.find(item=>item.year===now.getFullYear()&&item.monthIndex===now.getMonth())||sheets[sheets.length-1];monthSelect.value=selected.name;populateDays(selected);loadSchedule();
+ })}
+function populateDays(sheet){const totalDays=new Date(sheet.year,sheet.monthIndex+1,0).getDate();daySelect.innerHTML='';for(let day=1;day<=totalDays;day++){const option=document.createElement('option');option.value=day;option.textContent=String(day).padStart(2,'0');daySelect.appendChild(option)}const now=new Date();daySelect.value=sheet.year===now.getFullYear()&&sheet.monthIndex===now.getMonth()?now.getDate():1}
+function loadSchedule(){const sheetName=monthSelect.value;if(!sheetName)return;document.getElementById('result').innerHTML='<div class="loading">Membaca data jadwal...</div>';setStatus('Mengambil data...');callApi({action:'schedule',sheet:sheetName},(error,data)=>{
+ if(error)return showError(error.message);if(data&&data.error)return showError(data.message);if(!data||!Array.isArray(data.values))return showError('Format spreadsheet tidak sesuai.');currentData=data;renderSelectedDate();
+ })}
+
+/* DETEKSI TANGGAL */
+function isTargetDate(value,day,monthIndex,year){const text=String(value||'').trim().toUpperCase();if(!text)return false;if(/^\d{1,2}$/.test(text))return Number(text)===day;
+ const numeric=text.match(/^(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2,4}))?$/);if(numeric){const d=Number(numeric[1]),m=Number(numeric[2]);let y=numeric[3]?Number(numeric[3]):year;if(y<100)y+=2000;return d===day&&m===monthIndex+1&&y===year}
+ const monthName=MONTH_NAMES[monthIndex].toUpperCase(),normalized=text.replace(/,/g,' ').replace(/\s+/g,' ');const pattern=new RegExp('^0?'+day+'\\s+'+monthName+'(?:\\s+'+year+')?$');if(pattern.test(normalized))return true;
+ const iso=text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(iso)return Number(iso[1])===year&&Number(iso[2])===monthIndex+1&&Number(iso[3])===day;return false}
+function isShift(value){return ['P','X','O','AL'].includes(String(value||'').trim().toUpperCase())}
+function getEmployee(row,columns){return{nik:String(row[columns.nikCol]||'').trim(),name:String(row[columns.nameCol]||'').trim()}}
+function findEmployees(values,day,monthIndex,year){const employees={P:[],X:[],O:[],AL:[]},columns=detectEmployeeColumns(values);if(!columns)throw new Error('Header NIK/NIP dan EMPLOYEE NAME/NAMA KARYAWAN tidak ditemukan. Periksa judul kolom di spreadsheet.');const foundColumns=[];
+ values.forEach((row,rowIndex)=>row.forEach((cell,colIndex)=>{if(isTargetDate(cell,day,monthIndex,year))foundColumns.push({row:rowIndex,col:colIndex})}));if(!foundColumns.length)return{employees,found:false};
+ foundColumns.forEach(dateCell=>{const dateCol=dateCell.col;for(let r=dateCell.row+1;r<values.length;r++){const row=values[r]||[],code=String(row[dateCol]||'').trim().toUpperCase();if(!isShift(code)||r<=columns.headerRow)continue;const employee=getEmployee(row,columns);if(!employee.nik&&!employee.name)continue;const exists=employees[code].some(item=>employee.nik?item.nik===employee.nik:item.name===employee.name);if(!exists)employees[code].push(employee)}});return{employees,found:true}}
+
+/* TAMPILKAN JADWAL */
+function renderSelectedDate(){if(!currentData)return;const sheet=sheets.find(s=>s.name===monthSelect.value);if(!sheet)return;const day=Number(daySelect.value),monthIndex=sheet.monthIndex,year=sheet.year;document.getElementById('dateTitle').textContent=day+' '+MONTH_NAMES[monthIndex]+' '+year;let result;
+ try{result=findEmployees(currentData.values,day,monthIndex,year)}catch(error){return showError(error.message)}
+ if(!result.found){document.getElementById('result').innerHTML='<div class="loading">Tanggal '+day+' '+MONTH_NAMES[monthIndex]+' tidak ditemukan di spreadsheet.</div>';setStatus('Tanggal tidak ditemukan');return}
+ const groups=[{code:'P',title:'SHIFT PAGI',type:'pagi'},{code:'X',title:'SHIFT SIANG',type:'siang'},{code:'O',title:'OFF',type:'off'},{code:'AL',title:'CUTI',type:'cuti'}];let html='<div class="shift-grid">';
+ groups.forEach(group=>{const employees=result.employees[group.code];html+='<section class="shift-card '+group.type+'"><div class="shift-header"><span>'+group.title+'</span><span class="count">'+employees.length+' orang</span></div>';
+  if(employees.length){html+='<div class="employee-table"><div class="employee-row employee-head"><span>NIK</span><span>NAMA KARYAWAN</span></div>';
+   employees.forEach(employee=>{const link=whatsappLink(employee);const wa=link?'<a class="wa-button" href="'+escapeHTML(link)+'" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp '+escapeHTML(employee.name)+'" title="Hubungi via WhatsApp">'+WA_ICON+'</a>':'<span class="wa-button wa-disabled" title="Nomor WhatsApp belum tersedia">'+WA_ICON+'</span>';
+    html+='<div class="employee-row"><span class="nik">'+escapeHTML(employee.nik||'-')+'</span><span class="employee-name-wrap"><span class="employee-name">'+escapeHTML(employee.name||'-')+'</span>'+wa+'</span></div>';
+   });html+='</div>';
+  }else html+='<div class="no-data">Tidak ada data karyawan.</div>';html+='</section>';
+ });html+='</div>';document.getElementById('result').innerHTML=html;const total=result.employees.P.length+result.employees.X.length+result.employees.O.length+result.employees.AL.length;setStatus('Ditemukan • '+total+' karyawan')}
+
+/* EVENT DAN REFRESH MANUAL - TIDAK ADA REFRESH OTOMATIS */
+monthSelect.addEventListener('change',function(){const sheet=sheets.find(s=>s.name===this.value);if(!sheet)return;populateDays(sheet);loadSchedule()});daySelect.addEventListener('change',renderSelectedDate);
+function refreshData(){const button=document.getElementById('refreshBtn');button.disabled=true;button.textContent='Memuat...';loadUsers(()=>{if(!monthSelect.value){button.disabled=false;button.textContent='↻ Refresh';return}callApi({action:'schedule',sheet:monthSelect.value},(error,data)=>{button.disabled=false;button.textContent='↻ Refresh';if(error)return showError(error.message);if(data&&data.error)return showError(data.message);if(!data||!Array.isArray(data.values))return showError('Format spreadsheet tidak sesuai.');currentData=data;renderSelectedDate()})})}
+
+/* MULAI APLIKASI */
+loadUsers(loadMonths);
+</script>
+</body>
+</html>
