@@ -686,8 +686,7 @@ async function loadSchedule(resetDate = false) {
     createDayOptions(resetDate);
     renderSelectedDate();
 
-    status.textContent =
-      'Data berhasil dimuat dari ' + selectedSheet;
+    status.textContent = 'Data berhasil dimuat';
 
   } catch (error) {
     showError(error.message);
