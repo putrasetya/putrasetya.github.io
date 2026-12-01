@@ -26,12 +26,18 @@ body {
   color:var(--text);
   font-family:Arial,Helvetica,sans-serif;
   min-height:100vh;
+  padding-bottom:92px;
 }
 
+/* HEADER ATAS TERKUNCI */
 header {
+  position:sticky;
+  top:0;
+  z-index:1000;
   padding:22px;
   background:linear-gradient(130deg,#153b5b,#071525);
   border-bottom:1px solid var(--border);
+  box-shadow:0 5px 18px rgba(0,0,0,.22);
 }
 
 .header-inner, main {
@@ -114,9 +120,10 @@ main {
   font-size:13px;
 }
 
+/* EMPAT KOLOM JADWAL */
 .shift-grid {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:17px;
   align-items:start;
 }
@@ -151,6 +158,11 @@ main {
 .off .shift-header {
   background:rgba(255,119,119,.13);
   color:var(--red);
+}
+
+.cuti .shift-header {
+  background:rgba(186,135,255,.16);
+  color:#c9a7ff;
 }
 
 .count {
@@ -249,9 +261,37 @@ main {
 .dot.p { background:var(--green); }
 .dot.x { background:var(--blue); }
 .dot.o { background:var(--red); }
+.dot.al { background:#c9a7ff; }
 
+/* FOOTER BAWAH TERKUNCI */
+.page-footer {
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:999;
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(7,21,37,.97);
+  border-top:1px solid var(--border);
+  box-shadow:0 -5px 18px rgba(0,0,0,.22);
+  backdrop-filter:blur(10px);
+}
+
+.page-footer .note {
+  margin:0;
+  font-size:12px;
+}
+
+.page-footer .legend {
+  margin-top:8px;
+  gap:14px;
+}
+
+/* RESPONSIVE */
 @media(max-width:900px) {
-  .shift-grid { grid-template-columns:1fr; }
+  .shift-grid {
+    grid-template-columns:1fr;
+  }
 }
 
 @media(max-width:600px) {
@@ -267,6 +307,7 @@ main {
 
 <body>
 
+<!-- HEADER ATAS -->
 <header>
   <div class="header-inner">
     <div>
@@ -288,11 +329,13 @@ main {
   </div>
 </header>
 
+<!-- KONTEN UTAMA -->
 <main>
   <div class="date-heading">
     <div class="date-title" id="dateTitle">
       Memuat jadwal...
     </div>
+
     <div class="status" id="status">
       Menghubungkan...
     </div>
@@ -301,16 +344,20 @@ main {
   <div id="result">
     <div class="loading">Mengambil data jadwal...</div>
   </div>
+</main>
 
+<!-- FOOTER BAWAH -->
+<footer class="page-footer">
   <div class="note">
-    Keterangan kode shift
+    Keterangan kode jadwal
     <div class="legend">
       <span><i class="dot p"></i> P = Pagi</span>
       <span><i class="dot x"></i> X = Siang</span>
       <span><i class="dot o"></i> O = Off</span>
+      <span><i class="dot al"></i> AL = Cuti</span>
     </div>
   </div>
-</main>
+</footer>
 
 <script>
 
@@ -441,6 +488,7 @@ function isNameHeader(value) {
   Cari baris header yang memiliki kolom NIK/NIP
   dan kolom EMPLOYEE NAME/NAMA.
 */
+
 function detectEmployeeColumns(values) {
   for (let r = 0; r < values.length; r++) {
     const row = values[r] || [];
@@ -628,8 +676,13 @@ function isTargetDate(value,day,monthIndex,year) {
   return false;
 }
 
+
+/* =====================================
+   DETEKSI KODE SHIFT
+===================================== */
+
 function isShift(value) {
-  return ['P','X','O'].includes(
+  return ['P','X','O','AL'].includes(
     String(value || '').trim().toUpperCase()
   );
 }
@@ -638,11 +691,6 @@ function isShift(value) {
 /* =====================================
    MEMBACA DATA KARYAWAN
 ===================================== */
-
-/*
-  NIK dan nama sekarang diambil dari kolom header
-  yang ditemukan, bukan dari teks pertama di kiri tanggal.
-*/
 
 function getEmployee(row,columns) {
   const nik = String(
@@ -669,7 +717,8 @@ function findEmployees(values,day,monthIndex,year) {
   const employees = {
     P:[],
     X:[],
-    O:[]
+    O:[],
+    AL:[]
   };
 
   // Cari posisi kolom NIK dan Nama berdasarkan header
@@ -794,10 +843,12 @@ function renderSelectedDate() {
     return;
   }
 
+  // Empat kelompok jadwal
   const groups = [
     {code:'P',title:'SHIFT PAGI',type:'pagi'},
     {code:'X',title:'SHIFT SIANG',type:'siang'},
-    {code:'O',title:'OFF',type:'off'}
+    {code:'O',title:'OFF',type:'off'},
+    {code:'AL',title:'CUTI',type:'cuti'}
   ];
 
   let html = '<div class="shift-grid">';
@@ -854,10 +905,12 @@ function renderSelectedDate() {
 
   document.getElementById('result').innerHTML = html;
 
+  // Total karyawan termasuk yang cuti
   const total =
     result.employees.P.length +
     result.employees.X.length +
-    result.employees.O.length;
+    result.employees.O.length +
+    result.employees.AL.length;
 
   setStatus('Ditemukan • ' + total + ' karyawan');
 }
@@ -877,6 +930,7 @@ monthSelect.addEventListener('change',function() {
 });
 
 daySelect.addEventListener('change',renderSelectedDate);
+
 
 function refreshData() {
   const button = document.getElementById('refreshBtn');
