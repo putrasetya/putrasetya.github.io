@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Input Data | Admin Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f1f5f9;
+    min-height:100vh;
+    padding:25px;
+    color:#0f172a;
+}
+
+/* CONTAINER */
+
+.container{
+    width:100%;
+    max-width:1000px;
+    margin:auto;
+}
+
+/* HEADER */
+
+.header{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.logo{
+    width:65px;
+    height:65px;
+    margin:0 auto 15px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#102b46;
+    color:white;
+
+    border-radius:20px;
+
+    font-size:30px;
+
+    box-shadow:
+    0 10px 25px rgba(15,23,42,.15);
+}
+
+h1{
+    font-size:30px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.subtitle{
+    color:#64748b;
+    font-size:14px;
+}
+
+/* ADMIN INFO */
+
+.admin-info{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    background:white;
+
+    padding:16px 20px;
+
+    border-radius:16px;
+
+    border:1px solid #e2e8f0;
+
+    margin-bottom:25px;
+
+    box-shadow:
+    0 5px 15px rgba(15,23,42,.04);
+}
+
+.admin-label{
+    font-size:12px;
+    color:#94a3b8;
+    margin-bottom:3px;
+}
+
+.admin-name{
+    font-size:15px;
+    font-weight:700;
+}
+
+.admin-status{
+    display:flex;
+    align-items:center;
+    gap:7px;
+
+    font-size:12px;
+    font-weight:600;
+
+    color:#16a34a;
+}
+
+.status-dot{
+    width:8px;
+    height:8px;
+
+    background:#22c55e;
+
+    border-radius:50%;
+}
+
+/* SECTION */
+
+.section-header{
+    margin-bottom:20px;
+}
+
+.section-title{
+    font-size:20px;
+    font-weight:700;
+    margin-bottom:5px;
+}
+
+.section-desc{
+    font-size:13px;
+    color:#64748b;
+}
+
+/* MENU GRID */
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+
+.menu-card{
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    border:1px solid #e2e8f0;
+
+    box-shadow:
+    0 10px 25px rgba(15,23,42,.06);
+
+    transition:.25s;
+
+    display:flex;
+    flex-direction:column;
+}
+
+.menu-card:hover{
+    transform:translateY(-5px);
+
+    box-shadow:
+    0 15px 30px rgba(15,23,42,.12);
+}
+
+/* ICON */
+
+.icon-box{
+    width:60px;
+    height:60px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:16px;
+
+    font-size:30px;
+
+    margin-bottom:20px;
+}
+
+.icon-blue{
+    background:#eff6ff;
+}
+
+.icon-purple{
+    background:#f5f3ff;
+}
+
+/* CARD CONTENT */
+
+.card-title{
+    font-size:19px;
+    font-weight:700;
+
+    line-height:1.5;
+
+    margin-bottom:12px;
+}
+
+.card-desc{
+    font-size:13px;
+    color:#64748b;
+
+    line-height:1.7;
+
+    margin-bottom:25px;
+
+    flex:1;
+}
+
+/* BADGE */
+
+.card-badge{
+    display:inline-flex;
+    align-items:center;
+
+    background:#f1f5f9;
+    color:#64748b;
+
+    padding:6px 11px;
+
+    border-radius:8px;
+
+    font-size:11px;
+    font-weight:600;
+
+    margin-bottom:18px;
+
+    width:fit-content;
+}
+
+/* BUTTON */
+
+.open-btn{
+    width:100%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    padding:13px 18px;
+
+    background:#102b46;
+    color:white;
+
+    border:none;
+    border-radius:12px;
+
+    font-size:14px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.open-btn:hover{
+    background:#1e4268;
+    transform:translateY(-1px);
+}
+
+.open-btn span{
+    font-size:17px;
+}
+
+/* BACK BUTTON */
+
+.back-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    width:100%;
+
+    margin-top:25px;
+
+    padding:14px;
+
+    background:white;
+    color:#334155;
+
+    border:1px solid #e2e8f0;
+    border-radius:12px;
+
+    font-size:14px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.back-btn:hover{
+    background:#f8fafc;
+}
+
+/* LOGOUT */
+
+.logout-btn{
+    margin-top:12px;
+
+    width:100%;
+    padding:14px;
+
+    border:none;
+    border-radius:12px;
+
+    background:#ef4444;
+    color:white;
+
+    font-size:14px;
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.logout-btn:hover{
+    background:#dc2626;
+}
+
+/* FOOTER */
+
+.footer{
+    text-align:center;
+
+    margin-top:25px;
+
+    color:#94a3b8;
+
+    font-size:12px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px){
+
+    body{
+        padding:18px;
+    }
+
+    h1{
+        font-size:25px;
+    }
+
+    .header{
+        margin-bottom:25px;
+    }
+
+    .menu-grid{
+        grid-template-columns:1fr;
+    }
+
+    .menu-card{
+        padding:22px;
+    }
+
+    .admin-info{
+        padding:14px 16px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="logo">
+            📝
+        </div>
+
+        <h1>Input Data</h1>
+
+        <div class="subtitle">
+            Centralized Data Management
+        </div>
+
+    </div>
+
+    <!-- ADMIN INFO -->
+
+    <div class="admin-info">
+
+        <div>
+            <div class="admin-label">
+                Login sebagai
+            </div>
+
+            <div class="admin-name" id="adminName">
+                Admin
+            </div>
+        </div>
+
+        <div class="admin-status">
+            <div class="status-dot"></div>
+            Admin Access
+        </div>
+
+    </div>
+
+    <!-- SECTION -->
+
+    <div class="section-header">
+
+        <div class="section-title">
+            Data Management
+        </div>
+
+        <div class="section-desc">
+            Pilih sistem input data yang ingin Anda akses.
+        </div>
+
+    </div>
+
+    <!-- MENU GRID -->
+
+    <div class="menu-grid">
+
+        <!-- CARD 1 -->
+
+        <div class="menu-card">
+
+            <div class="icon-box icon-blue">
+                📊
+            </div>
+
+            <div class="card-badge">
+                TV MONITORING
+            </div>
+
+            <div class="card-title">
+                Input Dashboard TV Monitoring & Sales Achievement 6 Bulan Periode
+            </div>
+
+            <div class="card-desc">
+                Mengelola data sales achievement dan performa karyawan untuk kebutuhan Dashboard TV Monitoring berdasarkan periode yang dipilih.
+            </div>
+
+            <button
+                class="open-btn"
+                onclick="openSpreadsheet('dashboard')">
+
+                Buka Spreadsheet
+
+                <span>↗</span>
+
+            </button>
+
+        </div>
+
+        <!-- CARD 2 -->
+
+        <div class="menu-card">
+
+            <div class="icon-box icon-purple">
+                💰
+            </div>
+
+            <div class="card-badge">
+                SALES INCENTIVE
+            </div>
+
+            <div class="card-title">
+                Input Sales by Salesman (Incentive)
+            </div>
+
+            <div class="card-desc">
+                Mengelola data penjualan per salesman yang digunakan untuk perhitungan dan monitoring insentif karyawan.
+            </div>
+
+            <button
+                class="open-btn"
+                onclick="openSpreadsheet('incentive')">
+
+                Buka Spreadsheet
+
+                <span>↗</span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- BACK -->
+
+    <button
+        class="back-btn"
+        onclick="window.location.href='admin.html'">
+
+        ← Kembali ke Admin Dashboard
+
+    </button>
+
+    <!-- LOGOUT -->
+
+    <button
+        class="logout-btn"
+        onclick="logout()">
+
+        Logout
+
+    </button>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+        Admin Dashboard • Input Data
+    </div>
+
+</div>
+
+<script>
+
+/* SESSION LOGIN */
+
+const user =
+    JSON.parse(sessionStorage.getItem("user")) ||
+    JSON.parse(localStorage.getItem("user"));
+
+if(!user || user.status !== "admin"){
+
+    window.location.href = "login.html";
+
+}
+
+/* ADMIN NAME */
+
+document.getElementById("adminName").innerText =
+    user.nama;
+
+
+/* SPREADSHEET LINKS */
+
+const spreadsheetLinks = {
+
+    dashboard:
+    "https://docs.google.com/spreadsheets/d/16Alf0KUmqeaBx1zlsKfbcM5oPbzc18dBMgtlZYhP66M/edit?usp=drivesdk",
+
+    incentive:
+    "https://docs.google.com/spreadsheets/d/1bfjopTK9sB6j2b8aRnpTolZGV_eab4LI_PH9t0WwOrw/edit?usp=drivesdk"
+
+};
+
+
+/* OPEN SPREADSHEET */
+
+function openSpreadsheet(type){
+
+    const link = spreadsheetLinks[type];
+
+    if(link){
+
+        window.open(
+            link,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+    }
+
+}
+
+
+/* LOGOUT */
+
+function logout(){
+
+    localStorage.removeItem("user");
+
+    sessionStorage.removeItem("user");
+
+    window.location.href = "login.html";
+
+}
+
+</script>
+
+</body>
+</html>
