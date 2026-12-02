@@ -73,12 +73,10 @@ box-shadow:
 0 15px 30px rgba(15,23,42,.15);
 }
 
-
 .icon{
 font-size:48px;
 margin-bottom:15px;
 }
-
 
 .card-title{
 font-size:20px;
@@ -86,13 +84,11 @@ font-weight:700;
 margin-bottom:8px;
 }
 
-
 .card-desc{
 font-size:14px;
 color:#475569;
 line-height:1.5;
 }
-
 
 .logout-btn{
 
@@ -114,11 +110,9 @@ cursor:pointer;
 
 }
 
-
 .logout-btn:hover{
 opacity:.9;
 }
-
 
 .footer{
 
@@ -136,12 +130,9 @@ font-size:12px;
 
 </head>
 
-
 <body>
 
-
 <div class="container">
-
 
 <div class="header">
 
@@ -155,11 +146,7 @@ Selamat datang di Dashboard Admin
 
 </div>
 
-
-
 <div class="menu-grid">
-
-
 
 <div class="menu-card"
 onclick="window.location.href='monitoringsalescontroldaily.html'">
@@ -176,9 +163,6 @@ Monitoring perolehan Green, Yellow dan Red seluruh staff berdasarkan periode yan
 
 </div>
 
-
-
-
 <div class="menu-card"
 onclick="window.location.href='https://putrasetya.github.io/posterhero.html'">
 
@@ -193,9 +177,6 @@ Membuat dan mencetak poster Today Hero dengan cepat.
 </div>
 
 </div>
-
-
-
 
 <div class="menu-card"
 onclick="window.location.href='https://putrasetya.github.io/printbest.html'">
@@ -212,9 +193,6 @@ Mencetak penghargaan Best Sales, Best Proteksi dan Best Transaksi.
 
 </div>
 
-
-
-
 <div class="menu-card"
 onclick="window.location.href='https://putrasetya.github.io/tv3.html'">
 
@@ -230,34 +208,40 @@ Menampilkan leaderboard dan monitoring performa di layar TV.
 
 </div>
 
+<!-- MENU BARU: SCHEDULE KARYAWAN -->
 
+<div class="menu-card"
+onclick="window.location.href='https://putrasetya.github.io/schedule.html'">
+
+<div class="icon">📅</div>
+
+<div class="card-title">
+Schedule Karyawan
+</div>
+
+<div class="card-desc">
+Melihat jadwal kerja karyawan berdasarkan tanggal dan periode yang dipilih.
+</div>
 
 </div>
 
-
+</div>
 
 <button class="logout-btn" onclick="logout()">
 Logout
 </button>
 
-
-
 <div class="footer">
 Admin Dashboard
 </div>
 
-
 </div>
 
-
-
 <script>
-
 
 const user =
 JSON.parse(sessionStorage.getItem("user")) ||
 JSON.parse(localStorage.getItem("user"));
-
 
 if(!user || user.status !== "admin"){
 
@@ -265,11 +249,8 @@ window.location.href="login.html";
 
 }
 
-
 document.getElementById("welcome").innerText =
 `Halo, ${user.nama}`;
-
-
 
 function logout(){
 
@@ -281,9 +262,7 @@ window.location.href="login.html";
 
 }
 
-
 </script>
-
 
 </body>
 </html>
