@@ -525,7 +525,6 @@ button {
   }
 }
 
-
 /* PERBAIKAN DROPDOWN HEADER MOBILE */
 .header-controls {
   display: flex;
@@ -561,7 +560,6 @@ button {
   flex: 0 0 auto;
   white-space: nowrap;
 }
-
 
 @media (max-width: 600px) {
   .header-controls {
@@ -602,7 +600,6 @@ button {
     font-size: 19px;
   }
 }
-
 
 /* DROPDOWN DESKTOP - PROPORSIONAL */
 @media (min-width: 601px) {
@@ -646,6 +643,178 @@ button {
   }
 }
 
+/* KALENDER INTERAKTIF - AWAL MINGGU SENIN */
+.calendar-picker {
+  position: relative;
+  flex: 0 0 100px;
+  width: 100px;
+  min-width: 100px;
+}
+
+.calendar-trigger {
+  width: 100%;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 9px 8px;
+  border: 1px solid #444;
+  border-radius: 9px;
+  background: #222;
+  color: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.calendar-trigger-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.calendar-trigger:hover { background: #303030; }
+
+.calendar-popup {
+  position: absolute;
+  z-index: 3000;
+  top: calc(100% + 9px);
+  right: 0;
+  width: 310px;
+  max-width: min(310px, calc(100vw - 28px));
+  padding: 13px;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  background: #fff;
+  color: #202124;
+  box-shadow: 0 12px 35px rgba(0,0,0,.22);
+}
+
+.calendar-popup[hidden] { display: none !important; }
+
+.calendar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.calendar-heading strong {
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.calendar-nav {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #f1f3f5;
+  color: #222;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.calendar-nav:hover { background: #e5e7eb; }
+
+.calendar-weekdays, .calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.calendar-weekdays { margin-bottom: 6px; }
+
+.calendar-weekdays span {
+  text-align: center;
+  color: #667085;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 0;
+}
+
+.calendar-weekdays .weekend-label { color: #dc2626; }
+
+.calendar-day, .calendar-empty {
+  min-width: 0;
+  height: 34px;
+}
+
+.calendar-day {
+  border-radius: 8px;
+  background: #f3f4f6;
+  color: #252525;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.calendar-day.weekend {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.calendar-day:hover:not(:disabled) {
+  outline: 2px solid #93c5fd;
+}
+
+.calendar-day.selected {
+  background: #2563eb;
+  color: #fff;
+  outline: none;
+}
+
+.calendar-day:disabled {
+  opacity: .28;
+  cursor: not-allowed;
+  background: #f3f4f6;
+  color: #888;
+}
+
+.calendar-legend {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+  color: #667085;
+  font-size: 11px;
+}
+
+.calendar-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.weekend-dot { background: #ef4444; }
+.selected-dot { background: #2563eb; }
+
+@media (max-width: 600px) {
+  .calendar-picker {
+    width: 105px;
+    min-width: 105px;
+    flex: 0 0 105px;
+  }
+
+  .calendar-trigger {
+    min-height: 36px;
+    padding: 9px 6px;
+    font-size: 12px;
+  }
+
+  .calendar-popup {
+    right: 0;
+    width: min(310px, calc(100vw - 28px));
+  }
+}
 </style>
 </head>
 
@@ -665,9 +834,45 @@ button {
         <option value="">Memuat bulan...</option>
       </select>
 
-      <select id="daySelect" aria-label="Pilih tanggal">
-        <option value="">Tanggal</option>
-      </select>
+      <div class="calendar-picker" id="calendarPicker">
+        <button type="button" class="calendar-trigger" id="calendarTrigger"
+                aria-label="Pilih tanggal" aria-expanded="false"
+                onclick="toggleCalendar()">
+          <span id="calendarTriggerText">Pilih tanggal</span>
+          <span class="calendar-trigger-icon">▦</span>
+        </button>
+
+        <div class="calendar-popup" id="calendarPopup" hidden>
+          <div class="calendar-heading">
+            <button type="button" class="calendar-nav"
+                    onclick="changeCalendarMonth(-1)"
+                    aria-label="Bulan sebelumnya">‹</button>
+
+            <strong id="calendarMonthLabel">Bulan Tahun</strong>
+
+            <button type="button" class="calendar-nav"
+                    onclick="changeCalendarMonth(1)"
+                    aria-label="Bulan berikutnya">›</button>
+          </div>
+
+          <div class="calendar-weekdays">
+            <span>Sen</span>
+            <span>Sel</span>
+            <span>Rab</span>
+            <span>Kam</span>
+            <span>Jum</span>
+            <span class="weekend-label">Sab</span>
+            <span class="weekend-label">Min</span>
+          </div>
+
+          <div class="calendar-days" id="calendarDays"></div>
+
+          <div class="calendar-legend">
+            <span><i class="legend-dot weekend-dot"></i> Weekend</span>
+            <span><i class="legend-dot selected-dot"></i> Dipilih</span>
+          </div>
+        </div>
+      </div>
 
       <button class="refresh-btn" id="refreshBtn" onclick="refreshData()">
         ↻ Refresh
@@ -897,6 +1102,7 @@ async function loadMonths() {
 
     monthSelect.onchange = async function() {
       selectedSheet = this.value;
+      toggleCalendar(false);
       await loadSchedule(true);
     };
 
@@ -981,10 +1187,10 @@ function parseDateHeader(value) {
     if (day >= 1 && day <= 31) return day;
   }
 
-  const iso = text.match(/^\d{4}-(\d{2})-(\d{2})$/);
+  const iso = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
 
   if (iso) {
-    const day = Number(iso[2]);
+    const day = Number(iso[3]);
     if (day >= 1 && day <= 31) return day;
   }
 
@@ -1075,9 +1281,159 @@ function findDateColumns(data, startRow) {
   return { columns: bestColumns };
 }
 
-/* PILIH TANGGAL */
+/* PILIH TANGGAL MELALUI KALENDER */
+let availableDays = [];
+let calendarViewMonth = null;
+
+function getSelectedMonthDate() {
+  const monthItem = months.find(item =>
+    (item.name || item) === selectedSheet
+  );
+
+  if (monthItem && monthItem.monthIndex !== undefined &&
+      monthItem.year !== undefined) {
+    return new Date(
+      Number(monthItem.year),
+      Number(monthItem.monthIndex),
+      1
+    );
+  }
+
+  const label = normalizeText(selectedSheet);
+  const yearMatch = label.match(/\b(20\d{2})\b/);
+  const monthIndex = MONTH_NAMES.findIndex(name => label.includes(name));
+
+  if (monthIndex >= 0 && yearMatch) {
+    return new Date(Number(yearMatch[1]), monthIndex, 1);
+  }
+
+  return new Date();
+}
+
+function updateCalendarTrigger() {
+  const triggerText = document.getElementById('calendarTriggerText');
+
+  if (triggerText) {
+    triggerText.textContent = selectedDay
+      ? 'Tanggal ' + selectedDay
+      : 'Pilih tanggal';
+  }
+}
+
+function toggleCalendar(forceOpen) {
+  const popup = document.getElementById('calendarPopup');
+  const trigger = document.getElementById('calendarTrigger');
+
+  if (!popup || !trigger) return;
+
+  const shouldOpen = typeof forceOpen === 'boolean'
+    ? forceOpen
+    : popup.hidden;
+
+  popup.hidden = !shouldOpen;
+  trigger.setAttribute('aria-expanded', String(shouldOpen));
+
+  if (shouldOpen) {
+    calendarViewMonth = getSelectedMonthDate();
+    renderCalendar();
+  }
+}
+
+function changeCalendarMonth(offset) {
+  if (!calendarViewMonth) {
+    calendarViewMonth = getSelectedMonthDate();
+  }
+
+  calendarViewMonth = new Date(
+    calendarViewMonth.getFullYear(),
+    calendarViewMonth.getMonth() + offset,
+    1
+  );
+
+  renderCalendar();
+}
+
+function renderCalendar() {
+  const grid = document.getElementById('calendarDays');
+  const label = document.getElementById('calendarMonthLabel');
+
+  if (!grid || !label || !calendarViewMonth) return;
+
+  const year = calendarViewMonth.getFullYear();
+  const month = calendarViewMonth.getMonth();
+
+  label.textContent = calendarViewMonth.toLocaleDateString('id-ID', {
+    month: 'long',
+    year: 'numeric'
+  });
+
+  grid.innerHTML = '';
+
+  const firstDay = new Date(year, month, 1);
+
+  // JavaScript: Minggu=0. Kalender ini dimulai Senin.
+  const mondayOffset = (firstDay.getDay() + 6) % 7;
+
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  for (let i = 0; i < mondayOffset; i++) {
+    const empty = document.createElement('span');
+    empty.className = 'calendar-empty';
+    grid.appendChild(empty);
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const date = new Date(year, month, day);
+    const jsDay = date.getDay();
+
+    const isWeekend = jsDay === 0 || jsDay === 6;
+    const isAvailable = availableDays.includes(day);
+
+    const button = document.createElement('button');
+
+    button.type = 'button';
+
+    button.className = 'calendar-day' +
+      (isWeekend ? ' weekend' : '') +
+      (Number(selectedDay) === day ? ' selected' : '');
+
+    button.textContent = day;
+    button.disabled = !isAvailable;
+
+    button.setAttribute('aria-label',
+      date.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }) + (isAvailable ? '' : ', tidak tersedia di data')
+    );
+
+    if (isAvailable) {
+      button.onclick = function() {
+        selectedDay = day;
+
+        updateCalendarTrigger();
+        toggleCalendar(false);
+        renderSelectedDate();
+
+        document.getElementById('mainScroll').scrollTop = 0;
+      };
+    }
+
+    grid.appendChild(button);
+  }
+}
+
+document.addEventListener('click', function(event) {
+  const picker = document.getElementById('calendarPicker');
+
+  if (picker && !picker.contains(event.target)) {
+    toggleCalendar(false);
+  }
+});
+
 function createDayOptions(resetDate) {
-  const daySelect = document.getElementById('daySelect');
   const header = findHeaderInfo(scheduleData);
 
   const dateInfo = findDateColumns(
@@ -1085,25 +1441,15 @@ function createDayOptions(resetDate) {
     header.headerRow >= 0 ? header.headerRow : 0
   );
 
-  const availableDays = [...new Set(
+  availableDays = [...new Set(
     dateInfo.columns.map(item => item.day)
   )].sort((a, b) => a - b);
 
-  daySelect.innerHTML = '';
-
   if (!availableDays.length) {
-    daySelect.innerHTML =
-      '<option value="">Tanggal tidak ditemukan</option>';
     selectedDay = null;
+    updateCalendarTrigger();
     return;
   }
-
-  availableDays.forEach(day => {
-    const option = document.createElement('option');
-    option.value = day;
-    option.textContent = 'Tanggal ' + day;
-    daySelect.appendChild(option);
-  });
 
   const now = new Date();
   let targetDay = now.getDate();
@@ -1135,13 +1481,10 @@ function createDayOptions(resetDate) {
   }
 
   selectedDay = targetDay;
-  daySelect.value = String(targetDay);
+  calendarViewMonth = getSelectedMonthDate();
 
-  daySelect.onchange = function() {
-    selectedDay = Number(this.value);
-    renderSelectedDate();
-    document.getElementById('mainScroll').scrollTop = 0;
-  };
+  updateCalendarTrigger();
+  renderCalendar();
 }
 
 /* AMBIL DATA KARYAWAN */
@@ -1176,6 +1519,7 @@ function getEmployeesForSelectedDay() {
   }
 
   const dateInfo = findDateColumns(scheduleData, header.headerRow);
+
   const dateColumn = dateInfo.columns.find(item =>
     item.day === Number(selectedDay)
   );
@@ -1183,9 +1527,11 @@ function getEmployeesForSelectedDay() {
   if (!dateColumn) return [];
 
   const employees = [];
+
   let lastNik = '';
   let lastName = '';
   let lastDept = '';
+
   const seen = new Set();
 
   for (let r = header.headerRow + 1; r < scheduleData.length; r++) {
@@ -1225,6 +1571,7 @@ function getEmployeesForSelectedDay() {
     if (!name) continue;
 
     const shift = canonicalShift(rawShift);
+
     const identityKey = normalizeNik(nik) || normalizeText(name);
     const uniqueKey = identityKey + '|' + shift;
 
@@ -1312,6 +1659,7 @@ function renderSelectedDate() {
       month: 'long',
       year: 'numeric'
     });
+
   } else {
     // Fallback jika metadata bulan/tahun tidak tersedia
     dateTitle.textContent =
@@ -1322,6 +1670,7 @@ function renderSelectedDate() {
   try {
     const employees = getEmployeesForSelectedDay();
     renderShiftCards(employees);
+
   } catch (error) {
     showError(error.message);
   }
@@ -1355,6 +1704,7 @@ function employeeHtml(employee) {
           <span class="employee-name">
             ${escapeHtml(employee.name)}
           </span>
+
           ${dept ? `<span class="employee-dept">${escapeHtml(dept)}</span>` : ''}
         </div>
 
@@ -1406,6 +1756,7 @@ function renderShiftCard(shift, list) {
 
   if (!list.length) {
     html += `<div class="empty">Tidak ada karyawan</div>`;
+
   } else {
     list.forEach(employee => {
       html += employeeHtml(employee);
@@ -1461,6 +1812,7 @@ function renderShiftCards(employees) {
 /* REFRESH MANUAL */
 async function refreshData() {
   const status = document.getElementById('status');
+
   status.textContent = 'Memperbarui data schedule...';
 
   await loadUsers();
@@ -1480,6 +1832,7 @@ function showError(message) {
 /* AUTO HEIGHT HEADER MOBILE */
 function updateHeaderHeight() {
   const header = document.querySelector('.header');
+
   if (!header) return;
 
   document.documentElement.style.setProperty(
