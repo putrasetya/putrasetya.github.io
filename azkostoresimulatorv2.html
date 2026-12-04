@@ -1,44 +1,169 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AZKO Store Simulator 3D</title>
+
 <style>
-:root{--bg:#081522;--panel:#102337;--panel2:#173149;--line:#29465d;--txt:#edf5fb;--muted:#9bb0c1;--accent:#55b8ff;--green:#45cf91}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px Inter,Arial,sans-serif}
-header{height:62px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0b1b2a;position:sticky;top:0;z-index:5}
-.brand{font-weight:800;letter-spacing:.5px}.brand span{color:var(--accent)}.sub{font-size:11px;color:var(--muted);margin-top:3px}
-main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;padding:14px;max-width:1600px;margin:auto}
-.stage,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.stagehead{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
-.stagehead strong{font-size:15px}.hint{font-size:11px;color:var(--muted)}
-#view{height:min(72vh,690px);min-height:390px;position:relative;background:radial-gradient(ellipse at 50% 45%,#1a3a51,#0b1d2c 68%);touch-action:none;overflow:hidden}
+:root{
+ --bg:#081522;
+ --panel:#102337;
+ --panel2:#173149;
+ --line:#29465d;
+ --txt:#edf5fb;
+ --muted:#9bb0c1;
+ --accent:#55b8ff;
+ --green:#45cf91
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--txt);
+ font:14px Inter,Arial,sans-serif
+}
+header{
+ height:62px;padding:0 20px;display:flex;
+ align-items:center;justify-content:space-between;
+ border-bottom:1px solid var(--line);
+ background:#0b1b2a;position:sticky;top:0;z-index:5
+}
+.brand{font-weight:800;letter-spacing:.5px}
+.brand span{color:var(--accent)}
+.sub{font-size:11px;color:var(--muted);margin-top:3px}
+main{
+ display:grid;grid-template-columns:minmax(0,1fr) 330px;
+ gap:14px;padding:14px;max-width:1600px;margin:auto
+}
+.stage,.panel{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:14px;overflow:hidden
+}
+.stagehead{
+ padding:14px 16px;display:flex;
+ justify-content:space-between;align-items:center;
+ border-bottom:1px solid var(--line)
+}
+.stagehead strong{font-size:15px}
+.hint{font-size:11px;color:var(--muted)}
+#view{
+ height:min(72vh,690px);min-height:390px;
+ position:relative;
+ background:radial-gradient(ellipse at 50% 45%,#1a3a51,#0b1d2c 68%);
+ touch-action:none;overflow:hidden
+}
 #view canvas{display:block;width:100%;height:100%}
-.overlay{position:absolute;left:12px;bottom:12px;background:#071522d9;border:1px solid #35536b;border-radius:9px;padding:8px 10px;color:#bfd0dc;font-size:11px;pointer-events:none}
-.side{display:flex;flex-direction:column;gap:14px}.panel{padding:15px}
+.overlay{
+ position:absolute;left:12px;bottom:12px;
+ background:#071522d9;border:1px solid #35536b;
+ border-radius:9px;padding:8px 10px;
+ color:#bfd0dc;font-size:11px;pointer-events:none
+}
+.side{display:flex;flex-direction:column;gap:14px}
+.panel{padding:15px}
 .panel h3{margin:0 0 12px;font-size:14px}
-.pallet-title{display:flex;justify-content:space-between;align-items:center}.pill{font-size:10px;border-radius:20px;padding:4px 8px;background:#193b54;color:#8bd0ff}
-.product{display:flex;gap:10px;align-items:center;margin:10px 0 14px}.thumb{width:58px;height:58px;border-radius:10px;background:#1d3b52;display:grid;place-items:center;font-size:25px}
-.product b{display:block;margin-bottom:4px}.product small{color:var(--muted)}
-label{display:block;font-size:11px;color:var(--muted);margin:12px 0 6px}select,input{width:100%;background:#091a29;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:13px}
-button{border:0;border-radius:8px;padding:10px 12px;background:var(--accent);color:#061522;font-weight:750;cursor:pointer;width:100%;margin-top:10px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stat{background:#0a1b2a;border:1px solid var(--line);padding:10px;border-radius:9px}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{display:block;margin-top:6px;font-size:16px}
-.pallet-list{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.pallet-chip{border:1px solid var(--line);border-radius:8px;padding:8px 5px;text-align:center;font-size:11px;color:#c5d6e2;cursor:pointer}.pallet-chip.active{border-color:var(--accent);background:#153650;color:#fff}
+.pallet-title{
+ display:flex;justify-content:space-between;align-items:center
+}
+.pill{
+ font-size:10px;border-radius:20px;padding:4px 8px;
+ background:#193b54;color:#8bd0ff
+}
+.product{display:flex;gap:10px;align-items:center;margin:10px 0 14px}
+.thumb{
+ width:58px;height:58px;border-radius:10px;
+ background:#1d3b52;display:grid;place-items:center;font-size:25px
+}
+.product b{display:block;margin-bottom:4px}
+.product small{color:var(--muted)}
+label{
+ display:block;font-size:11px;color:var(--muted);
+ margin:12px 0 6px
+}
+select,input{
+ width:100%;background:#091a29;color:var(--txt);
+ border:1px solid var(--line);border-radius:8px;
+ padding:10px;font-size:13px
+}
+button{
+ border:0;border-radius:8px;padding:10px 12px;
+ background:var(--accent);color:#061522;
+ font-weight:750;cursor:pointer;width:100%;margin-top:10px
+}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{
+ background:#0a1b2a;border:1px solid var(--line);
+ padding:10px;border-radius:9px
+}
+.stat small{display:block;color:var(--muted);font-size:10px}
+.stat b{display:block;margin-top:6px;font-size:16px}
+.pallet-list{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pallet-chip{
+ border:1px solid var(--line);border-radius:8px;
+ padding:8px 5px;text-align:center;font-size:11px;
+ color:#c5d6e2;cursor:pointer
+}
+.pallet-chip.active{
+ border-color:var(--accent);background:#153650;color:#fff
+}
 .note{font-size:11px;line-height:1.5;color:var(--muted);margin-top:10px}
-@media(max-width:900px){main{grid-template-columns:1fr;padding:9px}.side{display:grid;grid-template-columns:1fr 1fr}#view{height:55vh;min-height:350px}}
-@media(max-width:560px){header{padding:0 12px}.side{display:flex}#view{height:52vh;min-height:320px}.hint{max-width:120px;text-align:right}}
-.explore-tools{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 24px)}
-.hud-btn{width:auto;margin:0;padding:8px 10px;background:#102b40;color:#eaf6ff;border:1px solid #42647d;border-radius:8px;font-size:11px}
-.hud-btn.active{background:#55b8ff;color:#061522;border-color:#8bd0ff}
-#minimapWrap{position:absolute;right:12px;bottom:12px;width:190px;padding:8px;background:#071522ef;border:1px solid #55b8ff;border-radius:16px;box-shadow:0 8px 24px #0008;z-index:2;pointer-events:none}
-#minimapTitle{display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:800;color:#bfe5ff;margin:0 2px 5px}
+
+.explore-tools{
+ position:absolute;top:12px;right:12px;z-index:3;
+ display:flex;gap:6px;flex-wrap:wrap;
+ justify-content:flex-end;max-width:calc(100% - 24px)
+}
+.hud-btn{
+ width:auto;margin:0;padding:8px 10px;
+ background:#102b40;color:#eaf6ff;
+ border:1px solid #42647d;border-radius:8px;font-size:11px
+}
+.hud-btn.active{
+ background:#55b8ff;color:#061522;border-color:#8bd0ff
+}
+#minimapWrap{
+ position:absolute;right:12px;bottom:12px;width:190px;
+ padding:8px;background:#071522ef;
+ border:1px solid #55b8ff;border-radius:16px;
+ box-shadow:0 8px 24px #0008;z-index:2;pointer-events:none
+}
+#minimapTitle{
+ display:flex;justify-content:space-between;align-items:center;
+ font-size:10px;font-weight:800;color:#bfe5ff;margin:0 2px 5px
+}
 #minimap{display:block;width:100%;height:auto;border-radius:9px}
-#movePad{position:absolute;left:14px;bottom:14px;width:116px;height:116px;border-radius:50%;background:#071522a8;border:1px solid #8ba9bd88;z-index:3;display:none;touch-action:none}
-#movePad:before{content:"";position:absolute;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-50%);border:1px solid #8ba9bd55;border-radius:50%}
-#moveStick{position:absolute;left:38px;top:38px;width:40px;height:40px;border-radius:50%;background:#55b8ffdd;border:2px solid #d9f1ff;box-shadow:0 2px 10px #0008;pointer-events:none}
-#exploreHint{position:absolute;left:12px;top:48px;z-index:2;background:#071522d9;border:1px solid #35536b;border-radius:8px;padding:7px 9px;color:#bfd0dc;font-size:10px;display:none;pointer-events:none}
+#movePad{
+ position:absolute;left:14px;bottom:14px;width:116px;height:116px;
+ border-radius:50%;background:#071522a8;
+ border:1px solid #8ba9bd88;z-index:3;display:none;touch-action:none
+}
+#movePad:before{
+ content:"";position:absolute;left:50%;top:50%;
+ width:36px;height:36px;transform:translate(-50%,-50%);
+ border:1px solid #8ba9bd55;border-radius:50%
+}
+#moveStick{
+ position:absolute;left:38px;top:38px;width:40px;height:40px;
+ border-radius:50%;background:#55b8ffdd;
+ border:2px solid #d9f1ff;box-shadow:0 2px 10px #0008;
+ pointer-events:none
+}
+#exploreHint{
+ position:absolute;left:12px;top:48px;z-index:2;
+ background:#071522d9;border:1px solid #35536b;
+ border-radius:8px;padding:7px 9px;color:#bfd0dc;
+ font-size:10px;display:none;pointer-events:none
+}
+@media(max-width:900px){
+ main{grid-template-columns:1fr;padding:9px}
+ .side{display:grid;grid-template-columns:1fr 1fr}
+ #view{height:55vh;min-height:350px}
+}
 @media(max-width:560px){
+ header{padding:0 12px}
+ .side{display:flex}
+ #view{height:52vh;min-height:320px}
+ .hint{max-width:120px;text-align:right}
  #minimapWrap{width:150px;right:8px;bottom:8px;padding:6px}
  #movePad{width:104px;height:104px;left:10px;bottom:10px}
  #moveStick{left:32px;top:32px}
@@ -46,62 +171,130 @@ button{border:0;border-radius:8px;padding:10px 12px;background:var(--accent);col
  .hud-btn{font-size:10px;padding:7px 8px}
 }
 </style>
+
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+ }
+}
 </script>
 </head>
+
 <body>
-<header><div><div class="brand">AZKO <span>STORE SIMULATOR</span></div><div class="sub">Citimall Tuban • 3D Store Layout • Prototype</div></div><div class="pill">LAYOUT TETAP</div></header>
+
+<header>
+ <div>
+  <div class="brand">AZKO <span>STORE SIMULATOR</span></div>
+  <div class="sub">Citimall Tuban • 3D Store Layout • Prototype</div>
+ </div>
+ <div class="pill">LAYOUT TETAP</div>
+</header>
+
 <main>
+
 <section class="stage">
- <div class="stagehead"><div><strong>Denah Toko 3D</strong><div class="hint">Pilih palet display untuk melihat dan mengatur produk</div></div><div class="hint">Drag: putar • Scroll/pinch: zoom</div></div>
- <div id="view">
-   <div class="overlay">Klik palet P01–P11 untuk memilih display</div>
-   <div class="explore-tools">
-    <button class="hud-btn" id="exploreToggle">Mulai Jelajah</button>
-    <button class="hud-btn" id="thirdBtn">Third Person</button>
-    <button class="hud-btn" id="firstBtn">First Person</button>
-   </div>
-   <div id="exploreHint">WASD / tombol panah untuk berjalan • Drag untuk melihat arah</div>
-   <div id="minimapWrap">
-    <div id="minimapTitle"><span>MINIMAP</span><span id="mapCoords">X 0.0 • Z 0.0</span></div>
-    <canvas id="minimap" width="300" height="222"></canvas>
-   </div>
-   <div id="movePad" aria-label="Joystick virtual"><div id="moveStick"></div></div>
+ <div class="stagehead">
+  <div>
+   <strong>Denah Toko 3D</strong>
+   <div class="hint">Pilih palet display untuk melihat dan mengatur produk</div>
   </div>
+  <div class="hint">Drag: putar • Scroll/pinch: zoom</div>
+ </div>
+
+ <div id="view">
+
+  <div class="overlay">
+   Klik palet P01–P11 untuk memilih display
+  </div>
+
+  <div class="explore-tools">
+   <button class="hud-btn" id="exploreToggle">Mulai Jelajah</button>
+   <button class="hud-btn" id="thirdBtn">Third Person</button>
+   <button class="hud-btn" id="firstBtn">First Person</button>
+  </div>
+
+  <div id="exploreHint">
+   WASD / tombol panah untuk berjalan • Drag untuk melihat arah
+  </div>
+
+  <div id="minimapWrap">
+   <div id="minimapTitle">
+    <span>MINIMAP</span>
+    <span id="mapCoords">X 0.0 • Z 0.0</span>
+   </div>
+   <canvas id="minimap" width="300" height="222"></canvas>
+  </div>
+
+  <div id="movePad" aria-label="Joystick virtual">
+   <div id="moveStick"></div>
+  </div>
+
+ </div>
 </section>
+
 <aside class="side">
+
  <section class="panel">
-  <div class="pallet-title"><h3>Palet Terpilih</h3><span class="pill" id="palletCode">P01</span></div>
-  <div class="product"><div class="thumb" id="productIcon">🌀</div><div><b id="productName">Kipas Angin</b><small id="productArticle">Artikel: AZ-10001</small></div></div>
+  <div class="pallet-title">
+   <h3>Palet Terpilih</h3>
+   <span class="pill" id="palletCode">P01</span>
+  </div>
+
+  <div class="product">
+   <div class="thumb" id="productIcon">🌀</div>
+   <div>
+    <b id="productName">Kipas Angin</b>
+    <small id="productArticle">Artikel: AZ-10001</small>
+   </div>
+  </div>
+
   <div class="stats">
    <div class="stat"><small>Unit terjual</small><b id="units">45</b></div>
    <div class="stat"><small>Omzet</small><b id="revenue">Rp13,5 jt</b></div>
    <div class="stat"><small>Rata-rata / hari</small><b id="daily">1,5 unit</b></div>
    <div class="stat"><small>Sell-through</small><b id="sell">75%</b></div>
   </div>
+
   <label for="productSelect">Ganti produk pada palet ini</label>
   <select id="productSelect"></select>
+
   <button id="apply">Terapkan Produk</button>
-  <div class="note">Prototype menggunakan data contoh. Penggantian produk tersimpan sementara di browser sampai koneksi Google Sheets diaktifkan.</div>
+
+  <div class="note">
+   Prototype menggunakan data contoh. Penggantian produk tersimpan sementara di browser sampai koneksi Google Sheets diaktifkan.
+  </div>
  </section>
+
  <section class="panel">
-  <h3>Daftar Area Display</h3><div class="pallet-list" id="palletList"></div>
-  <div class="note">Posisi palet merupakan bagian dari template layout dan tidak dapat dipindahkan. Setiap palet mempunyai ID permanen.</div>
+  <h3>Daftar Area Display</h3>
+  <div class="pallet-list" id="palletList"></div>
+  <div class="note">
+   Posisi palet merupakan bagian dari template layout dan tidak dapat dipindahkan. Setiap palet mempunyai ID permanen.
+  </div>
  </section>
+
  <section class="panel">
   <h3>Performa Display</h3>
   <div class="stats">
    <div class="stat"><small>Palet terbaik</small><b id="best">P03</b></div>
    <div class="stat"><small>Total palet</small><b>11</b></div>
   </div>
-  <div class="note">Analisis final akan menghitung penjualan selama periode display, membandingkan baseline sebelum display, dan memberi ranking efektivitas antar-palet.</div>
+  <div class="note">
+   Analisis final akan menghitung penjualan selama periode display, membandingkan baseline sebelum display, dan memberi ranking efektivitas antar-palet.
+  </div>
  </section>
+
 </aside>
 </main>
+
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+
+// ======================================
+// 1. DATA PRODUK
+// ======================================
 
 const products=[
  {id:'AZ-10001',name:'Kipas Angin',icon:'🌀',units:45,revenue:13500000,daily:1.5,sell:75},
@@ -116,189 +309,991 @@ const products=[
  {id:'AZ-10010',name:'Teko Listrik',icon:'☕',units:26,revenue:3900000,daily:.87,sell:58},
  {id:'AZ-10011',name:'Sapu & Pel',icon:'🧹',units:40,revenue:2000000,daily:1.33,sell:70}
 ];
-// Posisi palet dari sketsa kertas (x kanan, z ke bawah/depan toko; pintu masuk di z negatif)
-const pts=[[-4.10,-2.10],[-3.93,-2.88],[-3.15,-3.76],[-1.16,-3.61],[.86,-3.52],[2.25,-2.55],[-.04,1.18],[.04,-.43],[1.42,1.22],[1.42,-.45],[4.31,-2.68]];
-const pallets=pts.map((q,i)=>({id:'P'+String(i+1).padStart(2,'0'),x:q[0],z:q[1],product:i}));
-// Objek tetap [x,z,lebar,dalam,tinggi,warna,bentuk]
-const RED=0x8f1a1a,SH=0x47677b,TB=0xb9c7d0,DK=0x27485e;
-const SOL=[
- [-5.3,-4.05,3.4,.8,2.6,RED],[4.25,-4.05,5.3,.8,2.6,RED],          // dinding merah kiri & kanan pintu masuk
- [-1.61,-3.5,.1,.5,1,SH],[-.58,-3.5,.1,.5,1,SH],                    // tiang kecil di pintu masuk
- [-4.85,-2.4,.4,2,1.4,SH],[-4.85,.35,.4,2.3,1.4,SH],[-2.4,.25,.4,3,1.4,SH],
- [-4.5,3.4,4.2,.45,1.4,SH],[3.3,.5,.4,2.6,1.4,SH],[4,-1.65,2,.4,1.4,SH],[4.45,1.7,1.7,.4,1.4,SH],[4.15,3.4,1.9,.35,1.4,SH],
- [-4.08,1.18,.7,1.15,.75,TB],[-4.23,-.22,.6,.6,.75,TB],[.26,2.55,.8,.65,.75,0x2d3d48],[1.95,2.55,1.15,.65,.75,TB],[4.2,2.58,1.3,.7,.75,TB],[2.58,-.15,.5,.5,.75,TB],
- [6.1,.25,1.2,3.1,.95,DK],[5.9,-2.7,1,.6,.95,DK],                   // kasir
- [-1.01,-2.21,.9,.9,.9,0xd9a441,'r']                                // atraktor (bulat)
+
+// ======================================
+// 2. POSISI PALET BARU
+// ======================================
+
+// Koordinat X = kanan/kiri
+// Koordinat Z = depan/belakang
+// Semua palet dibuat lebih renggang.
+// Lorong utama bagian tengah dibuat lebih terbuka.
+
+const pts=[
+ [-3.6,-1.7],  // P01
+ [-3.2,-3.3],  // P02
+ [-1.2,-3.7],  // P03
+ [ 1.0,-3.6],  // P04
+ [ 3.3,-2.8],  // P05
+ [ 4.8,-0.2],  // P06
+ [-3.4, 1.5],  // P07
+ [-0.1,-0.1],  // P08
+ [ 2.0, 1.6],  // P09
+ [ 2.0,-0.8],  // P10
+ [ 4.8,-2.8]   // P11
 ];
-let selected='P01',meshes={};
+
+const pallets=pts.map((q,i)=>({
+ id:'P'+String(i+1).padStart(2,'0'),
+ x:q[0],
+ z:q[1],
+ product:i
+}));
+
+// ======================================
+// 3. OBJEK PERMANEN TOKO
+// ======================================
+
+const RED=0x8f1a1a;
+const SH=0x47677b;
+const TB=0xb9c7d0;
+const DK=0x27485e;
+
+const SOL=[
+ [-5.3,-4.05,3.4,.8,2.6,RED],
+ [4.25,-4.05,5.3,.8,2.6,RED],
+
+ [-1.61,-3.5,.1,.5,1,SH],
+ [-.58,-3.5,.1,.5,1,SH],
+
+ [-4.85,-2.4,.4,2,1.4,SH],
+ [-4.85,.35,.4,2.3,1.4,SH],
+ [-2.4,.25,.4,3,1.4,SH],
+
+ [-4.5,3.4,4.2,.45,1.4,SH],
+ [3.3,.5,.4,2.6,1.4,SH],
+ [4,-1.65,2,.4,1.4,SH],
+ [4.45,1.7,1.7,.4,1.4,SH],
+ [4.15,3.4,1.9,.35,1.4,SH],
+
+ [-4.08,1.18,.7,1.15,.75,TB],
+ [-4.23,-.22,.6,.6,.75,TB],
+ [.26,2.55,.8,.65,.75,0x2d3d48],
+ [1.95,2.55,1.15,.65,.75,TB],
+ [4.2,2.58,1.3,.7,.75,TB],
+ [2.58,-.15,.5,.5,.75,TB],
+
+ [6.1,.25,1.2,3.1,.95,DK],
+ [5.9,-2.7,1,.6,.95,DK],
+
+ [-1.01,-2.21,.9,.9,.9,0xd9a441,'r']
+];
+
+let selected='P01';
+let meshes={};
+
 const host=document.getElementById('view');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b1d2c);
-const camera=new THREE.PerspectiveCamera(42,host.clientWidth/host.clientHeight,.1,100);
-const HOME=new THREE.Vector3(6,12,9);camera.position.copy(HOME);
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x0b1d2c);
+
+const camera=new THREE.PerspectiveCamera(
+ 42,host.clientWidth/host.clientHeight,.1,100
+);
+
+const HOME=new THREE.Vector3(6,12,9);
+camera.position.copy(HOME);
+
 let renderer;
-try{renderer=new THREE.WebGLRenderer({antialias:true})}catch(err){host.innerHTML='<div style="padding:24px;color:#fff">Browser ini tidak dapat menjalankan WebGL. Coba Chrome terbaru dan aktifkan akselerasi grafis.</div>';throw err}
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;host.appendChild(renderer.domElement);
-const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,0,-.5);controls.enableDamping=true;controls.maxPolarAngle=Math.PI/2.05;controls.minDistance=6;controls.maxDistance=30;
+
+try{
+ renderer=new THREE.WebGLRenderer({antialias:true});
+}catch(err){
+ host.innerHTML=
+ '<div style="padding:24px;color:#fff">Browser ini tidak dapat menjalankan WebGL. Coba Chrome terbaru dan aktifkan akselerasi grafis.</div>';
+ throw err;
+}
+
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+host.appendChild(renderer.domElement);
+
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.target.set(0,0,-.5);
+controls.enableDamping=true;
+controls.maxPolarAngle=Math.PI/2.05;
+controls.minDistance=6;
+controls.maxDistance=30;
+
 scene.add(new THREE.HemisphereLight(0xd9efff,0x26394a,2));
-const light=new THREE.DirectionalLight(0xffffff,2.4);light.position.set(-5,12,8);light.castShadow=true;Object.assign(light.shadow.camera,{left:-12,right:12,top:10,bottom:-10});scene.add(light);
-const mat=(color,roughness=.8)=>new THREE.MeshStandardMaterial({color,roughness});
-function cube(parent,x,y,z,w,h,d,material){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-cube(scene,0,-.18,0,14,.3,9,mat(0xcbd4d9));
-cube(scene,0,-.18,-5.5,14,.3,2,mat(0x7d8b94)); // area luar pintu masuk
-const wallmat=mat(0x8fa5b2);
-cube(scene,-7,1.1,0,.18,2.2,9,wallmat);cube(scene,7,1.1,0,.18,2.2,9,wallmat);cube(scene,0,1.1,4.5,14,2.2,.18,wallmat);
-SOL.forEach(s=>{
- if(s[6]==='r'){const m=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,s[4],32),mat(s[5]));m.position.set(s[0],s[4]/2,s[1]);m.castShadow=true;scene.add(m)}
- else{cube(scene,s[0],s[4]/2,s[1],s[2],s[4],s[3],mat(s[5]));if(s[5]===SH)cube(scene,s[0],s[4]+.03,s[1],s[2]+.04,.06,s[3]+.04,mat(0xd5e0e5))}
+
+const light=new THREE.DirectionalLight(0xffffff,2.4);
+light.position.set(-5,12,8);
+light.castShadow=true;
+
+Object.assign(light.shadow.camera,{
+ left:-12,right:12,top:10,bottom:-10
 });
 
-function makeLabel(text,w=.9){const c=document.createElement('canvas');c.width=256;c.height=96;const ctx=c.getContext('2d');ctx.fillStyle='#102c40';ctx.fillRect(0,0,256,96);ctx.fillStyle='#fff';ctx.font=`bold ${text.length>4?36:48}px Arial`;ctx.textAlign='center';ctx.fillText(text,128,64);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));s.scale.set(w,w*.375,1);return s}
-[['KASIR',6.1,1.4,.25],['SYNC',-4.5,1.8,3.4],['ATRAKTOR',-1.01,1.3,-2.21]].forEach(l=>{const s=makeLabel(l[0],1.3);s.position.set(l[1],l[2],l[3]);scene.add(s)});
+scene.add(light);
 
-// Logo AZKO neon pada dinding merah kiri pintu masuk (sisi dalam & luar)
+const mat=(color,roughness=.8)=>
+ new THREE.MeshStandardMaterial({color,roughness});
+
+function cube(parent,x,y,z,w,h,d,material){
+ const m=new THREE.Mesh(
+  new THREE.BoxGeometry(w,h,d),
+  material
+ );
+ m.position.set(x,y,z);
+ m.castShadow=true;
+ m.receiveShadow=true;
+ parent.add(m);
+ return m;
+}
+
+// Lantai
+cube(scene,0,-.18,0,14,.3,9,mat(0xcbd4d9));
+
+// Area luar pintu masuk
+cube(scene,0,-.18,-5.5,14,.3,2,mat(0x7d8b94));
+
+// Dinding
+const wallmat=mat(0x8fa5b2);
+
+cube(scene,-7,1.1,0,.18,2.2,9,wallmat);
+cube(scene,7,1.1,0,.18,2.2,9,wallmat);
+cube(scene,0,1.1,4.5,14,2.2,.18,wallmat);
+
+// Objek tetap
+SOL.forEach(s=>{
+ if(s[6]==='r'){
+  const m=new THREE.Mesh(
+   new THREE.CylinderGeometry(.45,.45,s[4],32),
+   mat(s[5])
+  );
+  m.position.set(s[0],s[4]/2,s[1]);
+  m.castShadow=true;
+  scene.add(m);
+ }else{
+  cube(
+   scene,s[0],s[4]/2,s[1],
+   s[2],s[4],s[3],mat(s[5])
+  );
+
+  if(s[5]===SH){
+   cube(
+    scene,s[0],s[4]+.03,s[1],
+    s[2]+.04,.06,s[3]+.04,
+    mat(0xd5e0e5)
+   );
+  }
+ }
+});
+
+// ======================================
+// 4. LABEL OBJEK
+// ======================================
+
+function makeLabel(text,w=.9){
+ const c=document.createElement('canvas');
+ c.width=256;c.height=96;
+
+ const ctx=c.getContext('2d');
+ ctx.fillStyle='#102c40';
+ ctx.fillRect(0,0,256,96);
+
+ ctx.fillStyle='#fff';
+ ctx.font=`bold ${text.length>4?36:48}px Arial`;
+ ctx.textAlign='center';
+ ctx.fillText(text,128,64);
+
+ const s=new THREE.Sprite(
+  new THREE.SpriteMaterial({
+   map:new THREE.CanvasTexture(c)
+  })
+ );
+
+ s.scale.set(w,w*.375,1);
+ return s;
+}
+
+[
+ ['KASIR',6.1,1.4,.25],
+ ['SYNC',-4.5,1.8,3.4],
+ ['ATRAKTOR',-1.01,1.3,-2.21]
+].forEach(l=>{
+ const s=makeLabel(l[0],1.3);
+ s.position.set(l[1],l[2],l[3]);
+ scene.add(s);
+});
+
+// ======================================
+// 5. LOGO AZKO
+// ======================================
+
 function neonCanvas(){
- const c=document.createElement('canvas');c.width=1024;c.height=420;const x=c.getContext('2d');
- x.textAlign='center';x.textBaseline='middle';x.font='bold 260px Arial,sans-serif';
- const t='az•ko';
- x.shadowColor='#ff8a8a';x.fillStyle='#ffb3b3';
- for(const b of [70,45,25]){x.shadowBlur=b;x.fillText(t,512,215)}
- x.shadowColor='#fff';x.shadowBlur=14;x.fillStyle='#fff';x.fillText(t,512,215);
- const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;return tx;
-}
-const neonTex=neonCanvas();
-const neonMat=new THREE.MeshBasicMaterial({map:neonTex,transparent:true,toneMapped:false,depthWrite:false});
-const neonIn=new THREE.Mesh(new THREE.PlaneGeometry(3.1,1.27),neonMat);neonIn.position.set(-5.3,1.5,-3.64);scene.add(neonIn);
-const neonOut=neonIn.clone();neonOut.position.set(-5.3,1.5,-4.46);neonOut.rotation.y=Math.PI;scene.add(neonOut);
-const glow=new THREE.PointLight(0xff9a9a,8,7);glow.position.set(-5.3,1.5,-3.0);scene.add(glow);
-const glow2=new THREE.PointLight(0xff9a9a,6,6);glow2.position.set(-5.3,1.5,-5.3);scene.add(glow2);
+ const c=document.createElement('canvas');
+ c.width=1024;c.height=420;
 
-// Palet AZKO x Citimall Tuban
+ const x=c.getContext('2d');
+ x.textAlign='center';
+ x.textBaseline='middle';
+ x.font='bold 260px Arial,sans-serif';
+
+ const t='az•ko';
+
+ x.shadowColor='#ff8a8a';
+ x.fillStyle='#ffb3b3';
+
+ for(const b of [70,45,25]){
+  x.shadowBlur=b;
+  x.fillText(t,512,215);
+ }
+
+ x.shadowColor='#fff';
+ x.shadowBlur=14;
+ x.fillStyle='#fff';
+ x.fillText(t,512,215);
+
+ const tx=new THREE.CanvasTexture(c);
+ tx.colorSpace=THREE.SRGBColorSpace;
+ return tx;
+}
+
+const neonTex=neonCanvas();
+
+const neonMat=new THREE.MeshBasicMaterial({
+ map:neonTex,
+ transparent:true,
+ toneMapped:false,
+ depthWrite:false
+});
+
+const neonIn=new THREE.Mesh(
+ new THREE.PlaneGeometry(3.1,1.27),
+ neonMat
+);
+
+neonIn.position.set(-5.3,1.5,-3.64);
+scene.add(neonIn);
+
+const neonOut=neonIn.clone();
+neonOut.position.set(-5.3,1.5,-4.46);
+neonOut.rotation.y=Math.PI;
+scene.add(neonOut);
+
+const glow=new THREE.PointLight(0xff9a9a,8,7);
+glow.position.set(-5.3,1.5,-3.0);
+scene.add(glow);
+
+const glow2=new THREE.PointLight(0xff9a9a,6,6);
+glow2.position.set(-5.3,1.5,-5.3);
+scene.add(glow2);
+
+// ======================================
+// 6. PALET DISPLAY AZKO
+// ======================================
+
 function woodCanvas(w,h,logo){
- const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
- x.fillStyle='#7b2b22';x.fillRect(0,0,w,h);
- for(let i=0;i<h;i+=3){x.fillStyle=`rgba(${i%2?'60,15,10':'150,60,45'},.12)`;x.fillRect(0,i,w,1+(i%3))}
- if(logo){x.fillStyle='#fff';x.font='bold 70px Arial';x.fillText('az•ko',34,100);x.font='bold 48px Arial';x.fillText('Citimall',w-260,78);x.font='22px Arial';x.fillText('Tuban',w-150,110)}
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+ const c=document.createElement('canvas');
+ c.width=w;c.height=h;
+
+ const x=c.getContext('2d');
+ x.fillStyle='#7b2b22';
+ x.fillRect(0,0,w,h);
+
+ for(let i=0;i<h;i+=3){
+  x.fillStyle=`rgba(${i%2?'60,15,10':'150,60,45'},.12)`;
+  x.fillRect(0,i,w,1+(i%3));
+ }
+
+ if(logo){
+  x.fillStyle='#fff';
+  x.font='bold 70px Arial';
+  x.fillText('az•ko',34,100);
+
+  x.font='bold 48px Arial';
+  x.fillText('Citimall',w-260,78);
+
+  x.font='22px Arial';
+  x.fillText('Tuban',w-150,110);
+ }
+
+ const t=new THREE.CanvasTexture(c);
+ t.colorSpace=THREE.SRGBColorSpace;
+ return t;
 }
-const sideMat=new THREE.MeshStandardMaterial({map:woodCanvas(800,150,true),roughness:.7});
-const topMat=new THREE.MeshStandardMaterial({map:woodCanvas(256,256,false),roughness:.65});
-const palletMats=[sideMat,sideMat,topMat,topMat,sideMat,sideMat];
-const boxMat=mat(0xd3a65f);
-const productColor=i=>new THREE.Color().setHSL((i*.09)%1,.35,.62);
+
+const sideMat=new THREE.MeshStandardMaterial({
+ map:woodCanvas(800,150,true),
+ roughness:.7
+});
+
+const topMat=new THREE.MeshStandardMaterial({
+ map:woodCanvas(256,256,false),
+ roughness:.65
+});
+
+const palletMats=[
+ sideMat,sideMat,topMat,topMat,sideMat,sideMat
+];
+
+const productColor=i=>
+ new THREE.Color().setHSL((i*.09)%1,.35,.62);
+
 function makePallet(p){
- const g=new THREE.Group();g.position.set(p.x,0,p.z);scene.add(g);
- const base=new THREE.Mesh(new THREE.BoxGeometry(.75,.14,.75),palletMats);base.position.y=.07;base.castShadow=base.receiveShadow=true;g.add(base);
+ const g=new THREE.Group();
+ g.position.set(p.x,0,p.z);
+ scene.add(g);
+
+ const base=new THREE.Mesh(
+  new THREE.BoxGeometry(.75,.14,.75),
+  palletMats
+ );
+
+ base.position.y=.07;
+ base.castShadow=base.receiveShadow=true;
+ g.add(base);
+
  const boxes=[];
- for(let i=0;i<4;i++)boxes.push(cube(g,(i%2-.5)*.34,.35,(Math.floor(i/2)-.5)*.34,.31,.42,.31,mat(productColor(p.product))));
+
+ for(let i=0;i<4;i++){
+  boxes.push(
+   cube(
+    g,
+    (i%2-.5)*.34,
+    .35,
+    (Math.floor(i/2)-.5)*.34,
+    .31,.42,.31,
+    mat(productColor(p.product))
+   )
+  );
+ }
+
  cube(g,0,.58,0,.68,.05,.68,mat(0x3c718e));
- const ring=new THREE.Mesh(new THREE.BoxGeometry(.9,.8,.9),new THREE.MeshBasicMaterial({color:0x55b8ff,wireframe:true,transparent:true,opacity:0,depthWrite:false}));ring.position.y=.4;g.add(ring);
- const lb=makeLabel(p.id,.75);lb.position.set(0,.95,0);g.add(lb);
- g.userData={pallet:p,ring,boxes};meshes[p.id]=g;
+
+ const ring=new THREE.Mesh(
+  new THREE.BoxGeometry(.9,.8,.9),
+  new THREE.MeshBasicMaterial({
+   color:0x55b8ff,
+   wireframe:true,
+   transparent:true,
+   opacity:0,
+   depthWrite:false
+  })
+ );
+
+ ring.position.y=.4;
+ g.add(ring);
+
+ const lb=makeLabel(p.id,.75);
+ lb.position.set(0,.95,0);
+ g.add(lb);
+
+ g.userData={
+  pallet:p,
+  ring,
+  boxes
+ };
+
+ meshes[p.id]=g;
 }
+
 pallets.forEach(makePallet);
 
-const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
-function selectPallet(id){selected=id;const p=pallets.find(v=>v.id===id);document.getElementById('palletCode').textContent=id;document.getElementById('productSelect').value=String(p.product);pallets.forEach(v=>{meshes[v.id].userData.ring.material.opacity=v.id===id?.85:0});renderInfo();renderList()}
-function renderInfo(){const p=pallets.find(v=>v.id===selected),d=products[p.product];document.getElementById('productName').textContent=d.name;document.getElementById('productArticle').textContent='Artikel: '+d.id;document.getElementById('productIcon').textContent=d.icon;document.getElementById('units').textContent=d.units;document.getElementById('revenue').textContent='Rp'+(d.revenue/1e6).toFixed(1).replace('.',',')+' jt';document.getElementById('daily').textContent=String(d.daily).replace('.',',')+' unit';document.getElementById('sell').textContent=d.sell+'%'}
-function renderList(){document.getElementById('palletList').innerHTML=pallets.map(p=>`<div class="pallet-chip ${p.id===selected?'active':''}" data-id="${p.id}">${p.id}<br><span style="color:#8ea8ba">${products[p.product].name}</span></div>`).join('');document.querySelectorAll('.pallet-chip').forEach(el=>el.onclick=()=>selectPallet(el.dataset.id))}
-const select=document.getElementById('productSelect');select.innerHTML=products.map((p,i)=>`<option value="${i}">${p.id} — ${p.name}</option>`).join('');
-document.getElementById('apply').onclick=()=>{const p=pallets.find(v=>v.id===selected);p.product=Number(select.value);meshes[selected].userData.boxes.forEach(b=>b.material=mat(productColor(p.product)));renderInfo();renderList()};
-renderer.domElement.addEventListener('pointerdown',e=>{const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(Object.values(meshes),true);if(hits.length){let o=hits[0].object;while(o&&!o.userData.pallet)o=o.parent;if(o?.userData.pallet)selectPallet(o.userData.pallet.id)}});
+// ======================================
+// 7. PEMILIHAN PALET
+// ======================================
 
-// ===== EKSPLORASI PEMAIN + MINIMAP =====
-const player={x:-2.6,z:-5.2,yaw:Math.PI,speed:3.2,moving:false,keys:{},joystick:{x:0,y:0},mode:'third',active:false};
-const playerRoot=new THREE.Group();scene.add(playerRoot);
-const playerBody=new THREE.Group();playerRoot.add(playerBody);
-const bodyMat=mat(0x2f9fe8),darkMat=mat(0x173b55),skinMat=mat(0xe2b58f);
-cube(playerBody,0,1.05,0,.48,.68,.28,bodyMat);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.19,16,12),skinMat);head.position.set(0,1.55,0);head.castShadow=true;playerBody.add(head);
-cube(playerBody,-.14,.48,0,.15,.55,.18,darkMat);cube(playerBody,.14,.48,0,.15,.55,.18,darkMat);
-cube(playerBody,0,1.05,.17,.28,.18,.035,darkMat);
-playerRoot.position.set(player.x,0,player.z);playerRoot.rotation.y=player.yaw;
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
 
-const minimap=document.getElementById('minimap'),mapCtx=minimap.getContext('2d'),mapCoords=document.getElementById('mapCoords');
-const exploreToggle=document.getElementById('exploreToggle'),thirdBtn=document.getElementById('thirdBtn'),firstBtn=document.getElementById('firstBtn');
-const movePad=document.getElementById('movePad'),moveStick=document.getElementById('moveStick'),exploreHint=document.getElementById('exploreHint');
-let joystickPointer=null,lookPointer=null,lastLookX=0;
+function selectPallet(id){
+ selected=id;
 
-const K=264/14,wm=(x,z)=>({x:18+(x+7)*K,y:12+(z+6.2)*K});
-function drawMinimap(){
- const c=mapCtx;c.clearRect(0,0,300,222);c.fillStyle='#0c2030';c.fillRect(0,0,300,222);
- let a=wm(-7,-6.2),b=wm(7,-4.5);c.fillStyle='#7d8b94';c.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);
- a=wm(-7,-4.5);b=wm(7,4.5);c.fillStyle='#d2dce1';c.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);c.strokeStyle='#6e8798';c.lineWidth=3;c.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);
- SOL.forEach(s=>{const p=wm(s[0],s[1]);c.fillStyle='#'+s[5].toString(16).padStart(6,'0');
-  if(s[6]==='r'){c.beginPath();c.arc(p.x,p.y,s[2]*K/2,0,7);c.fill()}else c.fillRect(p.x-s[2]*K/2,p.y-s[3]*K/2,s[2]*K,s[3]*K)});
- pallets.forEach(p=>{const q=wm(p.x,p.z);c.fillStyle=p.id===selected?'#55b8ff':'#7b2b22';c.fillRect(q.x-7,q.y-7,14,14);c.fillStyle='#fff';c.font='bold 8px Arial';c.textAlign='center';c.fillText(p.id.slice(1),q.x,q.y+3)});
- const q=wm(player.x,player.z);
- c.save();c.translate(q.x,q.y);c.rotate(player.yaw);
- c.beginPath();c.moveTo(0,0);c.lineTo(-14,-25);c.lineTo(14,-25);c.closePath();c.fillStyle='#55b8ff55';c.fill();
- c.beginPath();c.arc(0,0,6,0,Math.PI*2);c.fillStyle='#fff';c.fill();c.lineWidth=3;c.strokeStyle='#087fc7';c.stroke();
- c.restore();
- mapCoords.textContent=`X ${player.x.toFixed(1)} • Z ${player.z.toFixed(1)}`;
+ const p=pallets.find(v=>v.id===id);
+
+ document.getElementById('palletCode').textContent=id;
+ document.getElementById('productSelect').value=String(p.product);
+
+ pallets.forEach(v=>{
+  meshes[v.id].userData.ring.material.opacity=
+   v.id===id?.85:0;
+ });
+
+ renderInfo();
+ renderList();
 }
-function setCameraMode(m){player.mode=m;thirdBtn.classList.toggle('active',m==='third');firstBtn.classList.toggle('active',m==='first')}
-function startExplore(){player.active=true;controls.enabled=false;exploreToggle.textContent='Keluar Jelajah';exploreToggle.classList.add('active');exploreHint.style.display='block';movePad.style.display='block';setCameraMode(player.mode)}
-function stopExplore(){player.active=false;controls.enabled=true;exploreToggle.textContent='Mulai Jelajah';exploreToggle.classList.remove('active');exploreHint.style.display='none';movePad.style.display='none';playerRoot.visible=true;camera.position.copy(HOME);controls.target.set(0,0,-.5);controls.update()}
-exploreToggle.onclick=()=>player.active?stopExplore():startExplore();
-thirdBtn.onclick=()=>setCameraMode('third');firstBtn.onclick=()=>setCameraMode('first');
 
-window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){player.keys[k]=true;if(player.active)e.preventDefault()}});
-window.addEventListener('keyup',e=>{player.keys[e.key.toLowerCase()]=false});
-window.addEventListener('blur',()=>{player.keys={};player.joystick.x=0;player.joystick.y=0});
-function padPoint(e){const r=movePad.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const max=r.width*.34,len=Math.hypot(dx,dy);if(len>max){dx=dx/len*max;dy=dy/len*max}player.joystick.x=dx/max;player.joystick.y=dy/max;moveStick.style.transform=`translate(${dx}px,${dy}px)`}
-movePad.addEventListener('pointerdown',e=>{joystickPointer=e.pointerId;movePad.setPointerCapture(e.pointerId);padPoint(e)});
-movePad.addEventListener('pointermove',e=>{if(e.pointerId===joystickPointer)padPoint(e)});
-function releasePad(e){if(e.pointerId!==joystickPointer)return;joystickPointer=null;player.joystick.x=0;player.joystick.y=0;moveStick.style.transform='translate(0,0)'}
-movePad.addEventListener('pointerup',releasePad);movePad.addEventListener('pointercancel',releasePad);
-renderer.domElement.addEventListener('pointerdown',e=>{if(!player.active)return;lookPointer=e.pointerId;lastLookX=e.clientX});
-renderer.domElement.addEventListener('pointermove',e=>{if(!player.active||lookPointer!==e.pointerId)return;player.yaw-=(e.clientX-lastLookX)*.006;lastLookX=e.clientX});
-renderer.domElement.addEventListener('pointerup',e=>{if(e.pointerId===lookPointer)lookPointer=null});
-renderer.domElement.addEventListener('pointercancel',()=>lookPointer=null);
+function renderInfo(){
+ const p=pallets.find(v=>v.id===selected);
+ const d=products[p.product];
+
+ document.getElementById('productName').textContent=d.name;
+ document.getElementById('productArticle').textContent='Artikel: '+d.id;
+ document.getElementById('productIcon').textContent=d.icon;
+ document.getElementById('units').textContent=d.units;
+
+ document.getElementById('revenue').textContent=
+  'Rp'+(d.revenue/1e6).toFixed(1).replace('.',',')+' jt';
+
+ document.getElementById('daily').textContent=
+  String(d.daily).replace('.',',')+' unit';
+
+ document.getElementById('sell').textContent=d.sell+'%';
+}
+
+function renderList(){
+ document.getElementById('palletList').innerHTML=
+ pallets.map(p=>`
+  <div class="pallet-chip ${p.id===selected?'active':''}"
+   data-id="${p.id}">
+   ${p.id}<br>
+   <span style="color:#8ea8ba">
+    ${products[p.product].name}
+   </span>
+  </div>
+ `).join('');
+
+ document.querySelectorAll('.pallet-chip').forEach(el=>{
+  el.onclick=()=>selectPallet(el.dataset.id);
+ });
+}
+
+const select=document.getElementById('productSelect');
+
+select.innerHTML=products.map((p,i)=>
+ `<option value="${i}">${p.id} — ${p.name}</option>`
+).join('');
+
+document.getElementById('apply').onclick=()=>{
+ const p=pallets.find(v=>v.id===selected);
+
+ p.product=Number(select.value);
+
+ meshes[selected].userData.boxes.forEach(b=>{
+  b.material=mat(productColor(p.product));
+ });
+
+ renderInfo();
+ renderList();
+};
+
+renderer.domElement.addEventListener('pointerdown',e=>{
+ const r=renderer.domElement.getBoundingClientRect();
+
+ pointer.x=((e.clientX-r.left)/r.width)*2-1;
+ pointer.y=-((e.clientY-r.top)/r.height)*2+1;
+
+ raycaster.setFromCamera(pointer,camera);
+
+ const hits=raycaster.intersectObjects(
+  Object.values(meshes),true
+ );
+
+ if(hits.length){
+  let o=hits[0].object;
+
+  while(o&&!o.userData.pallet){
+   o=o.parent;
+  }
+
+  if(o?.userData.pallet){
+   selectPallet(o.userData.pallet.id);
+  }
+ }
+});
+
+// ======================================
+// 8. PLAYER / KARAKTER
+// ======================================
+
+const player={
+ x:-2.6,
+ z:-5.2,
+ y:0,
+ yaw:Math.PI,
+ speed:3.2,
+ moving:false,
+ keys:{},
+ joystick:{x:0,y:0},
+ mode:'third',
+ active:false
+};
+
+const playerRoot=new THREE.Group();
+scene.add(playerRoot);
+
+const playerBody=new THREE.Group();
+playerRoot.add(playerBody);
+
+const bodyMat=mat(0x2f9fe8);
+const darkMat=mat(0x173b55);
+const skinMat=mat(0xe2b58f);
+
+cube(playerBody,0,1.05,0,.48,.68,.28,bodyMat);
+
+const head=new THREE.Mesh(
+ new THREE.SphereGeometry(.19,16,12),
+ skinMat
+);
+
+head.position.set(0,1.55,0);
+head.castShadow=true;
+playerBody.add(head);
+
+cube(playerBody,-.14,.48,0,.15,.55,.18,darkMat);
+cube(playerBody,.14,.48,0,.15,.55,.18,darkMat);
+cube(playerBody,0,1.05,.17,.28,.18,.035,darkMat);
+
+playerRoot.position.set(player.x,0,player.z);
+playerRoot.rotation.y=player.yaw;
+
+// ======================================
+// 9. MINIMAP REAL TIME
+// ======================================
+
+const minimap=document.getElementById('minimap');
+const mapCtx=minimap.getContext('2d');
+const mapCoords=document.getElementById('mapCoords');
+
+const exploreToggle=document.getElementById('exploreToggle');
+const thirdBtn=document.getElementById('thirdBtn');
+const firstBtn=document.getElementById('firstBtn');
+
+const movePad=document.getElementById('movePad');
+const moveStick=document.getElementById('moveStick');
+const exploreHint=document.getElementById('exploreHint');
+
+let joystickPointer=null;
+let lookPointer=null;
+let lastLookX=0;
+
+const K=264/14;
+
+const wm=(x,z)=>({
+ x:18+(x+7)*K,
+ y:12+(z+6.2)*K
+});
+
+function drawMinimap(){
+ const c=mapCtx;
+
+ c.clearRect(0,0,300,222);
+
+ c.fillStyle='#0c2030';
+ c.fillRect(0,0,300,222);
+
+ let a=wm(-7,-6.2);
+ let b=wm(7,-4.5);
+
+ c.fillStyle='#7d8b94';
+ c.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);
+
+ a=wm(-7,-4.5);
+ b=wm(7,4.5);
+
+ c.fillStyle='#d2dce1';
+ c.fillRect(a.x,a.y,b.x-a.x,b.y-a.y);
+
+ c.strokeStyle='#6e8798';
+ c.lineWidth=3;
+ c.strokeRect(a.x,a.y,b.x-a.x,b.y-a.y);
+
+ SOL.forEach(s=>{
+  const p=wm(s[0],s[1]);
+
+  c.fillStyle='#'+s[5].toString(16).padStart(6,'0');
+
+  if(s[6]==='r'){
+   c.beginPath();
+   c.arc(p.x,p.y,s[2]*K/2,0,7);
+   c.fill();
+  }else{
+   c.fillRect(
+    p.x-s[2]*K/2,
+    p.y-s[3]*K/2,
+    s[2]*K,
+    s[3]*K
+   );
+  }
+ });
+
+ pallets.forEach(p=>{
+  const q=wm(p.x,p.z);
+
+  c.fillStyle=p.id===selected?'#55b8ff':'#7b2b22';
+  c.fillRect(q.x-7,q.y-7,14,14);
+
+  c.fillStyle='#fff';
+  c.font='bold 8px Arial';
+  c.textAlign='center';
+  c.fillText(p.id.slice(1),q.x,q.y+3);
+ });
+
+ const q=wm(player.x,player.z);
+
+ c.save();
+ c.translate(q.x,q.y);
+ c.rotate(player.yaw);
+
+ c.beginPath();
+ c.moveTo(0,0);
+ c.lineTo(-14,-25);
+ c.lineTo(14,-25);
+ c.closePath();
+ c.fillStyle='#55b8ff55';
+ c.fill();
+
+ c.beginPath();
+ c.arc(0,0,6,0,Math.PI*2);
+ c.fillStyle='#fff';
+ c.fill();
+
+ c.lineWidth=3;
+ c.strokeStyle='#087fc7';
+ c.stroke();
+
+ c.restore();
+
+ mapCoords.textContent=
+ `X ${player.x.toFixed(1)} • Z ${player.z.toFixed(1)}`;
+}
+
+// ======================================
+// 10. MODE EKSPLORASI
+// ======================================
+
+function setCameraMode(m){
+ player.mode=m;
+
+ thirdBtn.classList.toggle('active',m==='third');
+ firstBtn.classList.toggle('active',m==='first');
+}
+
+function startExplore(){
+ player.active=true;
+ controls.enabled=false;
+
+ exploreToggle.textContent='Keluar Jelajah';
+ exploreToggle.classList.add('active');
+
+ exploreHint.style.display='block';
+ movePad.style.display='block';
+
+ setCameraMode(player.mode);
+}
+
+function stopExplore(){
+ player.active=false;
+ controls.enabled=true;
+
+ player.keys={};
+ player.joystick.x=0;
+ player.joystick.y=0;
+
+ exploreToggle.textContent='Mulai Jelajah';
+ exploreToggle.classList.remove('active');
+
+ exploreHint.style.display='none';
+ movePad.style.display='none';
+
+ playerRoot.visible=true;
+
+ camera.position.copy(HOME);
+ controls.target.set(0,0,-.5);
+ controls.update();
+}
+
+exploreToggle.onclick=()=>{
+ player.active?stopExplore():startExplore();
+};
+
+thirdBtn.onclick=()=>setCameraMode('third');
+firstBtn.onclick=()=>setCameraMode('first');
+
+// ======================================
+// 11. KONTROL KEYBOARD
+// ======================================
+
+window.addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+
+ if([
+  'w','a','s','d',
+  'arrowup','arrowdown',
+  'arrowleft','arrowright'
+ ].includes(k)){
+  player.keys[k]=true;
+
+  if(player.active)e.preventDefault();
+ }
+});
+
+window.addEventListener('keyup',e=>{
+ player.keys[e.key.toLowerCase()]=false;
+});
+
+window.addEventListener('blur',()=>{
+ player.keys={};
+ player.joystick.x=0;
+ player.joystick.y=0;
+});
+
+// ======================================
+// 12. JOYSTICK HP
+// ======================================
+
+function padPoint(e){
+ const r=movePad.getBoundingClientRect();
+
+ const cx=r.left+r.width/2;
+ const cy=r.top+r.height/2;
+
+ let dx=e.clientX-cx;
+ let dy=e.clientY-cy;
+
+ const max=r.width*.34;
+ const len=Math.hypot(dx,dy);
+
+ if(len>max){
+  dx=dx/len*max;
+  dy=dy/len*max;
+ }
+
+ player.joystick.x=dx/max;
+ player.joystick.y=dy/max;
+
+ moveStick.style.transform=`translate(${dx}px,${dy}px)`;
+}
+
+movePad.addEventListener('pointerdown',e=>{
+ joystickPointer=e.pointerId;
+ movePad.setPointerCapture(e.pointerId);
+ padPoint(e);
+});
+
+movePad.addEventListener('pointermove',e=>{
+ if(e.pointerId===joystickPointer)padPoint(e);
+});
+
+function releasePad(e){
+ if(e.pointerId!==joystickPointer)return;
+
+ joystickPointer=null;
+ player.joystick.x=0;
+ player.joystick.y=0;
+
+ moveStick.style.transform='translate(0,0)';
+}
+
+movePad.addEventListener('pointerup',releasePad);
+movePad.addEventListener('pointercancel',releasePad);
+
+// ======================================
+// 13. KONTROL ARAH PANDANG
+// ======================================
+
+renderer.domElement.addEventListener('pointerdown',e=>{
+ if(!player.active)return;
+
+ lookPointer=e.pointerId;
+ lastLookX=e.clientX;
+});
+
+renderer.domElement.addEventListener('pointermove',e=>{
+ if(!player.active||lookPointer!==e.pointerId)return;
+
+ player.yaw-=(e.clientX-lastLookX)*.006;
+ lastLookX=e.clientX;
+});
+
+renderer.domElement.addEventListener('pointerup',e=>{
+ if(e.pointerId===lookPointer)lookPointer=null;
+});
+
+renderer.domElement.addEventListener('pointercancel',()=>{
+ lookPointer=null;
+});
+
+// ======================================
+// 14. COLLISION / BATAS BERJALAN
+// ======================================
 
 function blocked(nx,nz){
- if(nx<-6.7||nx>6.7||nz<-6.2||nz>4.2)return true;
- for(const s of SOL)if(Math.abs(nx-s[0])<s[2]/2+.2&&Math.abs(nz-s[1])<s[3]/2+.2)return true;
- for(const p of pallets)if(Math.abs(nx-p.x)<.6&&Math.abs(nz-p.z)<.6)return true;
+
+ // Batas dinding toko
+ if(
+  nx<-6.7||
+  nx>6.7||
+  nz<-6.2||
+  nz>4.2
+ )return true;
+
+ // Tabrakan rak dan objek permanen
+ for(const s of SOL){
+
+  if(
+   Math.abs(nx-s[0])<s[2]/2+.2 &&
+   Math.abs(nz-s[1])<s[3]/2+.2
+  ){
+   return true;
+  }
+ }
+
+ // Tabrakan palet dengan jarak aman
+ for(const p of pallets){
+
+  if(
+   Math.abs(nx-p.x)<.52 &&
+   Math.abs(nz-p.z)<.52
+  ){
+   return true;
+  }
+ }
+
  return false;
 }
+
+// ======================================
+// 15. UPDATE PERGERAKAN PLAYER
+// ======================================
+
 function updatePlayer(dt){
+
  if(!player.active)return;
- let f=(player.keys.w||player.keys.arrowup?1:0)-(player.keys.s||player.keys.arrowdown?1:0)-player.joystick.y;
- let s=(player.keys.d||player.keys.arrowright?1:0)-(player.keys.a||player.keys.arrowleft?1:0)+player.joystick.x;
- const mag=Math.hypot(f,s);if(mag>1){f/=mag;s/=mag}
+
+ let f=
+  (player.keys.w||player.keys.arrowup?1:0)-
+  (player.keys.s||player.keys.arrowdown?1:0)-
+  player.joystick.y;
+
+ let s=
+  (player.keys.d||player.keys.arrowright?1:0)-
+  (player.keys.a||player.keys.arrowleft?1:0)+
+  player.joystick.x;
+
+ const mag=Math.hypot(f,s);
+
+ if(mag>1){
+  f/=mag;
+  s/=mag;
+ }
+
  player.moving=mag>.08;
- const dx=(-Math.sin(player.yaw)*f+Math.cos(player.yaw)*s)*player.speed*dt;
- const dz=(-Math.cos(player.yaw)*f-Math.sin(player.yaw)*s)*player.speed*dt;
- if(!blocked(player.x+dx,player.z))player.x+=dx;
- if(!blocked(player.x,player.z+dz))player.z+=dz;
- playerRoot.position.set(player.x,0,player.z);playerRoot.rotation.y=player.yaw;
+
+ const dx=(
+  -Math.sin(player.yaw)*f+
+  Math.cos(player.yaw)*s
+ )*player.speed*dt;
+
+ const dz=(
+  -Math.cos(player.yaw)*f-
+  Math.sin(player.yaw)*s
+ )*player.speed*dt;
+
+ // Collision sumbu X
+ if(!blocked(player.x+dx,player.z)){
+  player.x+=dx;
+ }
+
+ // Collision sumbu Z
+ if(!blocked(player.x,player.z+dz)){
+  player.z+=dz;
+ }
+
+ playerRoot.position.set(player.x,0,player.z);
+ playerRoot.rotation.y=player.yaw;
+
  playerRoot.visible=player.mode==='third';
+
  if(player.mode==='third'){
-  const desired=new THREE.Vector3(player.x+Math.sin(player.yaw)*4.5,2.6,player.z+Math.cos(player.yaw)*4.5);
-  camera.position.lerp(desired,1-Math.pow(.001,dt));
-  controls.target.lerp(new THREE.Vector3(player.x,1.1,player.z),1-Math.pow(.001,dt));
+
+  const desired=new THREE.Vector3(
+   player.x+Math.sin(player.yaw)*4.5,
+   2.6,
+   player.z+Math.cos(player.yaw)*4.5
+  );
+
+  camera.position.lerp(
+   desired,
+   1-Math.pow(.001,dt)
+  );
+
+  controls.target.lerp(
+   new THREE.Vector3(player.x,1.1,player.z),
+   1-Math.pow(.001,dt)
+  );
+
   camera.lookAt(controls.target);
+
  }else{
-  camera.position.set(player.x,1.58,player.z);
-  camera.lookAt(player.x-Math.sin(player.yaw)*10,1.48,player.z-Math.cos(player.yaw)*10);
+
+  camera.position.set(
+   player.x,
+   1.58,
+   player.z
+  );
+
+  camera.lookAt(
+   player.x-Math.sin(player.yaw)*10,
+   1.48,
+   player.z-Math.cos(player.yaw)*10
+  );
  }
 }
+
 setCameraMode('third');
 
-function resize(){const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}
-window.addEventListener('resize',resize);resize();selectPallet('P01');
-let prev=performance.now();
-function animate(now=performance.now()){
- requestAnimationFrame(animate);
- const dt=Math.min((now-prev)/1000,.05);prev=now;
- if(player.active)updatePlayer(dt);else controls.update();
- drawMinimap();renderer.render(scene,camera);
+// ======================================
+// 16. RESPONSIVE RESOLUTION
+// ======================================
+
+function resize(){
+
+ const w=host.clientWidth;
+ const h=host.clientHeight;
+
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+
+ renderer.setSize(w,h,false);
 }
+
+window.addEventListener('resize',resize);
+resize();
+
+// ======================================
+// 17. INISIALISASI
+// ======================================
+
+selectPallet('P01');
+
+let prev=performance.now();
+
+function animate(now=performance.now()){
+
+ requestAnimationFrame(animate);
+
+ const dt=Math.min((now-prev)/1000,.05);
+ prev=now;
+
+ if(player.active){
+  updatePlayer(dt);
+ }else{
+  controls.update();
+ }
+
+ drawMinimap();
+ renderer.render(scene,camera);
+}
+
 animate();
 
-// Integrasi Sheets akan diaktifkan setelah URL Web App dan struktur kolom dikonfirmasi.
+// ======================================
+// 18. INTEGRASI GOOGLE SHEETS
+// ======================================
+
 const SHEETS_WEB_APP_URL='';
-if(SHEETS_WEB_APP_URL){/* TODO: panggil endpoint Apps Script JSONP untuk katalog, layout dan sales */}
+
+if(SHEETS_WEB_APP_URL){
+ // Integrasi Apps Script akan diaktifkan
+ // setelah URL Web App dan struktur kolom dikonfirmasi.
+}
+
 </script>
 </body>
 </html>
+o
