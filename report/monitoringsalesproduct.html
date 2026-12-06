@@ -3,7 +3,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AZKO Product Sales Ranking</title>
 
 <style>
@@ -16,548 +16,409 @@
   --muted:#9bb0c1;
   --red:#e53935;
   --green:#20c997;
+  --blue:#238ac5;
   --gold:#f5c451;
 }
-
 *{box-sizing:border-box}
-
 body{
-  margin:0;
+  margin:0;background:var(--bg);color:var(--text);
   font-family:Arial,Helvetica,sans-serif;
-  background:var(--bg);
-  color:var(--text);
 }
-
-.container{
-  max-width:1200px;
-  margin:auto;
-  padding:22px;
-}
-
+.container{max-width:1250px;margin:auto;padding:22px}
 header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  margin-bottom:25px;
-  flex-wrap:wrap;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:15px;margin-bottom:22px
 }
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
+.brand{display:flex;align-items:center;gap:12px}
 .logo{
-  width:48px;
-  height:48px;
-  background:var(--red);
-  border-radius:12px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-weight:900;
-  font-size:23px;
-  color:white;
+  width:48px;height:48px;background:var(--red);border-radius:12px;
+  display:grid;place-items:center;font-size:24px;font-weight:900
 }
-
-.brand h1{
-  margin:0;
-  font-size:22px;
-  letter-spacing:.5px;
-}
-
-.brand p{
-  margin:5px 0 0;
-  font-size:12px;
-  color:var(--muted);
-}
-
-.status{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  color:var(--muted);
-  font-size:12px;
-}
-
+.brand h1{font-size:21px;margin:0}
+.brand p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.status{font-size:12px;color:var(--muted)}
 .dot{
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  background:var(--green);
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:var(--green);margin-right:6px
 }
-
 .panel{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:15px;
-  padding:20px;
-  margin-bottom:18px;
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:15px;padding:19px;margin-bottom:17px
 }
-
-.panel-title{
-  font-size:16px;
-  font-weight:bold;
-  margin:0 0 15px;
+.panel-title{font-size:16px;font-weight:bold;margin:0 0 15px}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}
+textarea,input,select{
+  width:100%;padding:12px 13px;border:1px solid var(--line);
+  border-radius:9px;background:#091b2b;color:var(--text);
+  outline:none;font-size:13px
 }
-
-.admin-grid{
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:10px;
-}
-
-input,select{
-  width:100%;
-  padding:13px 14px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  background:#091b2b;
-  color:var(--text);
-  outline:none;
-  font-size:14px;
-  min-width:0;
-}
-
-input:focus,select:focus{
-  border-color:#55b8e8;
-}
-
+textarea{min-height:105px;resize:vertical;line-height:1.6}
+textarea:focus,input:focus,select:focus{border-color:#55b8e8}
 button{
-  border:0;
-  border-radius:9px;
-  padding:12px 17px;
-  cursor:pointer;
-  font-weight:bold;
-  font-size:13px;
+  border:0;border-radius:8px;padding:11px 15px;
+  font-weight:bold;font-size:12px;cursor:pointer
 }
-
-.btn-primary{
-  background:var(--red);
-  color:white;
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-red{background:var(--red);color:white}
+.btn-blue{background:var(--blue);color:white}
+.btn-dark{background:#25445c;color:white}
+.btn-receipt{
+  background:#174b65;color:#8cddff;padding:8px 11px;
+  border:1px solid #286782;white-space:nowrap
 }
-
-.btn-primary:hover{background:#c92d29}
-
-.btn-refresh{
-  background:#1d82bd;
-  color:white;
-}
-
-.btn-delete{
-  background:#492326;
-  color:#ff9999;
-  padding:6px 10px;
-  font-size:11px;
-}
-
-.article-list{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:15px;
-}
-
+.admin-actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.hint{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5}
+.article-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
 .article-chip{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  background:#1a354b;
-  border:1px solid #34536b;
-  padding:7px 9px 7px 12px;
-  border-radius:8px;
-  font-size:12px;
+  display:flex;align-items:center;gap:8px;padding:7px 10px;
+  border:1px solid #34536b;background:#1a354b;border-radius:8px;
+  font-size:11px;max-width:100%;overflow-wrap:anywhere
 }
-
 .article-chip button{
-  padding:2px 5px;
-  background:transparent;
-  color:#ff8e8e;
-  font-size:16px;
+  padding:0 3px;background:transparent;color:#ff9999;font-size:17px
 }
-
 .filter-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr auto;
-  gap:10px;
-  align-items:end;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;
+  gap:12px;align-items:end
 }
-
-.field label{
-  display:block;
-  color:var(--muted);
-  font-size:12px;
-  margin-bottom:8px;
-}
-
 .stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:13px;
-  margin-bottom:18px;
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin-bottom:17px
 }
-
-.stat-card{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:17px;
+.stat{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:16px
 }
-
-.stat-card small{
-  color:var(--muted);
-  font-size:12px;
+.stat small{font-size:11px;color:var(--muted)}
+.stat h2{font-size:25px;margin:8px 0 0}
+.stat .sub{font-size:10px;color:var(--muted);margin-top:5px}
+.heading{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px;margin-bottom:15px
 }
-
-.stat-card h2{
-  margin:9px 0 0;
-  font-size:27px;
+.heading h2{font-size:17px;margin:0}
+.product-info{
+  background:#0b1d2d;border:1px solid var(--line);
+  border-radius:10px;padding:13px;margin-bottom:15px
 }
-
-.stat-card .sub{
-  color:var(--muted);
-  font-size:11px;
-  margin-top:5px;
-}
-
-.ranking-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:15px;
-  flex-wrap:wrap;
-}
-
-.ranking-heading h2{
-  font-size:18px;
-  margin:0;
-}
-
-.selected-article{
-  color:#71c9f2;
-  font-size:12px;
-  font-weight:bold;
-  word-break:break-word;
-}
-
-.table-wrap{
-  overflow-x:auto;
-}
-
-table{
-  width:100%;
-  border-collapse:collapse;
-  min-width:550px;
-}
-
+.product-info small{font-size:10px;color:var(--muted)}
+.product-info strong{display:block;margin-top:5px;font-size:14px}
+.product-info .article-code{color:#72cafa;font-size:12px;margin-top:5px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
 th{
-  text-align:left;
-  color:var(--muted);
-  font-size:11px;
-  text-transform:uppercase;
-  letter-spacing:.5px;
-  padding:13px 12px;
-  border-bottom:1px solid var(--line);
+  text-align:left;color:var(--muted);font-size:10px;
+  text-transform:uppercase;letter-spacing:.5px;
+  padding:13px 10px;border-bottom:1px solid var(--line)
 }
-
 td{
-  padding:14px 12px;
-  border-bottom:1px solid rgba(255,255,255,.06);
-  font-size:13px;
+  padding:13px 10px;border-bottom:1px solid #20384b;
+  font-size:12px;vertical-align:middle
 }
-
-tbody tr:hover{
-  background:rgba(255,255,255,.035);
-}
-
+tbody tr:hover{background:#142d42}
 .rank{
-  width:32px;
-  height:32px;
-  border-radius:9px;
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  background:#1c354a;
-  font-weight:bold;
+  display:inline-grid;place-items:center;width:31px;height:31px;
+  background:#1d394f;border-radius:8px;font-weight:bold
 }
-
-.rank.first{
-  background:#70551c;
-  color:#ffdf78;
+.rank.r1{background:#70551c;color:#ffe18a}
+.rank.r2{background:#46535e;color:#fff}
+.rank.r3{background:#68432c;color:#ffc08b}
+.sales-name{font-weight:bold;font-size:13px}
+.sales-nip{font-size:10px;color:var(--muted);margin-top:4px}
+.qty{font-size:17px;font-weight:bold;color:var(--green)}
+.empty{text-align:center;padding:35px 12px;color:var(--muted)}
+.loading{font-size:11px;color:#71c9f2;margin-top:12px}
+.error{color:#ff9999}
+.modal{
+  display:none;position:fixed;inset:0;background:#000b;
+  z-index:99;align-items:center;justify-content:center;padding:15px
 }
-
-.rank.second{
-  background:#43515c;
-  color:#e1e9ef;
+.modal.show{display:flex}
+.modal-box{
+  width:100%;max-width:600px;max-height:85vh;overflow:auto;
+  background:#102337;border:1px solid #34536b;border-radius:15px;
+  padding:19px
 }
-
-.rank.third{
-  background:#68432c;
-  color:#ffc08b;
+.modal-head{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;margin-bottom:15px
 }
-
-.sales-name{
-  font-weight:bold;
-  font-size:13px;
+.modal-head h3{font-size:16px;margin:0}
+.close{
+  background:#293f52;color:white;font-size:19px;padding:5px 11px
 }
-
-.sales-nip{
-  color:var(--muted);
-  font-size:11px;
-  margin-top:4px;
+.receipt-summary{
+  background:#0a1c2b;border-radius:9px;padding:12px;
+  font-size:12px;margin-bottom:12px
 }
-
-.qty{
-  font-size:17px;
-  font-weight:bold;
-  color:var(--green);
+.receipt-list{display:flex;flex-direction:column;gap:8px}
+.receipt-item{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;background:#183149;border:1px solid #29465d;
+  padding:12px;border-radius:9px;font-size:12px
 }
-
-.empty{
-  text-align:center;
-  padding:35px 15px;
-  color:var(--muted);
-  font-size:13px;
-}
-
-.loading{
-  color:#71c9f2;
-  font-size:12px;
-  margin-top:12px;
-}
-
-.error{
-  color:#ff9999;
-}
-
-footer{
-  text-align:center;
-  color:#71879a;
-  font-size:11px;
-  padding:20px 0 5px;
-}
-
+.receipt-number{font-weight:bold;overflow-wrap:anywhere}
+.receipt-qty{color:var(--green);font-weight:bold;white-space:nowrap}
+footer{text-align:center;color:#71879a;font-size:10px;padding:18px}
 @media(max-width:650px){
-  .container{padding:14px}
-  .brand h1{font-size:18px}
-  .admin-grid{grid-template-columns:1fr}
+  .container{padding:13px}
+  .brand h1{font-size:17px}
+  .panel{padding:14px}
   .filter-grid{grid-template-columns:1fr}
-  .stats{gap:8px}
-  .stat-card{padding:12px}
-  .stat-card h2{font-size:21px}
-  .stat-card small{font-size:10px}
-  .panel{padding:15px}
-  .ranking-heading h2{font-size:16px}
+  .stats{gap:7px}
+  .stat{padding:11px}
+  .stat h2{font-size:20px}
+  .stat small{font-size:9px}
+  .heading h2{font-size:15px}
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-  <header>
-    <div class="brand">
-      <div class="logo">A</div>
-      <div>
-        <h1>PRODUCT SALES RANKING</h1>
-        <p>AZKO CITIMALL TUBAN • SALES PERFORMANCE</p>
-      </div>
+<header>
+  <div class="brand">
+    <div class="logo">A</div>
+    <div>
+      <h1>PRODUCT SALES RANKING</h1>
+      <p>AZKO CITIMALL TUBAN • SALES PERFORMANCE</p>
+    </div>
+  </div>
+  <div class="status">
+    <span class="dot"></span>
+    <span id="connectionStatus">Menunggu data...</span>
+  </div>
+</header>
+
+<!-- ADMIN INPUT ARTICLE -->
+<section class="panel">
+  <h3 class="panel-title">⚙️ ADMIN — INPUT ARTICLE MONITORING</h3>
+
+  <label>Copy-paste beberapa ARTICLE sekaligus</label>
+  <textarea id="articleInput" placeholder="Contoh:
+8991234567890
+8991234567891
+8991234567892
+8991234567893"></textarea>
+
+  <div class="admin-actions">
+    <button class="btn-red" onclick="addArticles()">+ Tambahkan ARTICLE</button>
+    <button class="btn-dark" onclick="clearArticleInput()">Bersihkan Input</button>
+  </div>
+
+  <div class="hint">
+    Masukkan satu ARTICLE per baris. Bisa juga paste daftar dari Excel.
+    ARTICLE yang sudah pernah ditambahkan tidak akan diduplikasi.
+  </div>
+
+  <div style="margin-top:18px;font-size:12px;font-weight:bold">
+    DAFTAR ARTICLE DIMONITORING
+  </div>
+  <div id="articleList" class="article-list"></div>
+</section>
+
+<!-- FILTER -->
+<section class="panel">
+  <h3 class="panel-title">🔎 FILTER MONITORING</h3>
+
+  <div class="filter-grid">
+    <div>
+      <label>Pilih ARTICLE</label>
+      <select id="articleSelect" onchange="renderRanking()">
+        <option value="">Pilih ARTICLE...</option>
+      </select>
     </div>
 
-    <div class="status">
-      <span class="dot"></span>
-      <span id="connectionStatus">Menunggu data...</span>
-    </div>
-  </header>
-
-  <!-- ADMIN ARTICLE -->
-  <section class="panel">
-    <h3 class="panel-title">⚙️ ADMIN — ARTICLE MONITORING</h3>
-
-    <div class="admin-grid">
-      <input
-        type="text"
-        id="articleInput"
-        placeholder="Masukkan ARTICLE barang..."
-        autocomplete="off"
-      >
-      <button class="btn-primary" onclick="addArticle()">
-        + Tambah ARTICLE
-      </button>
+    <div>
+      <label>Cari Sales</label>
+      <input id="searchSales" placeholder="Nama sales atau NIP..."
+        oninput="renderRanking()">
     </div>
 
-    <div id="articleList" class="article-list"></div>
+    <button class="btn-blue" id="refreshBtn" onclick="loadData()">
+      ↻ Refresh Data
+    </button>
+  </div>
 
-    <div class="loading">
-      Daftar ARTICLE tersimpan pada browser/perangkat ini.
+  <div id="loadingMessage" class="loading"></div>
+</section>
+
+<!-- STATISTIK -->
+<section class="stats">
+  <div class="stat">
+    <small>TOTAL QTY TERJUAL</small>
+    <h2 id="totalQty">0</h2>
+    <div class="sub">ARTICLE terpilih</div>
+  </div>
+  <div class="stat">
+    <small>JUMLAH SALES</small>
+    <h2 id="totalSales">0</h2>
+    <div class="sub">Sales yang menjual</div>
+  </div>
+  <div class="stat">
+    <small>ARTICLE DIMONITOR</small>
+    <h2 id="totalArticles">0</h2>
+    <div class="sub">Daftar monitoring</div>
+  </div>
+</section>
+
+<!-- RANKING -->
+<section class="panel">
+  <div class="heading">
+    <h2>🏆 SALES RANKING</h2>
+    <span id="selectedArticleLabel" class="selected-article"
+      style="color:#72cafa;font-size:11px">
+      Belum ada ARTICLE dipilih
+    </span>
+  </div>
+
+  <div class="product-info">
+    <small>DESC NAME / NAMA BARANG</small>
+    <strong id="productName">Belum ada barang dipilih</strong>
+    <div class="article-code" id="productArticle">ARTICLE: -</div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Nama Sales</th>
+          <th>NIP</th>
+          <th>Total Qty</th>
+          <th>Receipt</th>
+        </tr>
+      </thead>
+      <tbody id="rankingBody">
+        <tr>
+          <td colspan="5" class="empty">
+            Pilih ARTICLE untuk melihat ranking sales.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>AZKO CITIMALL TUBAN • PRODUCT SALES MONITORING</footer>
+</div>
+
+<!-- RECEIPT MODAL -->
+<div class="modal" id="receiptModal" onclick="closeModalOutside(event)">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🧾 DETAIL NO RECEIPT</h3>
+      <button class="close" onclick="closeReceipt()">×</button>
     </div>
-  </section>
-
-  <!-- FILTER -->
-  <section class="panel">
-    <h3 class="panel-title">🔎 MONITORING PENJUALAN</h3>
-
-    <div class="filter-grid">
-      <div class="field">
-        <label>Pilih ARTICLE yang dimonitoring</label>
-        <select id="articleSelect" onchange="renderRanking()">
-          <option value="">Pilih ARTICLE...</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label>Cari nama atau NIP sales</label>
-        <input
-          type="text"
-          id="searchSales"
-          placeholder="Cari sales..."
-          oninput="renderRanking()"
-        >
-      </div>
-
-      <button class="btn-refresh" id="refreshBtn" onclick="loadData()">
-        ↻ Refresh Data
-      </button>
-    </div>
-
-    <div id="loadingMessage" class="loading"></div>
-  </section>
-
-  <!-- STATISTIK -->
-  <section class="stats">
-    <div class="stat-card">
-      <small>TOTAL QTY TERJUAL</small>
-      <h2 id="totalQty">0</h2>
-      <div class="sub">ARTICLE terpilih</div>
-    </div>
-
-    <div class="stat-card">
-      <small>JUMLAH SALES</small>
-      <h2 id="totalSales">0</h2>
-      <div class="sub">Sales yang menjual</div>
-    </div>
-
-    <div class="stat-card">
-      <small>ARTICLE DIMONITOR</small>
-      <h2 id="totalArticles">0</h2>
-      <div class="sub">Daftar monitoring</div>
-    </div>
-  </section>
-
-  <!-- RANKING -->
-  <section class="panel">
-    <div class="ranking-heading">
-      <h2>🏆 SALES RANKING</h2>
-      <div class="selected-article" id="selectedArticleLabel">
-        Belum ada ARTICLE dipilih
-      </div>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Rank</th>
-            <th>Sales</th>
-            <th>NIP</th>
-            <th>Total Qty</th>
-          </tr>
-        </thead>
-        <tbody id="rankingBody">
-          <tr>
-            <td colspan="4" class="empty">
-              Pilih ARTICLE untuk melihat ranking sales.
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <footer>
-    AZKO CITIMALL TUBAN • PRODUCT SALES MONITORING
-  </footer>
-
+    <div id="receiptContent"></div>
+  </div>
 </div>
 
 <script>
-/* =========================================
-   KONFIGURASI GOOGLE SHEETS
-========================================= */
+/* ==========================================
+   KONFIGURASI
+========================================== */
 
 const SPREADSHEET_ID =
 "1bfjopTK9sB6j2b8aRnpTolZGV_eab4LI_PH9t0WwOrw";
 
 const SHEET_NAME = "SALES BY SALESMAN";
-
 const STORAGE_KEY = "azko_product_monitoring_articles";
 
 let salesData = [];
 let isLoading = false;
 
 
-/* =========================================
-   FORMAT ANGKA
-========================================= */
+/* ==========================================
+   UTILITAS
+========================================== */
 
-function formatNumber(value){
+function numberFormat(value){
   return Number(value || 0).toLocaleString("id-ID");
 }
 
+function normalizeHeader(value){
+  return String(value || "")
+    .trim()
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g,"");
+}
 
-/* =========================================
-   PENYIMPANAN ARTICLE ADMIN
-========================================= */
+function getColumn(headers,variants){
+  return headers.findIndex(header =>
+    variants.includes(header)
+  );
+}
 
-function getMonitoredArticles(){
+
+/* ==========================================
+   ADMIN ARTICLE
+========================================== */
+
+function getArticles(){
   try{
-    const data = localStorage.getItem(STORAGE_KEY);
-    const parsed = data ? JSON.parse(data) : [];
-
-    return Array.isArray(parsed) ? parsed : [];
-  }catch(error){
+    const result = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "[]"
+    );
+    return Array.isArray(result) ? result : [];
+  }catch(e){
     return [];
   }
 }
 
-function saveMonitoredArticles(list){
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+function saveArticles(articles){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(articles));
 }
 
-function addArticle(){
+function addArticles(){
   const input = document.getElementById("articleInput");
-  const article = input.value.trim();
+  const raw = input.value.trim();
 
-  if(!article){
-    alert("Masukkan ARTICLE terlebih dahulu.");
-    input.focus();
+  if(!raw){
+    alert("Silakan paste ARTICLE terlebih dahulu.");
     return;
   }
 
-  const articles = getMonitoredArticles();
+  // Mendukung paste dari baris Excel atau daftar dipisahkan koma,
+  // titik koma, tab, maupun spasi.
+  const incoming = raw
+    .split(/[\r\n,;\t]+/)
+    .map(item => item.trim())
+    .filter(Boolean);
 
-  const exists = articles.some(
-    item => item.toLowerCase() === article.toLowerCase()
+  if(incoming.length === 0){
+    alert("Tidak ada ARTICLE yang terbaca.");
+    return;
+  }
+
+  const articles = getArticles();
+  const existing = new Set(
+    articles.map(item => item.toLowerCase())
   );
 
-  if(exists){
-    alert("ARTICLE tersebut sudah ada dalam daftar monitoring.");
-    return;
-  }
+  let added = 0;
+  let duplicate = 0;
 
-  articles.push(article);
-  saveMonitoredArticles(articles);
+  incoming.forEach(article => {
+    if(existing.has(article.toLowerCase())){
+      duplicate++;
+    }else{
+      articles.push(article);
+      existing.add(article.toLowerCase());
+      added++;
+    }
+  });
 
+  saveArticles(articles);
   input.value = "";
+  populateArticles();
 
-  populateProducts();
-
-  document.getElementById("articleSelect").value = article;
-  renderRanking();
+  alert(
+    "Proses selesai!\n\n" +
+    "ARTICLE ditambahkan: " + added +
+    "\nARTICLE duplikat: " + duplicate
+  );
 }
 
 function removeArticle(article){
@@ -565,33 +426,31 @@ function removeArticle(article){
     return;
   }
 
-  const articles = getMonitoredArticles().filter(
+  const articles = getArticles().filter(
     item => item !== article
   );
 
-  saveMonitoredArticles(articles);
-  populateProducts();
+  saveArticles(articles);
+  populateArticles();
   renderRanking();
 }
 
+function clearArticleInput(){
+  document.getElementById("articleInput").value = "";
+}
 
-/* =========================================
-   TAMPILKAN DAFTAR ARTICLE
-========================================= */
-
-function populateProducts(){
+function populateArticles(){
   const select = document.getElementById("articleSelect");
   const list = document.getElementById("articleList");
-
-  const previousValue = select.value;
-  const articles = getMonitoredArticles();
+  const previous = select.value;
+  const articles = getArticles();
 
   select.innerHTML = "";
 
-  const defaultOption = document.createElement("option");
-  defaultOption.value = "";
-  defaultOption.textContent = "Pilih ARTICLE...";
-  select.appendChild(defaultOption);
+  const first = document.createElement("option");
+  first.value = "";
+  first.textContent = "Pilih ARTICLE...";
+  select.appendChild(first);
 
   articles.forEach(article => {
     const option = document.createElement("option");
@@ -600,16 +459,15 @@ function populateProducts(){
     select.appendChild(option);
   });
 
-  if(articles.includes(previousValue)){
-    select.value = previousValue;
+  if(articles.includes(previous)){
+    select.value = previous;
   }
 
   list.innerHTML = "";
 
-  if(articles.length === 0){
+  if(!articles.length){
     const empty = document.createElement("span");
-    empty.style.color = "#9bb0c1";
-    empty.style.fontSize = "12px";
+    empty.className = "hint";
     empty.textContent = "Belum ada ARTICLE yang dimonitoring.";
     list.appendChild(empty);
   }else{
@@ -617,29 +475,29 @@ function populateProducts(){
       const chip = document.createElement("div");
       chip.className = "article-chip";
 
-      const name = document.createElement("span");
-      name.textContent = article;
+      const label = document.createElement("span");
+      label.textContent = article;
 
       const remove = document.createElement("button");
       remove.type = "button";
       remove.textContent = "×";
       remove.title = "Hapus ARTICLE";
-      remove.addEventListener("click", () => removeArticle(article));
+      remove.onclick = () => removeArticle(article);
 
-      chip.appendChild(name);
+      chip.appendChild(label);
       chip.appendChild(remove);
       list.appendChild(chip);
     });
   }
 
   document.getElementById("totalArticles").textContent =
-    formatNumber(articles.length);
+    numberFormat(articles.length);
 }
 
 
-/* =========================================
-   MEMBACA DATA GOOGLE SHEETS
-========================================= */
+/* ==========================================
+   AMBIL DATA GOOGLE SHEETS
+========================================== */
 
 function loadData(){
   if(isLoading) return;
@@ -650,27 +508,25 @@ function loadData(){
   const status = document.getElementById("connectionStatus");
   const button = document.getElementById("refreshBtn");
 
-  message.textContent = "Sedang mengambil data dari Google Sheets...";
+  message.textContent = "Mengambil data Google Sheets...";
   message.className = "loading";
-
   status.textContent = "Menghubungkan...";
   button.disabled = true;
   button.textContent = "Memuat...";
 
   const callbackName =
-    "azkoSheetCallback_" + Date.now() + "_" +
-    Math.floor(Math.random() * 10000);
+    "azkoCallback_" + Date.now() + "_" +
+    Math.floor(Math.random() * 100000);
 
-  const timeoutId = setTimeout(() => {
-    finishLoading();
-    message.textContent =
-      "Gagal mengambil data. Periksa akses Google Sheets dan koneksi internet.";
-    message.className = "loading error";
-    status.textContent = "Gagal terhubung";
-  }, 20000);
+  let script = document.createElement("script");
+  let finished = false;
 
-  function finishLoading(){
-    clearTimeout(timeoutId);
+  function finish(){
+    if(finished) return;
+    finished = true;
+
+    clearTimeout(timeout);
+
     isLoading = false;
     button.disabled = false;
     button.textContent = "↻ Refresh Data";
@@ -686,20 +542,27 @@ function loadData(){
     }
   }
 
-  let script = document.createElement("script");
+  const timeout = setTimeout(() => {
+    finish();
+    message.textContent =
+      "Waktu koneksi habis. Periksa izin Google Sheets.";
+    message.className = "loading error";
+    status.textContent = "Gagal terhubung";
+  },20000);
 
   window[callbackName] = function(response){
-    finishLoading();
+    finish();
 
     try{
       if(!response || !response.table){
-        throw new Error("Format data tidak sesuai.");
+        throw new Error("Data Google Sheets tidak valid.");
       }
 
       salesData = parseSheetData(response.table);
 
       message.textContent =
-        "Data berhasil dimuat: " + formatNumber(salesData.length) +
+        "Data berhasil dimuat: " +
+        numberFormat(salesData.length) +
         " baris transaksi.";
 
       message.className = "loading";
@@ -714,34 +577,19 @@ function loadData(){
     }
   };
 
-  // Google Visualization JSONP
-  if(!window.google){
-    window.google = {};
-  }
-
-  if(!window.google.visualization){
-    window.google.visualization = {};
-  }
-
-  if(!window.google.visualization.Query){
-    window.google.visualization.Query = {};
-  }
-
-  window.google.visualization.Query.setResponse =
-    window[callbackName];
-
   const url =
     "https://docs.google.com/spreadsheets/d/" +
     SPREADSHEET_ID +
-    "/gviz/tq?tqx=out:json;responseHandler:" +
+    "/gviz/tq?tqx=out:json;responseHandler=" +
     callbackName +
     "&sheet=" + encodeURIComponent(SHEET_NAME);
 
   script.src = url;
+
   script.onerror = function(){
-    finishLoading();
+    finish();
     message.textContent =
-      "Tidak dapat mengakses Google Sheets. Periksa koneksi atau izin akses.";
+      "Tidak dapat mengakses Google Sheets. Periksa koneksi dan izin akses.";
     message.className = "loading error";
     status.textContent = "Gagal terhubung";
   };
@@ -750,64 +598,75 @@ function loadData(){
 }
 
 
-/* =========================================
-   PARSE DATA SHEET
-========================================= */
+/* ==========================================
+   PARSE DATA
+========================================== */
 
 function parseSheetData(table){
-  const columns = table.cols || [];
-  const rows = table.rows || [];
-
-  const headers = columns.map(col =>
-    String(col.label || col.id || "")
-      .trim()
-      .toUpperCase()
-      .replace(/[\s_-]+/g,"")
+  const headers = (table.cols || []).map(col =>
+    normalizeHeader(col.label || col.id)
   );
 
-  function findColumn(possibleNames){
-    return headers.findIndex(header =>
-      possibleNames.includes(header)
-    );
-  }
+  const rows = table.rows || [];
 
-  const nipIndex = findColumn([
+  const nipIndex = getColumn(headers,[
     "NIP","NIK","EMPLOYEENIP","EMPLOYEENIK"
   ]);
 
-  const nameIndex = findColumn([
+  const nameIndex = getColumn(headers,[
     "EMPLOYEENAME","NAME","NAMA","SALESNAME",
     "NAMASALES","NAMAEMPLOYEE"
   ]);
 
-  const articleIndex = findColumn([
+  const articleIndex = getColumn(headers,[
     "ARTICLE","ITEM","PRODUCT","KODEBARANG",
     "KODEARTICLE"
   ]);
 
-  const qtyIndex = findColumn([
+  const descIndex = getColumn(headers,[
+    "DESCNAME","DESCRIPTIONNAME","ITEMNAME",
+    "PRODUCTNAME","NAMABARANG","DESKRIPSIBARANG"
+  ]);
+
+  const qtyIndex = getColumn(headers,[
     "QTY","QUANTITY","JUMLAH","TOTALQTY",
     "SALESQTY","TOTALQUANTITY"
   ]);
 
-  if(articleIndex < 0 || qtyIndex < 0){
-    throw new Error(
-      "Kolom ARTICLE atau QTY tidak ditemukan. " +
-      "Pastikan nama header di Google Sheets sesuai."
-    );
+  const receiptIndex = getColumn(headers,[
+    "RECEIPT","NORECEIPT","RECEIPTNO",
+    "RECEIPTNUMBER","RECEIPTID","NOSTRUK",
+    "NOBON","TRANSACTIONNUMBER","TRANSACTIONID"
+  ]);
+
+  if(articleIndex < 0){
+    throw new Error("Kolom ARTICLE tidak ditemukan.");
+  }
+
+  if(qtyIndex < 0){
+    throw new Error("Kolom QTY tidak ditemukan.");
   }
 
   if(nameIndex < 0 && nipIndex < 0){
+    throw new Error("Kolom nama sales atau NIP tidak ditemukan.");
+  }
+
+  if(receiptIndex < 0){
     throw new Error(
-      "Kolom nama sales atau NIP tidak ditemukan."
+      "Kolom NO RECEIPT tidak ditemukan. Tambahkan header RECEIPT atau NO RECEIPT."
     );
   }
 
-  function getCell(row,index){
+  if(descIndex < 0){
+    throw new Error(
+      "Kolom DESC NAME tidak ditemukan. Pastikan header DESC NAME tersedia."
+    );
+  }
+
+  function cellValue(row,index){
     if(index < 0) return "";
 
     const cell = row.c && row.c[index];
-
     if(!cell) return "";
 
     return cell.f !== null && cell.f !== undefined
@@ -816,13 +675,16 @@ function parseSheetData(table){
   }
 
   return rows.map(row => {
-    const nip = getCell(row,nipIndex);
-    const name = getCell(row,nameIndex);
-    const article = getCell(row,articleIndex);
-    const qtyRaw = getCell(row,qtyIndex);
+    const nip = cellValue(row,nipIndex);
+    const name = cellValue(row,nameIndex);
+    const article = cellValue(row,articleIndex);
+    const desc = cellValue(row,descIndex);
+    const receipt = cellValue(row,receiptIndex);
+    const rawQty = cellValue(row,qtyIndex);
 
     let qty = Number(
-      String(qtyRaw ?? "")
+      String(rawQty ?? "")
+        .trim()
         .replace(/\s/g,"")
         .replace(/\.(?=\d{3}(\D|$))/g,"")
         .replace(",",".")
@@ -831,10 +693,12 @@ function parseSheetData(table){
     if(!Number.isFinite(qty)) qty = 0;
 
     return {
-      nip: String(nip ?? "").trim(),
-      name: String(name ?? "").trim(),
-      article: String(article ?? "").trim(),
-      qty: qty
+      nip:String(nip ?? "").trim(),
+      name:String(name ?? "").trim(),
+      article:String(article ?? "").trim(),
+      desc:String(desc ?? "").trim(),
+      receipt:String(receipt ?? "").trim(),
+      qty:qty
     };
 
   }).filter(item =>
@@ -844,76 +708,79 @@ function parseSheetData(table){
 }
 
 
-/* =========================================
-   PROSES RANKING SALES
-========================================= */
+/* ==========================================
+   RANKING
+========================================== */
 
 function renderRanking(){
-  const selectedArticle =
-    document.getElementById("articleSelect").value;
-
-  const search =
-    document.getElementById("searchSales").value
-      .trim()
-      .toLowerCase();
+  const article = document.getElementById("articleSelect").value;
+  const search = document.getElementById("searchSales")
+    .value.trim().toLowerCase();
 
   const body = document.getElementById("rankingBody");
 
   document.getElementById("selectedArticleLabel").textContent =
-    selectedArticle
-      ? "ARTICLE: " + selectedArticle
-      : "Belum ada ARTICLE dipilih";
+    article ? "ARTICLE: " + article : "Belum ada ARTICLE dipilih";
 
-  if(!selectedArticle){
-    body.innerHTML = `
-      <tr>
-        <td colspan="4" class="empty">
-          Pilih ARTICLE untuk melihat ranking sales.
-        </td>
-      </tr>
-    `;
-
+  if(!article){
+    document.getElementById("productName").textContent =
+      "Belum ada barang dipilih";
+    document.getElementById("productArticle").textContent = "ARTICLE: -";
     document.getElementById("totalQty").textContent = "0";
     document.getElementById("totalSales").textContent = "0";
+
+    body.innerHTML =
+      '<tr><td colspan="5" class="empty">Pilih ARTICLE untuk melihat ranking sales.</td></tr>';
     return;
   }
 
-  const filtered = salesData.filter(item =>
-    item.article.toLowerCase() === selectedArticle.toLowerCase()
+  const matching = salesData.filter(item =>
+    item.article.toLowerCase() === article.toLowerCase()
   );
+
+  const description = matching.find(item => item.desc)?.desc || "-";
+
+  document.getElementById("productName").textContent = description;
+  document.getElementById("productArticle").textContent =
+    "ARTICLE: " + article;
 
   const grouped = {};
 
-  filtered.forEach(item => {
+  matching.forEach(item => {
     const key = item.nip || item.name;
 
     if(!grouped[key]){
       grouped[key] = {
-        nip: item.nip,
-        name: item.name || item.nip,
-        qty: 0
+        nip:item.nip,
+        name:item.name || item.nip,
+        qty:0,
+        receipts:{}
       };
     }
 
     grouped[key].qty += item.qty;
+
+    if(item.receipt){
+      if(!grouped[key].receipts[item.receipt]){
+        grouped[key].receipts[item.receipt] = 0;
+      }
+
+      grouped[key].receipts[item.receipt] += item.qty;
+    }
   });
 
   let ranking = Object.values(grouped)
     .sort((a,b) => b.qty - a.qty);
 
-  const totalQty = ranking.reduce(
-    (sum,item) => sum + item.qty, 0
-  );
+  const totalQty = ranking.reduce((sum,item) => sum + item.qty,0);
 
-  const totalSales = ranking.filter(
-    item => item.qty > 0
-  ).length;
+  const totalSales = ranking.filter(item => item.qty > 0).length;
 
   document.getElementById("totalQty").textContent =
-    formatNumber(totalQty);
+    numberFormat(totalQty);
 
   document.getElementById("totalSales").textContent =
-    formatNumber(totalSales);
+    numberFormat(totalSales);
 
   if(search){
     ranking = ranking.filter(item =>
@@ -922,41 +789,34 @@ function renderRanking(){
     );
   }
 
-  if(ranking.length === 0){
-    body.innerHTML = `
-      <tr>
-        <td colspan="4" class="empty">
-          ${
-            filtered.length === 0
-            ? "Belum ada penjualan untuk ARTICLE ini."
-            : "Data sales tidak ditemukan."
-          }
-        </td>
-      </tr>
-    `;
+  body.innerHTML = "";
+
+  if(!ranking.length){
+    body.innerHTML =
+      '<tr><td colspan="5" class="empty">' +
+      (matching.length === 0
+        ? "Belum ada penjualan untuk ARTICLE ini."
+        : "Sales tidak ditemukan.") +
+      '</td></tr>';
     return;
   }
-
-  body.innerHTML = "";
 
   ranking.forEach((item,index) => {
     const tr = document.createElement("tr");
 
-    const rankClass =
-      index === 0 ? "first" :
-      index === 1 ? "second" :
-      index === 2 ? "third" : "";
-
     const rankCell = document.createElement("td");
     const rank = document.createElement("span");
-    rank.className = "rank " + rankClass;
+
+    rank.className = "rank " +
+      (index === 0 ? "r1" : index === 1 ? "r2" : index === 2 ? "r3" : "");
+
     rank.textContent = index + 1;
     rankCell.appendChild(rank);
 
     const nameCell = document.createElement("td");
     const name = document.createElement("div");
     name.className = "sales-name";
-    name.textContent = item.name || "-";
+    name.textContent = item.name;
     nameCell.appendChild(name);
 
     const nipCell = document.createElement("td");
@@ -965,39 +825,121 @@ function renderRanking(){
     const qtyCell = document.createElement("td");
     const qty = document.createElement("span");
     qty.className = "qty";
-    qty.textContent = formatNumber(item.qty);
+    qty.textContent = numberFormat(item.qty);
     qtyCell.appendChild(qty);
+
+    const receiptCell = document.createElement("td");
+    const receiptButton = document.createElement("button");
+
+    receiptButton.className = "btn-receipt";
+    receiptButton.textContent =
+      "Lihat Receipt (" + Object.keys(item.receipts).length + ")";
+
+    receiptButton.onclick = () => {
+      showReceipts(item,article,description);
+    };
+
+    receiptCell.appendChild(receiptButton);
 
     tr.appendChild(rankCell);
     tr.appendChild(nameCell);
     tr.appendChild(nipCell);
     tr.appendChild(qtyCell);
+    tr.appendChild(receiptCell);
 
     body.appendChild(tr);
   });
 }
 
 
-/* =========================================
-   ENTER UNTUK TAMBAH ARTICLE
-========================================= */
+/* ==========================================
+   DETAIL RECEIPT
+========================================== */
 
-document.getElementById("articleInput")
-  .addEventListener("keydown",function(event){
-    if(event.key === "Enter"){
-      addArticle();
-    }
-  });
+function showReceipts(sales,article,description){
+  const modal = document.getElementById("receiptModal");
+  const content = document.getElementById("receiptContent");
+
+  content.innerHTML = "";
+
+  const receipts = Object.entries(sales.receipts)
+    .sort((a,b) => a[0].localeCompare(b[0]));
+
+  const summary = document.createElement("div");
+  summary.className = "receipt-summary";
+
+  const name = document.createElement("strong");
+  name.textContent = sales.name;
+
+  const detail = document.createElement("div");
+  detail.style.marginTop = "6px";
+  detail.style.color = "#9bb0c1";
+  detail.textContent =
+    "ARTICLE: " + article +
+    " | " + description +
+    " | Total Qty: " + numberFormat(sales.qty);
+
+  const total = document.createElement("div");
+  total.style.marginTop = "6px";
+  total.style.color = "#71c9f2";
+  total.textContent =
+    "Jumlah receipt: " + numberFormat(receipts.length);
+
+  summary.appendChild(name);
+  summary.appendChild(detail);
+  summary.appendChild(total);
+
+  content.appendChild(summary);
+
+  const list = document.createElement("div");
+  list.className = "receipt-list";
+
+  if(receipts.length === 0){
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Tidak ada nomor receipt pada data ini.";
+    list.appendChild(empty);
+  }else{
+    receipts.forEach(([receipt,qty],index) => {
+      const item = document.createElement("div");
+      item.className = "receipt-item";
+
+      const number = document.createElement("span");
+      number.className = "receipt-number";
+      number.textContent = (index + 1) + ". " + receipt;
+
+      const quantity = document.createElement("span");
+      quantity.className = "receipt-qty";
+      quantity.textContent = "Qty: " + numberFormat(qty);
+
+      item.appendChild(number);
+      item.appendChild(quantity);
+      list.appendChild(item);
+    });
+  }
+
+  content.appendChild(list);
+  modal.classList.add("show");
+}
+
+function closeReceipt(){
+  document.getElementById("receiptModal").classList.remove("show");
+}
+
+function closeModalOutside(event){
+  if(event.target.id === "receiptModal"){
+    closeReceipt();
+  }
+}
 
 
-/* =========================================
+/* ==========================================
    INISIALISASI
-========================================= */
+========================================== */
 
-populateProducts();
+populateArticles();
 loadData();
 
 </script>
-
 </body>
 </html>
