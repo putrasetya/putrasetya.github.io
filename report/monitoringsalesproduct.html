@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,198 +8,248 @@
 
 <style>
 :root{
-  --bg:#081522;
-  --panel:#102337;
-  --panel2:#173149;
-  --line:#29465d;
-  --text:#edf5fb;
-  --muted:#9bb0c1;
+  --bg:#f5f6f8;
+  --white:#ffffff;
+  --line:#e8e9ec;
+  --text:#25282d;
+  --muted:#858b94;
   --red:#e53935;
-  --green:#20c997;
-  --blue:#238ac5;
-  --gold:#f5c451;
+  --green:#159b68;
 }
+
 *{box-sizing:border-box}
+
 body{
   margin:0;
   background:var(--bg);
   color:var(--text);
   font-family:Arial,Helvetica,sans-serif;
 }
+
 .container{
   max-width:1250px;
   margin:auto;
   padding:22px;
 }
+
 header{
   display:flex;
   justify-content:space-between;
   align-items:center;
   flex-wrap:wrap;
   gap:15px;
-  margin-bottom:22px;
+  margin-bottom:24px;
 }
+
 .brand{
   display:flex;
   align-items:center;
   gap:12px;
 }
+
 .logo{
   width:48px;
   height:48px;
   background:var(--red);
-  border-radius:12px;
+  color:white;
+  border-radius:11px;
   display:grid;
   place-items:center;
   font-size:24px;
   font-weight:900;
 }
+
 .brand h1{
   font-size:21px;
   margin:0;
+  color:#202124;
+  letter-spacing:.3px;
 }
+
 .brand p{
   font-size:11px;
-  color:var(--muted);
+  color:#92979f;
   margin:5px 0 0;
 }
+
 .status{
   font-size:12px;
-  color:var(--muted);
+  color:#777d85;
 }
+
 .dot{
   display:inline-block;
   width:8px;
   height:8px;
   border-radius:50%;
-  background:var(--green);
+  background:#19a56d;
   margin-right:6px;
 }
+
 .panel{
-  background:var(--panel);
+  background:#fff;
   border:1px solid var(--line);
-  border-radius:15px;
-  padding:19px;
+  border-radius:13px;
+  padding:20px;
   margin-bottom:17px;
+  box-shadow:0 2px 8px rgba(0,0,0,.025);
 }
+
 .panel-title{
-  font-size:16px;
-  font-weight:bold;
-  margin:0 0 15px;
+  font-size:15px;
+  font-weight:700;
+  color:#292d32;
+  margin:0 0 16px;
 }
+
 label{
   display:block;
-  color:var(--muted);
+  color:#777d85;
   font-size:12px;
   margin-bottom:8px;
 }
+
 textarea,input,select{
   width:100%;
   padding:12px 13px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  background:#091b2b;
-  color:var(--text);
+  border:1px solid #dfe2e6;
+  border-radius:8px;
+  background:#fff;
+  color:#25282d;
   outline:none;
   font-size:13px;
 }
+
 textarea{
   min-height:105px;
   resize:vertical;
   line-height:1.6;
 }
+
 textarea:focus,input:focus,select:focus{
-  border-color:#55b8e8;
+  border-color:var(--red);
+  box-shadow:0 0 0 3px rgba(229,57,53,.08);
 }
+
 button{
   border:0;
   border-radius:8px;
   padding:11px 15px;
-  font-weight:bold;
+  font-weight:700;
   font-size:12px;
   cursor:pointer;
+  transition:.2s;
 }
+
 button:disabled{
   opacity:.5;
   cursor:not-allowed;
 }
-.btn-red{background:var(--red);color:white}
-.btn-blue{background:var(--blue);color:white}
-.btn-dark{background:#25445c;color:white}
+
+.btn-red,.btn-blue{
+  background:var(--red);
+  color:#fff;
+}
+
+.btn-red:hover,.btn-blue:hover{
+  background:#c92e2a;
+}
+
+.btn-dark{
+  background:#f0f1f3;
+  color:#444950;
+  border:1px solid #e2e4e8;
+}
+
 .btn-receipt{
-  background:#174b65;
-  color:#8cddff;
+  background:#fff2f1;
+  color:#d93632;
   padding:8px 11px;
-  border:1px solid #286782;
+  border:1px solid #f5cfcd;
   white-space:nowrap;
 }
+
 .admin-actions{
   display:flex;
   gap:10px;
   margin-top:10px;
   flex-wrap:wrap;
 }
+
 .hint{
   font-size:11px;
-  color:var(--muted);
+  color:#92979f;
   margin-top:8px;
   line-height:1.5;
 }
+
 .article-list{
   display:flex;
   gap:8px;
   flex-wrap:wrap;
   margin-top:15px;
 }
+
 .article-chip{
   display:flex;
   align-items:center;
   gap:8px;
   padding:7px 10px;
-  border:1px solid #34536b;
-  background:#1a354b;
-  border-radius:8px;
+  border:1px solid #e5e7eb;
+  background:#f8f9fa;
+  border-radius:7px;
   font-size:11px;
-  max-width:100%;
+  color:#41464d;
   overflow-wrap:anywhere;
 }
+
 .article-chip button{
   padding:0 3px;
   background:transparent;
-  color:#ff9999;
+  color:var(--red);
   font-size:17px;
 }
+
 .filter-grid{
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;
   gap:12px;
   align-items:end;
 }
+
 .stats{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:12px;
   margin-bottom:17px;
 }
+
 .stat{
-  background:var(--panel);
+  background:#fff;
   border:1px solid var(--line);
   border-radius:12px;
-  padding:16px;
+  padding:17px;
+  box-shadow:0 2px 8px rgba(0,0,0,.025);
 }
+
 .stat small{
   font-size:11px;
-  color:var(--muted);
+  color:#858b94;
+  font-weight:600;
 }
+
 .stat h2{
-  font-size:25px;
-  margin:8px 0 0;
+  font-size:27px;
+  color:#25282d;
+  margin:9px 0 0;
 }
+
 .stat .sub{
   font-size:10px;
-  color:var(--muted);
+  color:#a0a4aa;
   margin-top:5px;
 }
+
 .heading{
   display:flex;
   justify-content:space-between;
@@ -207,111 +258,154 @@ button:disabled{
   gap:10px;
   margin-bottom:15px;
 }
+
 .heading h2{
   font-size:17px;
   margin:0;
+  color:#24272b;
 }
+
 .product-info{
-  background:#0b1d2d;
-  border:1px solid var(--line);
-  border-radius:10px;
-  padding:13px;
+  background:#fafafa;
+  border:1px solid #e9eaed;
+  border-radius:9px;
+  padding:14px;
   margin-bottom:15px;
 }
+
 .product-info small{
   font-size:10px;
-  color:var(--muted);
+  color:#888e96;
+  font-weight:700;
 }
+
 .product-info strong{
   display:block;
-  margin-top:5px;
-  font-size:14px;
+  margin-top:6px;
+  font-size:15px;
+  color:#25282d;
 }
+
 .product-info .article-code{
-  color:#72cafa;
+  color:#d93632;
   font-size:12px;
-  margin-top:5px;
+  margin-top:6px;
 }
-.table-wrap{overflow-x:auto}
+
+.table-wrap{
+  overflow-x:auto;
+}
+
 table{
   width:100%;
   border-collapse:collapse;
   min-width:760px;
 }
+
 th{
   text-align:left;
-  color:var(--muted);
+  color:#858b94;
   font-size:10px;
   text-transform:uppercase;
   letter-spacing:.5px;
-  padding:13px 10px;
+  padding:14px 11px;
+  background:#f8f9fa;
   border-bottom:1px solid var(--line);
 }
+
 td{
-  padding:13px 10px;
-  border-bottom:1px solid #20384b;
+  padding:14px 11px;
+  border-bottom:1px solid #f0f1f3;
   font-size:12px;
+  color:#42464d;
   vertical-align:middle;
 }
-tbody tr:hover{background:#142d42}
+
+tbody tr:hover{
+  background:#fafafa;
+}
+
 .rank{
   display:inline-grid;
   place-items:center;
   width:31px;
   height:31px;
-  background:#1d394f;
+  background:#f0f1f3;
+  color:#555b63;
   border-radius:8px;
   font-weight:bold;
 }
-.rank.r1{background:#70551c;color:#ffe18a}
-.rank.r2{background:#46535e;color:#fff}
-.rank.r3{background:#68432c;color:#ffc08b}
+
+.rank.r1{
+  background:#fff5d9;
+  color:#a97912;
+}
+
+.rank.r2{
+  background:#edf0f3;
+  color:#59636e;
+}
+
+.rank.r3{
+  background:#f9eee6;
+  color:#a66a3f;
+}
+
 .sales-name{
   font-weight:bold;
   font-size:13px;
+  color:#282c31;
 }
-.sales-nip{
-  font-size:10px;
-  color:var(--muted);
-  margin-top:4px;
-}
+
 .qty{
   font-size:17px;
   font-weight:bold;
   color:var(--green);
 }
+
 .empty{
   text-align:center;
   padding:35px 12px;
-  color:var(--muted);
+  color:#92979f;
 }
+
 .loading{
   font-size:11px;
-  color:#71c9f2;
+  color:#777d85;
   margin-top:12px;
 }
-.error{color:#ff9999}
+
+.error{
+  color:#d93632;
+}
+
 .modal{
   display:none;
   position:fixed;
   inset:0;
-  background:#000b;
+  background:rgba(0,0,0,.4);
   z-index:99;
   align-items:center;
   justify-content:center;
   padding:15px;
 }
-.modal.show{display:flex}
+
+.modal.show{
+  display:flex;
+}
+
 .modal-box{
   width:100%;
   max-width:650px;
   max-height:85vh;
   overflow:auto;
-  background:#102337;
-  border:1px solid #34536b;
-  border-radius:15px;
-  padding:19px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px;
+  box-shadow:0 15px 50px rgba(0,0,0,.15);
 }
+
 .modal-head{
   display:flex;
   justify-content:space-between;
@@ -319,60 +413,74 @@ tbody tr:hover{background:#142d42}
   gap:10px;
   margin-bottom:15px;
 }
+
 .modal-head h3{
   font-size:16px;
   margin:0;
+  color:#25282d;
 }
+
 .close{
-  background:#293f52;
-  color:white;
+  background:#f0f1f3;
+  color:#444950;
   font-size:19px;
   padding:5px 11px;
 }
+
 .receipt-summary{
-  background:#0a1c2b;
+  background:#f8f9fa;
+  border:1px solid #e9eaed;
   border-radius:9px;
-  padding:12px;
+  padding:13px;
   font-size:12px;
   margin-bottom:12px;
   line-height:1.7;
+  color:#3e434a;
 }
+
 .receipt-list{
   display:flex;
   flex-direction:column;
   gap:8px;
 }
+
 .receipt-item{
   display:flex;
   justify-content:space-between;
   align-items:center;
   gap:10px;
-  background:#183149;
-  border:1px solid #29465d;
+  background:#fff;
+  border:1px solid #e8e9ec;
   padding:12px;
-  border-radius:9px;
+  border-radius:8px;
   font-size:12px;
 }
+
 .receipt-number{
   font-weight:bold;
+  color:#34383e;
   overflow-wrap:anywhere;
 }
+
 .receipt-date{
-  color:var(--muted);
+  color:#92979f;
   font-size:10px;
   margin-top:4px;
 }
+
 .receipt-qty{
   color:var(--green);
   font-weight:bold;
   white-space:nowrap;
 }
+
 footer{
   text-align:center;
-  color:#71879a;
+  color:#a0a4aa;
   font-size:10px;
   padding:18px;
 }
+
 @media(max-width:650px){
   .container{padding:13px}
   .brand h1{font-size:17px}
@@ -398,18 +506,21 @@ footer{
       <p>AZKO CITIMALL TUBAN • SALES PERFORMANCE</p>
     </div>
   </div>
+
   <div class="status">
-    <span class="dot"></span>
+    <span class="dot" id="statusDot"></span>
     <span id="connectionStatus">Menunggu data...</span>
   </div>
 </header>
 
 <!-- ADMIN ARTICLE -->
 <section class="panel">
-  <h3 class="panel-title">⚙️ ADMIN — INPUT ARTICLE MONITORING</h3>
+  <h3 class="panel-title">ADMIN — INPUT ARTICLE MONITORING</h3>
 
   <label>Copy-paste beberapa ARTICLE sekaligus</label>
-  <textarea id="articleInput" placeholder="Contoh:
+
+  <textarea id="articleInput"
+    placeholder="Contoh:
 10635407
 70123984
 10600078
@@ -419,6 +530,7 @@ footer{
     <button class="btn-red" onclick="addArticles()">
       + Tambahkan ARTICLE
     </button>
+
     <button class="btn-dark" onclick="clearArticleInput()">
       Bersihkan Input
     </button>
@@ -432,12 +544,13 @@ footer{
   <div style="margin-top:18px;font-size:12px;font-weight:bold">
     DAFTAR ARTICLE DIMONITORING
   </div>
+
   <div id="articleList" class="article-list"></div>
 </section>
 
 <!-- FILTER -->
 <section class="panel">
-  <h3 class="panel-title">🔎 FILTER MONITORING</h3>
+  <h3 class="panel-title">FILTER MONITORING</h3>
 
   <div class="filter-grid">
     <div>
@@ -486,9 +599,9 @@ footer{
 <!-- RANKING -->
 <section class="panel">
   <div class="heading">
-    <h2>🏆 SALES RANKING</h2>
+    <h2>SALES RANKING</h2>
     <span id="selectedArticleLabel"
-      style="color:#72cafa;font-size:11px">
+      style="color:#d93632;font-size:11px">
       Belum ada ARTICLE dipilih
     </span>
   </div>
@@ -496,7 +609,9 @@ footer{
   <div class="product-info">
     <small>DISC NAME / NAMA BARANG</small>
     <strong id="productName">Belum ada barang dipilih</strong>
-    <div class="article-code" id="productArticle">ARTICLE: -</div>
+    <div class="article-code" id="productArticle">
+      ARTICLE: -
+    </div>
   </div>
 
   <div class="table-wrap">
@@ -510,6 +625,7 @@ footer{
           <th>Receipt</th>
         </tr>
       </thead>
+
       <tbody id="rankingBody">
         <tr>
           <td colspan="5" class="empty">
@@ -530,20 +646,22 @@ footer{
 <!-- MODAL RECEIPT -->
 <div class="modal" id="receiptModal"
   onclick="closeModalOutside(event)">
+
   <div class="modal-box">
     <div class="modal-head">
-      <h3>🧾 DETAIL NO RECEIPT</h3>
+      <h3>DETAIL NO RECEIPT</h3>
       <button class="close" onclick="closeReceipt()">×</button>
     </div>
+
     <div id="receiptContent"></div>
   </div>
 </div>
 
 <script>
 
-/* =========================================
+/* =====================================
    KONFIGURASI
-========================================= */
+===================================== */
 
 const SPREADSHEET_ID =
 "1bfjopTK9sB6j2b8aRnpTolZGV_eab4LI_PH9t0WwOrw";
@@ -556,18 +674,18 @@ let salesData = [];
 let isLoading = false;
 
 
-/* =========================================
+/* =====================================
    FORMAT ANGKA
-========================================= */
+===================================== */
 
 function numberFormat(value){
   return Number(value || 0).toLocaleString("id-ID");
 }
 
 
-/* =========================================
+/* =====================================
    ADMIN ARTICLE
-========================================= */
+===================================== */
 
 function getArticles(){
   try{
@@ -589,6 +707,7 @@ function saveArticles(articles){
 }
 
 function addArticles(){
+
   const input = document.getElementById("articleInput");
   const raw = input.value.trim();
 
@@ -612,6 +731,7 @@ function addArticles(){
   let duplicate = 0;
 
   incoming.forEach(article => {
+
     if(existing.has(article.toLowerCase())){
       duplicate++;
     }else{
@@ -619,6 +739,7 @@ function addArticles(){
       existing.add(article.toLowerCase());
       added++;
     }
+
   });
 
   saveArticles(articles);
@@ -634,6 +755,7 @@ function addArticles(){
 }
 
 function removeArticle(article){
+
   if(!confirm("Hapus ARTICLE " + article + " dari monitoring?")){
     return;
   }
@@ -652,6 +774,7 @@ function clearArticleInput(){
 }
 
 function populateArticles(){
+
   const select = document.getElementById("articleSelect");
   const list = document.getElementById("articleList");
 
@@ -666,10 +789,13 @@ function populateArticles(){
   select.appendChild(first);
 
   articles.forEach(article => {
+
     const option = document.createElement("option");
     option.value = article;
     option.textContent = article;
+
     select.appendChild(option);
+
   });
 
   if(articles.includes(previous)){
@@ -679,12 +805,17 @@ function populateArticles(){
   list.innerHTML = "";
 
   if(!articles.length){
+
     const empty = document.createElement("span");
     empty.className = "hint";
     empty.textContent = "Belum ada ARTICLE yang dimonitoring.";
+
     list.appendChild(empty);
+
   }else{
+
     articles.forEach(article => {
+
       const chip = document.createElement("div");
       chip.className = "article-chip";
 
@@ -699,8 +830,11 @@ function populateArticles(){
 
       chip.appendChild(label);
       chip.appendChild(remove);
+
       list.appendChild(chip);
+
     });
+
   }
 
   document.getElementById("totalArticles").textContent =
@@ -708,36 +842,43 @@ function populateArticles(){
 }
 
 
-/* =========================================
-   LOAD DATA GOOGLE SHEETS
-========================================= */
+/* =====================================
+   LOAD GOOGLE SHEETS
+===================================== */
 
 function loadData(){
+
   if(isLoading) return;
 
   isLoading = true;
 
   const message = document.getElementById("loadingMessage");
   const status = document.getElementById("connectionStatus");
+  const dot = document.getElementById("statusDot");
   const button = document.getElementById("refreshBtn");
 
   message.textContent = "Mengambil data Google Sheets...";
   message.className = "loading";
 
   status.textContent = "Menghubungkan...";
+  dot.style.background = "#e6a23c";
+
   button.disabled = true;
   button.textContent = "Memuat...";
 
   let finished = false;
-  let script = document.createElement("script");
+  const script = document.createElement("script");
 
   function finish(){
+
     if(finished) return;
 
     finished = true;
+
     clearTimeout(timeout);
 
     isLoading = false;
+
     button.disabled = false;
     button.textContent = "↻ Refresh Data";
 
@@ -747,21 +888,21 @@ function loadData(){
   }
 
   const timeout = setTimeout(function(){
+
     finish();
 
     message.textContent =
       "Waktu koneksi habis. Periksa akses Google Sheets atau koneksi internet.";
 
     message.className = "loading error";
+
     status.textContent = "Gagal terhubung";
+    dot.style.background = "#e53935";
+
   },30000);
 
-  /*
-    Google Visualization API menggunakan callback standar:
-    google.visualization.Query.setResponse(...)
-  */
-
   window.google = window.google || {};
+
   window.google.visualization =
     window.google.visualization || {};
 
@@ -770,9 +911,11 @@ function loadData(){
 
   window.google.visualization.Query.setResponse =
     function(response){
+
       finish();
 
       try{
+
         if(!response || !response.table){
           throw new Error("Respons Google Sheets tidak valid.");
         }
@@ -785,16 +928,22 @@ function loadData(){
           " baris transaksi.";
 
         message.className = "loading";
+
         status.textContent = "Data terhubung";
+        dot.style.background = "#159b68";
 
         renderRanking();
 
       }catch(error){
+
         message.textContent =
           "Gagal membaca data: " + error.message;
 
         message.className = "loading error";
+
         status.textContent = "Data bermasalah";
+        dot.style.background = "#e53935";
+
       }
     };
 
@@ -807,22 +956,26 @@ function loadData(){
   script.src = url;
 
   script.onerror = function(){
+
     finish();
 
     message.textContent =
       "Google Sheets tidak dapat diakses. Periksa izin dan koneksi internet.";
 
     message.className = "loading error";
+
     status.textContent = "Gagal terhubung";
+    dot.style.background = "#e53935";
+
   };
 
   document.head.appendChild(script);
 }
 
 
-/* =========================================
-   PARSE DATA SESUAI HEADER SPREADSHEET
-========================================= */
+/* =====================================
+   PARSE HEADER SPREADSHEET
+===================================== */
 
 function parseSheetData(table){
 
@@ -841,7 +994,6 @@ function parseSheetData(table){
     );
   }
 
-  // Header berdasarkan screenshot spreadsheet
   const nipIndex = findColumn(["NIP"]);
   const nameIndex = findColumn(["NAMA"]);
   const dateIndex = findColumn(["TRANSDATE"]);
@@ -870,6 +1022,7 @@ function parseSheetData(table){
   }
 
   function getValue(row,index){
+
     const cell = row.c && row.c[index];
 
     if(!cell) return "";
@@ -909,9 +1062,9 @@ function parseSheetData(table){
 }
 
 
-/* =========================================
-   RENDER RANKING SALES
-========================================= */
+/* =====================================
+   RENDER RANKING
+===================================== */
 
 function renderRanking(){
 
@@ -1011,15 +1164,18 @@ function renderRanking(){
     numberFormat(totalSales);
 
   if(search){
+
     ranking = ranking.filter(item =>
       item.name.toLowerCase().includes(search) ||
       item.nip.toLowerCase().includes(search)
     );
+
   }
 
   body.innerHTML = "";
 
   if(!ranking.length){
+
     body.innerHTML =
       '<tr><td colspan="5" class="empty">' +
       (matching.length === 0
@@ -1084,13 +1240,14 @@ function renderRanking(){
     tr.appendChild(receiptCell);
 
     body.appendChild(tr);
+
   });
 }
 
 
-/* =========================================
-   DETAIL NOMOR RECEIPT
-========================================= */
+/* =====================================
+   MODAL RECEIPT
+===================================== */
 
 function showReceipts(sales,article,description){
 
@@ -1113,7 +1270,7 @@ function showReceipts(sales,article,description){
 
   const detail = document.createElement("div");
   detail.style.marginTop = "6px";
-  detail.style.color = "#9bb0c1";
+  detail.style.color = "#858b94";
   detail.textContent =
     "NIP: " + sales.nip +
     " | ARTICLE: " + article;
@@ -1124,7 +1281,7 @@ function showReceipts(sales,article,description){
 
   const total = document.createElement("div");
   total.style.marginTop = "6px";
-  total.style.color = "#71c9f2";
+  total.style.color = "#159b68";
   total.textContent =
     "Jumlah receipt: " + numberFormat(receipts.length) +
     " | Total Qty: " + numberFormat(sales.qty);
@@ -1175,6 +1332,7 @@ function showReceipts(sales,article,description){
       item.appendChild(quantity);
 
       list.appendChild(item);
+
     });
   }
 
@@ -1194,21 +1352,23 @@ function closeModalOutside(event){
 }
 
 
-/* =========================================
-   ENTER UNTUK TAMBAH ARTICLE
-========================================= */
+/* =====================================
+   SHORTCUT CTRL + ENTER
+===================================== */
 
 document.getElementById("articleInput")
   .addEventListener("keydown",function(event){
+
     if(event.key === "Enter" && (event.ctrlKey || event.metaKey)){
       addArticles();
     }
+
   });
 
 
-/* =========================================
+/* =====================================
    MULAI PROGRAM
-========================================= */
+===================================== */
 
 populateArticles();
 loadData();
