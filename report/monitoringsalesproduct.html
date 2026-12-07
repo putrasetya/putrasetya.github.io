@@ -822,9 +822,9 @@ body.screenshot-mode{
   </div>
 
   <div class="stat">
-    <small>TOTAL SALES</small>
+    <small>TOTAL SALESMAN</small>
     <h2 id="totalSales">0</h2>
-    <div class="sub">Sales unik yang menjual</div>
+    <div class="sub">Jumlah salesman yang berkontribusi</div>
   </div>
 
   <div class="stat">
@@ -1225,6 +1225,8 @@ function parseSheetData(table){
 
   function getValue(row,index){
 
+    if(index < 0) return "";
+
     const cell = row.c && row.c[index];
 
     if(!cell) return "";
@@ -1312,10 +1314,16 @@ function getArticleRanking(article){
   const ranking = Object.values(grouped)
     .sort((a,b) => b.qty - a.qty || a.name.localeCompare(b.name));
 
+  // Nama produk diambil dari DISC NAME.
+  // Jika ada beberapa baris, pilih nilai pertama yang tidak kosong.
+  const description =
+    matching.find(item => item.desc && item.desc.trim())?.desc ||
+    "Nama produk belum tersedia";
+
   return {
     matching,
     ranking,
-    description:matching.find(item => item.desc)?.desc || "-",
+    description,
     totalQty:ranking.reduce((sum,item) => sum + item.qty,0),
     totalSales:ranking.filter(item => item.qty > 0).length
   };
