@@ -707,8 +707,8 @@ function renderDashboard(){
     const productName=document.createElement("div");
     productName.className="product-name";
 
-    // Nama barang tetap ditampilkan jika ditemukan.
-    productName.textContent=data.description||"Nama barang belum ditemukan di data sumber";
+    // Jika DISC NAME tidak ditemukan, tampilkan teks pengganti.
+    productName.textContent=data.description||"Product belum ada penjualan";
 
     const receiptTotal=Object.keys(
       data.ranking.reduce((obj,item)=>{
@@ -843,7 +843,7 @@ function showReceipts(sales,article,description){
   detail.textContent="NIP: "+sales.nip+" | ARTICLE: "+article;
 
   const product=document.createElement("div");
-  product.textContent="Produk: "+(description||"-");
+  product.textContent="Produk: "+(description||"Product belum ada penjualan");
 
   const total=document.createElement("div");
   total.style.color="#159b68";
