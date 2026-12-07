@@ -14,628 +14,114 @@
   --text:#252a31;
   --muted:#858c96;
   --red:#e53935;
+  --blue:#2878cf;
   --green:#159b68;
 }
-
 *{box-sizing:border-box}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-}
-
-.container{
-  max-width:1800px;
-  margin:auto;
-  padding:17px;
-}
-
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:15px;
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.logo{
-  width:40px;
-  height:40px;
-  background:var(--red);
-  color:white;
-  border-radius:9px;
-  display:grid;
-  place-items:center;
-  font-size:21px;
-  font-weight:900;
-  flex-shrink:0;
-}
-
-.brand h1{
-  font-size:19px;
-  margin:0;
-  letter-spacing:.3px;
-}
-
-.brand p{
-  font-size:10px;
-  color:#92979f;
-  margin:4px 0 0;
-}
-
-.status{
-  font-size:11px;
-  color:#777d85;
-  white-space:nowrap;
-}
-
-.dot{
-  display:inline-block;
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:#19a56d;
-  margin-right:5px;
-}
-
-.panel{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:11px;
-  padding:15px;
-  margin-bottom:13px;
-}
-
-.panel-title{
-  font-size:13px;
-  font-weight:700;
-  margin:0 0 12px;
-}
-
-label{
-  display:block;
-  font-size:11px;
-  color:var(--muted);
-  margin-bottom:6px;
-}
-
-textarea,input{
-  width:100%;
-  padding:10px 11px;
-  border:1px solid #dfe2e6;
-  border-radius:7px;
-  background:white;
-  font-size:12px;
-  outline:none;
-}
-
-textarea{
-  min-height:75px;
-  resize:vertical;
-}
-
-textarea:focus,input:focus{
-  border-color:var(--red);
-}
-
-button{
-  border:0;
-  border-radius:7px;
-  padding:9px 12px;
-  font-size:11px;
-  font-weight:700;
-  cursor:pointer;
-}
-
-button:disabled{
-  opacity:.5;
-  cursor:not-allowed;
-}
-
-.btn-red{
-  background:var(--red);
-  color:white;
-}
-
-.btn-dark{
-  background:#eef0f3;
-  color:#454b53;
-}
-
-.btn-blue{
-  background:#263f59;
-  color:white;
-}
-
-.btn-outline{
-  background:white;
-  border:1px solid #dfe2e6;
-  color:#454b53;
-}
-
-.admin-actions{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-top:9px;
-}
-
-.hint{
-  color:#999fa7;
-  font-size:10px;
-  margin-top:7px;
-  line-height:1.5;
-}
-
-.article-list{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  margin-top:12px;
-}
-
-.article-chip{
-  display:flex;
-  align-items:center;
-  gap:7px;
-  background:#f6f7f9;
-  border:1px solid #e6e8eb;
-  border-radius:6px;
-  padding:5px 8px;
-  font-size:10px;
-}
-
-.article-chip button{
-  padding:0;
-  background:none;
-  color:var(--red);
-  font-size:16px;
-}
-
-.control-row{
-  display:grid;
-  grid-template-columns:minmax(200px,1fr) auto auto;
-  gap:9px;
-  align-items:end;
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:9px;
-  margin-bottom:13px;
-}
-
-.stat{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:9px;
-  padding:12px 14px;
-}
-
-.stat small{
-  font-size:9px;
-  color:var(--muted);
-  font-weight:bold;
-}
-
-.stat h2{
-  font-size:22px;
-  margin:6px 0 0;
-}
-
-.stat .sub{
-  color:#a0a4aa;
-  font-size:9px;
-  margin-top:3px;
-}
-
-.dashboard-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin:13px 0 10px;
-}
-
-.dashboard-heading h2{
-  font-size:15px;
-  margin:0;
-}
-
-.dashboard-heading span{
-  color:var(--muted);
-  font-size:10px;
-}
-
-.product-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
-  align-items:start;
-}
-
-.product-card{
-  background:white;
-  border:1px solid var(--line);
-  border-radius:9px;
-  overflow:hidden;
-  min-width:0;
-  break-inside:avoid;
-}
-
-.product-head{
-  background:#fff;
-  border-bottom:1px solid var(--line);
-  padding:10px 11px;
-}
-
-.product-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:7px;
-}
-
-.article-badge{
-  background:#fff0ef;
-  color:#d93632;
-  padding:4px 7px;
-  border-radius:5px;
-  font-size:10px;
-  font-weight:bold;
-}
-
-.product-total{
-  font-size:10px;
-  color:var(--green);
-  font-weight:bold;
-  white-space:nowrap;
-}
-
-.product-name{
-  font-size:12px;
-  font-weight:bold;
-  margin-top:7px;
-  line-height:1.35;
-  color:#292e35;
-  overflow-wrap:anywhere;
-}
-
-.product-meta{
-  display:flex;
-  justify-content:space-between;
-  gap:5px;
-  font-size:9px;
-  color:#92979f;
-  margin-top:5px;
-}
-
-.sales-table{
-  width:100%;
-  border-collapse:collapse;
-  table-layout:auto;
-}
-
-.sales-table th{
-  padding:7px 6px;
-  background:#f8f9fa;
-  color:#8b929b;
-  text-align:left;
-  font-size:8px;
-  letter-spacing:.3px;
-  border-bottom:1px solid var(--line);
-  white-space:nowrap;
-}
-
-.sales-table td{
-  padding:7px 6px;
-  border-bottom:1px solid #f0f1f3;
-  font-size:10px;
-  vertical-align:middle;
-}
-
-.sales-table tr:last-child td{
-  border-bottom:0;
-}
-
-.sales-table tbody tr:nth-child(even){
-  background:#fcfcfd;
-}
-
-.rank{
-  display:inline-grid;
-  place-items:center;
-  width:21px;
-  height:21px;
-  border-radius:5px;
-  background:#f0f1f3;
-  color:#555b63;
-  font-weight:bold;
-  font-size:10px;
-}
-
-.rank.r1{
-  background:#fff3d4;
-  color:#a97912;
-}
-
-.rank.r2{
-  background:#edf0f3;
-  color:#59636e;
-}
-
-.rank.r3{
-  background:#f9eee6;
-  color:#a66a3f;
-}
-
-.sales-name{
-  font-size:10px;
-  font-weight:bold;
-  color:#30353c;
-  line-height:1.3;
-  overflow-wrap:anywhere;
-}
-
-.sales-nip{
-  color:#999fa7;
-  font-size:9px;
-  margin-top:2px;
-}
-
-.qty{
-  color:var(--green);
-  font-size:12px;
-  font-weight:bold;
-  white-space:nowrap;
-}
-
-.receipt-btn{
-  background:#fff1f0;
-  color:#d93632;
-  border:1px solid #f4d3d1;
-  padding:5px 6px;
-  font-size:9px;
-  white-space:nowrap;
-}
-
-.empty{
-  text-align:center;
-  color:#92979f;
-  padding:25px 10px;
-  font-size:11px;
-}
-
-.loading{
-  font-size:10px;
-  color:#858b94;
-  margin-top:9px;
-}
-
-.error{
-  color:#d93632;
-}
-
-footer{
-  text-align:center;
-  color:#a0a4aa;
-  font-size:9px;
-  padding:15px;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+.container{max-width:1800px;margin:auto;padding:17px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;background:var(--red);color:white;border-radius:9px;display:grid;place-items:center;font-size:21px;font-weight:900;flex-shrink:0}
+.brand h1{font-size:19px;margin:0;letter-spacing:.3px}
+.brand p{font-size:10px;color:#92979f;margin:4px 0 0}
+.status{font-size:11px;color:#777d85;white-space:nowrap}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#19a56d;margin-right:5px}
+.panel{background:white;border:1px solid var(--line);border-radius:11px;padding:15px;margin-bottom:13px}
+.panel-title{font-size:13px;font-weight:700;margin:0 0 12px}
+label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
+textarea,input{width:100%;padding:10px 11px;border:1px solid #dfe2e6;border-radius:7px;background:white;font-size:12px;outline:none}
+textarea{min-height:75px;resize:vertical}
+textarea:focus,input:focus{border-color:var(--red)}
+button{border:0;border-radius:7px;padding:9px 12px;font-size:11px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-red{background:var(--red);color:white}
+.btn-dark{background:#eef0f3;color:#454b53}
+.btn-blue{background:#263f59;color:white}
+.btn-outline{background:white;border:1px solid #dfe2e6;color:#454b53}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.hint{color:#999fa7;font-size:10px;margin-top:7px;line-height:1.5}
+.article-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.article-chip{display:flex;align-items:center;gap:7px;background:#f6f7f9;border:1px solid #e6e8eb;border-radius:6px;padding:5px 8px;font-size:10px}
+.article-chip button{padding:0;background:none;color:var(--red);font-size:16px}
+.control-row{display:grid;grid-template-columns:minmax(200px,1fr) auto auto;gap:9px;align-items:end}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:13px}
+.stat{background:white;border:1px solid var(--line);border-radius:9px;padding:12px 14px}
+.stat small{font-size:9px;color:var(--muted);font-weight:bold}
+.stat h2{font-size:22px;margin:6px 0 0}
+.stat .sub{color:#a0a4aa;font-size:9px;margin-top:3px}
+.dashboard-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:13px 0 10px}
+.dashboard-heading h2{font-size:15px;margin:0}
+.dashboard-heading span{color:var(--muted);font-size:10px}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.product-card{background:white;border:1px solid var(--line);border-radius:9px;overflow:hidden;min-width:0;break-inside:avoid}
+.product-head{background:#fff;border-bottom:1px solid var(--line);padding:10px 11px}
+.product-top{display:flex;justify-content:space-between;align-items:center;gap:7px}
+.article-badge{background:#e8f2ff;color:#2168b5;padding:4px 7px;border-radius:5px;font-size:10px;font-weight:bold}
+.product-total{font-size:10px;color:var(--green);font-weight:bold;white-space:nowrap}
+.product-name{font-size:12px;font-weight:bold;margin-top:7px;line-height:1.35;color:#292e35;overflow-wrap:anywhere}
+.product-meta{display:flex;justify-content:space-between;gap:5px;font-size:9px;color:#92979f;margin-top:5px}
+.sales-table{width:100%;border-collapse:collapse;table-layout:auto}
+.sales-table th{padding:7px 6px;background:#f8f9fa;color:#8b929b;text-align:left;font-size:8px;letter-spacing:.3px;border-bottom:1px solid var(--line);white-space:nowrap}
+.sales-table td{padding:7px 6px;border-bottom:1px solid #f0f1f3;font-size:10px;vertical-align:middle}
+.sales-table tr:last-child td{border-bottom:0}
+.sales-table tbody tr:nth-child(even){background:#fcfcfd}
+.rank{display:inline-grid;place-items:center;width:21px;height:21px;border-radius:5px;background:#f0f1f3;color:#555b63;font-weight:bold;font-size:10px}
+.rank.r1{background:#fff3d4;color:#a97912}
+.rank.r2{background:#edf0f3;color:#59636e}
+.rank.r3{background:#f9eee6;color:#a66a3f}
+.sales-name{font-size:10px;font-weight:bold;color:#30353c;line-height:1.3;overflow-wrap:anywhere}
+.sales-nip{color:#999fa7;font-size:9px;margin-top:2px}
+.qty{color:var(--green);font-size:12px;font-weight:bold;white-space:nowrap}
+.receipt-btn{background:#fff1f0;color:#d93632;border:1px solid #f4d3d1;padding:5px 6px;font-size:9px;white-space:nowrap}
+.empty{text-align:center;color:#92979f;padding:25px 10px;font-size:11px}
+.loading{font-size:10px;color:#858b94;margin-top:9px}
+.error{color:#d93632}
+footer{text-align:center;color:#a0a4aa;font-size:9px;padding:15px}
 
 /* MODAL */
-
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:99;
-  background:rgba(0,0,0,.45);
-  align-items:center;
-  justify-content:center;
-  padding:12px;
-}
-
+.modal{display:none;position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:12px}
 .modal.show{display:flex}
-
-.modal-box{
-  background:white;
-  width:100%;
-  max-width:570px;
-  max-height:85vh;
-  overflow:auto;
-  padding:17px;
-  border-radius:12px;
-}
-
-.modal-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:12px;
-}
-
-.modal-head h3{
-  margin:0;
-  font-size:14px;
-}
-
-.close{
-  background:#eee;
-  color:#444;
-  font-size:18px;
-  padding:4px 10px;
-}
-
-.receipt-summary{
-  background:#f7f8fa;
-  border:1px solid var(--line);
-  border-radius:8px;
-  padding:11px;
-  font-size:11px;
-  line-height:1.7;
-  margin-bottom:10px;
-}
-
-.receipt-list{
-  display:flex;
-  flex-direction:column;
-  gap:6px;
-}
-
-.receipt-item{
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-  padding:10px;
-  border:1px solid var(--line);
-  border-radius:7px;
-  font-size:11px;
-}
-
+.modal-box{background:white;width:100%;max-width:570px;max-height:85vh;overflow:auto;padding:17px;border-radius:12px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.modal-head h3{margin:0;font-size:14px}
+.close{background:#eee;color:#444;font-size:18px;padding:4px 10px}
+.receipt-summary{background:#f7f8fa;border:1px solid var(--line);border-radius:8px;padding:11px;font-size:11px;line-height:1.7;margin-bottom:10px}
+.receipt-list{display:flex;flex-direction:column;gap:6px}
+.receipt-item{display:flex;justify-content:space-between;gap:10px;padding:10px;border:1px solid var(--line);border-radius:7px;font-size:11px}
 .receipt-number{font-weight:bold}
 .receipt-date{font-size:9px;color:#92979f;margin-top:3px}
 .receipt-qty{color:var(--green);font-weight:bold;white-space:nowrap}
 
-/* SCREENSHOT MODE */
+/* SCREENSHOT */
+body.screenshot-mode{background:#fff}
+.screenshot-mode .container{max-width:1800px;padding:10px}
+.screenshot-mode .admin-panel,.screenshot-mode .control-panel,.screenshot-mode footer,.screenshot-mode .screenshot-hide{display:none!important}
+.screenshot-mode header{margin-bottom:8px}
+.screenshot-mode .logo{width:32px;height:32px;font-size:17px}
+.screenshot-mode .brand h1{font-size:16px}
+.screenshot-mode .brand p{font-size:9px}
+.screenshot-mode .stats{margin-bottom:8px;gap:6px}
+.screenshot-mode .stat{padding:8px 10px}
+.screenshot-mode .stat h2{font-size:18px;margin-top:4px}
+.screenshot-mode .product-grid{gap:7px}
+.screenshot-mode .product-head{padding:7px 8px}
+.screenshot-mode .product-name{font-size:10px;margin-top:5px}
+.screenshot-mode .sales-table th{padding:5px 4px;font-size:7px}
+.screenshot-mode .sales-table td{padding:5px 4px;font-size:9px}
+.screenshot-mode .rank{width:18px;height:18px;font-size:9px}
+.screenshot-mode .sales-name{font-size:9px}
+.screenshot-mode .sales-nip{font-size:8px}
+.screenshot-mode .qty{font-size:11px}
+.screenshot-mode .receipt-btn{padding:4px;font-size:8px}
+.screenshot-mode .product-meta{font-size:8px}
+.screenshot-mode .dashboard-heading{margin:7px 0}
+.screenshot-mode .dashboard-heading h2{font-size:12px}
+.screenshot-mode .dashboard-heading span{font-size:9px}
+.screenshot-mode .product-card{border-radius:6px}
 
-body.screenshot-mode{
-  background:#fff;
-}
-
-.screenshot-mode .container{
-  max-width:1800px;
-  padding:10px;
-}
-
-.screenshot-mode .admin-panel,
-.screenshot-mode .control-panel,
-.screenshot-mode footer,
-.screenshot-mode .screenshot-hide{
-  display:none !important;
-}
-
-.screenshot-mode header{
-  margin-bottom:8px;
-}
-
-.screenshot-mode .logo{
-  width:32px;
-  height:32px;
-  font-size:17px;
-}
-
-.screenshot-mode .brand h1{
-  font-size:16px;
-}
-
-.screenshot-mode .brand p{
-  font-size:9px;
-}
-
-.screenshot-mode .stats{
-  margin-bottom:8px;
-  gap:6px;
-}
-
-.screenshot-mode .stat{
-  padding:8px 10px;
-}
-
-.screenshot-mode .stat h2{
-  font-size:18px;
-  margin-top:4px;
-}
-
-.screenshot-mode .product-grid{
-  gap:7px;
-}
-
-.screenshot-mode .product-head{
-  padding:7px 8px;
-}
-
-.screenshot-mode .product-name{
-  font-size:10px;
-  margin-top:5px;
-}
-
-.screenshot-mode .sales-table th{
-  padding:5px 4px;
-  font-size:7px;
-}
-
-.screenshot-mode .sales-table td{
-  padding:5px 4px;
-  font-size:9px;
-}
-
-.screenshot-mode .rank{
-  width:18px;
-  height:18px;
-  font-size:9px;
-}
-
-.screenshot-mode .sales-name{
-  font-size:9px;
-}
-
-.screenshot-mode .sales-nip{
-  font-size:8px;
-}
-
-.screenshot-mode .qty{
-  font-size:11px;
-}
-
-.screenshot-mode .receipt-btn{
-  padding:4px;
-  font-size:8px;
-}
-
-.screenshot-mode .product-meta{
-  font-size:8px;
-}
-
-.screenshot-mode .dashboard-heading{
-  margin:7px 0;
-}
-
-.screenshot-mode .dashboard-heading h2{
-  font-size:12px;
-}
-
-.screenshot-mode .dashboard-heading span{
-  font-size:9px;
-}
-
-.screenshot-mode .product-card{
-  border-radius:6px;
-}
-
-/* RESPONSIVE */
-
-@media(min-width:1500px){
-  .product-grid{
-    grid-template-columns:repeat(4,minmax(0,1fr));
-  }
-}
-
-@media(max-width:1050px){
-  .product-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-}
-
+@media(min-width:1500px){.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1050px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){
   .container{padding:10px}
   header{align-items:flex-start}
@@ -649,9 +135,7 @@ body.screenshot-mode{
   .stat h2{font-size:19px}
   .product-grid{grid-template-columns:1fr}
   .dashboard-heading h2{font-size:13px}
-  .screenshot-mode .product-grid{
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
+  .screenshot-mode .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .screenshot-mode .container{padding:6px}
   .screenshot-mode .brand h1{font-size:13px}
   .screenshot-mode .brand p{font-size:7px}
@@ -662,49 +146,16 @@ body.screenshot-mode{
   .screenshot-mode .stat h2{font-size:14px}
   .screenshot-mode .stat .sub{font-size:7px}
 }
+@media(max-width:380px){.screenshot-mode .product-grid{grid-template-columns:1fr}}
 
-@media(max-width:380px){
-  .screenshot-mode .product-grid{
-    grid-template-columns:1fr;
-  }
-}
-
-/* PRINT / SAVE PDF */
-
+/* PRINT */
 @media print{
-  @page{
-    size:A4 landscape;
-    margin:7mm;
-  }
-
-  body{
-    background:white !important;
-    -webkit-print-color-adjust:exact;
-    print-color-adjust:exact;
-  }
-
-  .container{
-    max-width:none;
-    padding:0;
-  }
-
-  .admin-panel,
-  .control-panel,
-  footer,
-  .screenshot-hide,
-  .modal{
-    display:none !important;
-  }
-
-  .product-grid{
-    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
-    gap:6px;
-  }
-
-  .product-card{
-    break-inside:avoid;
-  }
-
+  @page{size:A4 landscape;margin:7mm}
+  body{background:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .container{max-width:none;padding:0}
+  .admin-panel,.control-panel,footer,.screenshot-hide,.modal{display:none!important}
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px}
+  .product-card{break-inside:avoid}
   .product-head{padding:6px}
   .product-name{font-size:9px}
   .sales-table th{font-size:7px;padding:4px}
@@ -727,39 +178,25 @@ body.screenshot-mode{
       <p>AZKO CITIMALL TUBAN • SALES PERFORMANCE</p>
     </div>
   </div>
-
   <div class="status">
     <span class="dot" id="statusDot"></span>
     <span id="connectionStatus">Menunggu data...</span>
   </div>
 </header>
 
-<!-- ADMIN -->
-
 <section class="panel admin-panel">
   <h3 class="panel-title">ADMIN — INPUT ARTICLE MONITORING</h3>
-
   <label>Paste beberapa ARTICLE sekaligus</label>
-
-  <textarea id="articleInput"
-    placeholder="Contoh:
+  <textarea id="articleInput" placeholder="Contoh:
 10635407
 70123984
 10600078
 10510697"></textarea>
 
   <div class="admin-actions">
-    <button class="btn-red" onclick="addArticles()">
-      + Tambahkan ARTICLE
-    </button>
-
-    <button class="btn-dark" onclick="clearArticleInput()">
-      Bersihkan Input
-    </button>
-
-    <button class="btn-dark" onclick="clearAllArticles()">
-      Hapus Semua ARTICLE
-    </button>
+    <button class="btn-red" onclick="addArticles()">+ Tambahkan ARTICLE</button>
+    <button class="btn-dark" onclick="clearArticleInput()">Bersihkan Input</button>
+    <button class="btn-dark" onclick="clearAllArticles()">Hapus Semua ARTICLE</button>
   </div>
 
   <div class="hint">
@@ -770,43 +207,24 @@ body.screenshot-mode{
   <div style="margin-top:15px;font-size:11px;font-weight:bold">
     DAFTAR ARTICLE DIMONITORING
   </div>
-
   <div id="articleList" class="article-list"></div>
 </section>
 
-<!-- CONTROL -->
-
 <section class="panel control-panel">
   <h3 class="panel-title">KONTROL DASHBOARD</h3>
-
   <div class="control-row">
     <div>
       <label>Cari nama sales / NIP / ARTICLE / nama barang</label>
-      <input id="searchAll"
-        placeholder="Ketik kata pencarian..."
-        oninput="renderDashboard()">
+      <input id="searchAll" placeholder="Ketik kata pencarian..." oninput="renderDashboard()">
     </div>
-
-    <button class="btn-blue" id="refreshBtn"
-      onclick="loadData()">
-      ↻ Refresh Data
-    </button>
-
-    <button class="btn-dark" onclick="toggleScreenshot()">
-      ⛶ MODE SCREENSHOT
-    </button>
+    <button class="btn-blue" id="refreshBtn" onclick="loadData()">↻ Refresh Data</button>
+    <button class="btn-dark" onclick="toggleScreenshot()">⛶ MODE SCREENSHOT</button>
   </div>
-
   <div class="admin-actions">
-    <button class="btn-outline" onclick="window.print()">
-      Print / Simpan PDF
-    </button>
+    <button class="btn-outline" onclick="window.print()">Print / Simpan PDF</button>
   </div>
-
   <div id="loadingMessage" class="loading"></div>
 </section>
-
-<!-- STATISTIK -->
 
 <section class="stats">
   <div class="stat">
@@ -814,19 +232,16 @@ body.screenshot-mode{
     <h2 id="totalArticles">0</h2>
     <div class="sub">ARTICLE dimonitor</div>
   </div>
-
   <div class="stat">
     <small>TOTAL QTY TERJUAL</small>
     <h2 id="totalQty">0</h2>
     <div class="sub">Semua ARTICLE</div>
   </div>
-
   <div class="stat">
     <small>TOTAL SALESMAN</small>
     <h2 id="totalSales">0</h2>
     <div class="sub">Jumlah salesman yang berkontribusi</div>
   </div>
-
   <div class="stat">
     <small>ARTICLE TERJUAL</small>
     <h2 id="soldArticles">0</h2>
@@ -834,89 +249,56 @@ body.screenshot-mode{
   </div>
 </section>
 
-<!-- DASHBOARD -->
-
 <div class="dashboard-heading">
   <h2>PRODUCT SALES RANKING</h2>
   <span id="dashboardInfo">Semua ARTICLE</span>
 </div>
 
 <div id="productGrid" class="product-grid">
-  <div class="panel empty">
-    Menunggu data...
-  </div>
+  <div class="panel empty">Menunggu data...</div>
 </div>
 
-<footer>
-  AZKO CITIMALL TUBAN • ALL PRODUCT SALES MONITORING
-</footer>
-
+<footer>AZKO CITIMALL TUBAN • ALL PRODUCT SALES MONITORING</footer>
 </div>
 
-<!-- RECEIPT MODAL -->
-
-<div class="modal" id="receiptModal"
-  onclick="closeModalOutside(event)">
-
+<div class="modal" id="receiptModal" onclick="closeModalOutside(event)">
   <div class="modal-box">
     <div class="modal-head">
       <h3>DETAIL NO RECEIPT</h3>
       <button class="close" onclick="closeReceipt()">×</button>
     </div>
-
     <div id="receiptContent"></div>
   </div>
 </div>
 
 <script>
-
-/* =================================
-   KONFIGURASI
-================================= */
+/* KONFIGURASI */
 
 const SPREADSHEET_ID =
 "1bfjopTK9sB6j2b8aRnpTolZGV_eab4LI_PH9t0WwOrw";
 
 const SHEET_NAME = "SALES BY SALESMAN";
-
 const STORAGE_KEY = "azko_product_monitoring_articles";
 
 let salesData = [];
 let isLoading = false;
 let screenshotMode = false;
 
-
-/* =================================
-   FORMAT
-================================= */
+/* FORMAT */
 
 function numberFormat(value){
   return Number(value || 0).toLocaleString("id-ID");
 }
 
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g,function(char){
-    return {
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#039;"
-    }[char];
-  });
+function normalizeArticle(value){
+  return String(value ?? "").trim().toUpperCase().replace(/\s+/g,"");
 }
 
-
-/* =================================
-   ADMIN ARTICLE
-================================= */
+/* ADMIN ARTICLE */
 
 function getArticles(){
   try{
-    const result = JSON.parse(
-      localStorage.getItem(STORAGE_KEY) || "[]"
-    );
-
+    const result = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
     return Array.isArray(result) ? result : [];
   }catch(e){
     return [];
@@ -924,14 +306,10 @@ function getArticles(){
 }
 
 function saveArticles(articles){
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(articles)
-  );
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(articles));
 }
 
 function addArticles(){
-
   const input = document.getElementById("articleInput");
   const raw = input.value.trim();
 
@@ -940,271 +318,196 @@ function addArticles(){
     return;
   }
 
-  const incoming = raw
-    .split(/[\r\n,;\t]+/)
-    .map(item => item.trim())
-    .filter(Boolean);
-
+  const incoming = raw.split(/[\r\n,;\t]+/).map(x=>x.trim()).filter(Boolean);
   const articles = getArticles();
+  const existing = new Set(articles.map(x=>normalizeArticle(x)));
 
-  const existing = new Set(
-    articles.map(item => item.toLowerCase())
-  );
+  let added=0,duplicate=0;
 
-  let added = 0;
-  let duplicate = 0;
-
-  incoming.forEach(article => {
-
-    if(existing.has(article.toLowerCase())){
+  incoming.forEach(article=>{
+    const key=normalizeArticle(article);
+    if(existing.has(key)){
       duplicate++;
     }else{
       articles.push(article);
-      existing.add(article.toLowerCase());
+      existing.add(key);
       added++;
     }
-
   });
 
   saveArticles(articles);
-  input.value = "";
-
+  input.value="";
   populateArticles();
   renderDashboard();
 
-  alert(
-    "Proses selesai!\n\n" +
-    "ARTICLE ditambahkan: " + added +
-    "\nARTICLE duplikat: " + duplicate
-  );
+  alert("Proses selesai!\n\nARTICLE ditambahkan: "+added+
+        "\nARTICLE duplikat: "+duplicate);
 }
 
 function removeArticle(article){
-
-  if(!confirm("Hapus ARTICLE " + article + "?")) return;
-
-  const articles = getArticles().filter(
-    item => item !== article
-  );
-
-  saveArticles(articles);
+  if(!confirm("Hapus ARTICLE "+article+"?"))return;
+  saveArticles(getArticles().filter(x=>x!==article));
   populateArticles();
   renderDashboard();
 }
 
 function clearAllArticles(){
-
-  if(!confirm("Yakin ingin menghapus semua ARTICLE monitoring?")) return;
-
+  if(!confirm("Yakin ingin menghapus semua ARTICLE monitoring?"))return;
   saveArticles([]);
   populateArticles();
   renderDashboard();
 }
 
 function clearArticleInput(){
-  document.getElementById("articleInput").value = "";
+  document.getElementById("articleInput").value="";
 }
 
 function populateArticles(){
+  const list=document.getElementById("articleList");
+  const articles=getArticles();
 
-  const list = document.getElementById("articleList");
-  const articles = getArticles();
-
-  list.innerHTML = "";
-
-  document.getElementById("totalArticles").textContent =
-    numberFormat(articles.length);
+  list.innerHTML="";
+  document.getElementById("totalArticles").textContent=numberFormat(articles.length);
 
   if(!articles.length){
-
-    const empty = document.createElement("span");
-    empty.className = "hint";
-    empty.textContent = "Belum ada ARTICLE yang dimonitoring.";
+    const empty=document.createElement("span");
+    empty.className="hint";
+    empty.textContent="Belum ada ARTICLE yang dimonitoring.";
     list.appendChild(empty);
     return;
   }
 
-  articles.forEach(article => {
+  articles.forEach(article=>{
+    const chip=document.createElement("div");
+    chip.className="article-chip";
 
-    const chip = document.createElement("div");
-    chip.className = "article-chip";
+    const label=document.createElement("span");
+    label.textContent=article;
 
-    const label = document.createElement("span");
-    label.textContent = article;
-
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.textContent = "×";
-    remove.title = "Hapus ARTICLE";
-    remove.onclick = () => removeArticle(article);
+    const remove=document.createElement("button");
+    remove.type="button";
+    remove.textContent="×";
+    remove.title="Hapus ARTICLE";
+    remove.onclick=()=>removeArticle(article);
 
     chip.appendChild(label);
     chip.appendChild(remove);
     list.appendChild(chip);
-
   });
 }
 
-
-/* =================================
-   LOAD GOOGLE SHEETS
-================================= */
+/* LOAD GOOGLE SHEETS */
 
 function loadData(){
+  if(isLoading)return;
 
-  if(isLoading) return;
+  isLoading=true;
 
-  isLoading = true;
+  const message=document.getElementById("loadingMessage");
+  const status=document.getElementById("connectionStatus");
+  const dot=document.getElementById("statusDot");
+  const button=document.getElementById("refreshBtn");
 
-  const message = document.getElementById("loadingMessage");
-  const status = document.getElementById("connectionStatus");
-  const dot = document.getElementById("statusDot");
-  const button = document.getElementById("refreshBtn");
+  message.textContent="Mengambil data Google Sheets...";
+  message.className="loading";
+  status.textContent="Menghubungkan...";
+  dot.style.background="#e6a23c";
+  button.disabled=true;
+  button.textContent="Memuat...";
 
-  message.textContent = "Mengambil data Google Sheets...";
-  message.className = "loading";
-
-  status.textContent = "Menghubungkan...";
-  dot.style.background = "#e6a23c";
-
-  button.disabled = true;
-  button.textContent = "Memuat...";
-
-  let finished = false;
-  const script = document.createElement("script");
+  let finished=false;
+  const script=document.createElement("script");
 
   function finish(){
-
-    if(finished) return;
-
-    finished = true;
-
+    if(finished)return;
+    finished=true;
     clearTimeout(timeout);
-    isLoading = false;
-
-    button.disabled = false;
-    button.textContent = "↻ Refresh Data";
-
-    if(script.parentNode){
-      script.parentNode.removeChild(script);
-    }
+    isLoading=false;
+    button.disabled=false;
+    button.textContent="↻ Refresh Data";
+    if(script.parentNode)script.parentNode.removeChild(script);
   }
 
-  const timeout = setTimeout(function(){
-
+  const timeout=setTimeout(()=>{
     finish();
-
-    message.textContent =
-      "Waktu koneksi habis. Periksa akses Google Sheets.";
-
-    message.className = "loading error";
-
-    status.textContent = "Gagal terhubung";
-    dot.style.background = "#e53935";
-
+    message.textContent="Waktu koneksi habis. Periksa akses Google Sheets.";
+    message.className="loading error";
+    status.textContent="Gagal terhubung";
+    dot.style.background="#e53935";
   },30000);
 
-  window.google = window.google || {};
-  window.google.visualization =
-    window.google.visualization || {};
+  window.google=window.google||{};
+  window.google.visualization=window.google.visualization||{};
+  window.google.visualization.Query=window.google.visualization.Query||{};
 
-  window.google.visualization.Query =
-    window.google.visualization.Query || {};
-
-  window.google.visualization.Query.setResponse =
-    function(response){
-
-      finish();
-
-      try{
-
-        if(!response || !response.table){
-          throw new Error("Respons Google Sheets tidak valid.");
-        }
-
-        salesData = parseSheetData(response.table);
-
-        message.textContent =
-          "Data berhasil dimuat: " +
-          numberFormat(salesData.length) +
-          " baris transaksi.";
-
-        message.className = "loading";
-
-        status.textContent = "Data terhubung";
-        dot.style.background = "#159b68";
-
-        renderDashboard();
-
-      }catch(error){
-
-        message.textContent =
-          "Gagal membaca data: " + error.message;
-
-        message.className = "loading error";
-
-        status.textContent = "Data bermasalah";
-        dot.style.background = "#e53935";
-
-      }
-    };
-
-  const url =
-    "https://docs.google.com/spreadsheets/d/" +
-    SPREADSHEET_ID +
-    "/gviz/tq?tqx=out:json&sheet=" +
-    encodeURIComponent(SHEET_NAME);
-
-  script.src = url;
-
-  script.onerror = function(){
-
+  window.google.visualization.Query.setResponse=function(response){
     finish();
 
-    message.textContent =
-      "Google Sheets tidak dapat diakses. Periksa izin dan koneksi internet.";
+    try{
+      if(!response||!response.table){
+        throw new Error("Respons Google Sheets tidak valid.");
+      }
 
-    message.className = "loading error";
+      salesData=parseSheetData(response.table);
 
-    status.textContent = "Gagal terhubung";
-    dot.style.background = "#e53935";
+      message.textContent="Data berhasil dimuat: "+
+        numberFormat(salesData.length)+" baris data.";
 
+      message.className="loading";
+      status.textContent="Data terhubung";
+      dot.style.background="#159b68";
+
+      renderDashboard();
+
+    }catch(error){
+      message.textContent="Gagal membaca data: "+error.message;
+      message.className="loading error";
+      status.textContent="Data bermasalah";
+      dot.style.background="#e53935";
+    }
+  };
+
+  const url="https://docs.google.com/spreadsheets/d/"+
+    SPREADSHEET_ID+
+    "/gviz/tq?tqx=out:json&sheet="+encodeURIComponent(SHEET_NAME);
+
+  script.src=url;
+
+  script.onerror=function(){
+    finish();
+    message.textContent="Google Sheets tidak dapat diakses. Periksa izin dan koneksi internet.";
+    message.className="loading error";
+    status.textContent="Gagal terhubung";
+    dot.style.background="#e53935";
   };
 
   document.head.appendChild(script);
 }
 
-
-/* =================================
-   PARSE GOOGLE SHEETS
-================================= */
+/* PARSE GOOGLE SHEETS */
 
 function parseSheetData(table){
 
-  const headers = (table.cols || []).map(col =>
-    String(col.label || col.id || "")
-      .trim()
-      .toUpperCase()
-      .replace(/[^A-Z0-9]/g,"")
+  const headers=(table.cols||[]).map(col=>
+    String(col.label||col.id||"")
+      .trim().toUpperCase().replace(/[^A-Z0-9]/g,"")
   );
 
-  const rows = table.rows || [];
+  const rows=table.rows||[];
 
   function findColumn(names){
-    return headers.findIndex(header =>
-      names.includes(header)
-    );
+    return headers.findIndex(header=>names.includes(header));
   }
 
-  const nipIndex = findColumn(["NIP"]);
-  const nameIndex = findColumn(["NAMA","NAMASALES"]);
-  const dateIndex = findColumn(["TRANSDATE"]);
-  const receiptIndex = findColumn(["NORECEIPT"]);
-  const articleIndex = findColumn(["ARTICLE"]);
-  const descIndex = findColumn(["DISCNAME"]);
-  const qtyIndex = findColumn(["QTY"]);
+  const nipIndex=findColumn(["NIP"]);
+  const nameIndex=findColumn(["NAMA","NAMASALES"]);
+  const dateIndex=findColumn(["TRANSDATE"]);
+  const receiptIndex=findColumn(["NORECEIPT"]);
+  const articleIndex=findColumn(["ARTICLE"]);
+  const descIndex=findColumn(["DISCNAME"]);
+  const qtyIndex=findColumn(["QTY"]);
 
-  const required = [
+  const required=[
     ["NIP",nipIndex],
     ["NAMA",nameIndex],
     ["NO RECEIPT",receiptIndex],
@@ -1213,336 +516,286 @@ function parseSheetData(table){
     ["QTY",qtyIndex]
   ];
 
-  const missing = required
-    .filter(item => item[1] < 0)
-    .map(item => item[0]);
+  const missing=required.filter(x=>x[1]<0).map(x=>x[0]);
 
   if(missing.length){
-    throw new Error(
-      "Header tidak ditemukan: " + missing.join(", ")
-    );
+    throw new Error("Header tidak ditemukan: "+missing.join(", "));
   }
 
   function getValue(row,index){
-
-    if(index < 0) return "";
-
-    const cell = row.c && row.c[index];
-
-    if(!cell) return "";
-
-    return cell.f !== null && cell.f !== undefined
-      ? cell.f
-      : cell.v;
+    if(index<0)return "";
+    const cell=row.c&&row.c[index];
+    if(!cell)return "";
+    return cell.f!==null&&cell.f!==undefined?cell.f:cell.v;
   }
 
-  return rows.map(row => {
-
-    const rawQty = getValue(row,qtyIndex);
-
-    let qty = Number(rawQty);
+  return rows.map(row=>{
+    const rawQty=getValue(row,qtyIndex);
+    let qty=Number(rawQty);
 
     if(!Number.isFinite(qty)){
-      qty = Number(
-        String(rawQty)
-          .replace(/\./g,"")
-          .replace(",",".")
-      );
+      qty=Number(String(rawQty).replace(/\./g,"").replace(",","."));
     }
 
     return {
-      nip:String(getValue(row,nipIndex) ?? "").trim(),
-      name:String(getValue(row,nameIndex) ?? "").trim(),
-      date:String(getValue(row,dateIndex) ?? "").trim(),
-      receipt:String(getValue(row,receiptIndex) ?? "").trim(),
-      article:String(getValue(row,articleIndex) ?? "").trim(),
-      desc:String(getValue(row,descIndex) ?? "").trim(),
-      qty:Number.isFinite(qty) ? qty : 0
+      nip:String(getValue(row,nipIndex)??"").trim(),
+      name:String(getValue(row,nameIndex)??"").trim(),
+      date:String(getValue(row,dateIndex)??"").trim(),
+      receipt:String(getValue(row,receiptIndex)??"").trim(),
+      article:String(getValue(row,articleIndex)??"").trim(),
+      desc:String(getValue(row,descIndex)??"").trim(),
+      qty:Number.isFinite(qty)?qty:0
     };
 
-  }).filter(item =>
-    item.article !== "" && item.nip !== ""
-  );
+  }).filter(item=>item.article!=="");
 }
 
-
-/* =================================
-   GROUP DATA PER ARTICLE
-================================= */
+/* GROUP DATA PER ARTICLE */
 
 function getArticleRanking(article){
 
-  const matching = salesData.filter(item =>
-    item.article.toLowerCase() === article.toLowerCase()
+  const key=normalizeArticle(article);
+
+  // Cari semua baris berdasarkan ARTICLE,
+  // termasuk baris yang NIP-nya kosong.
+  const matching=salesData.filter(item=>
+    normalizeArticle(item.article)===key
   );
 
-  const grouped = {};
+  const grouped={};
 
-  matching.forEach(item => {
+  matching.forEach(item=>{
 
-    const key = item.nip || item.name;
+    // Data nama barang tetap dibaca meskipun NIP kosong.
+    if(!item.nip)return;
 
-    if(!grouped[key]){
-      grouped[key] = {
+    const salesKey=item.nip;
+
+    if(!grouped[salesKey]){
+      grouped[salesKey]={
         nip:item.nip,
-        name:item.name || item.nip,
+        name:item.name||item.nip,
         qty:0,
         receipts:{}
       };
     }
 
-    grouped[key].qty += item.qty;
+    grouped[salesKey].qty+=item.qty;
 
     if(item.receipt){
-
-      if(!grouped[key].receipts[item.receipt]){
-        grouped[key].receipts[item.receipt] = {
+      if(!grouped[salesKey].receipts[item.receipt]){
+        grouped[salesKey].receipts[item.receipt]={
           qty:0,
           date:item.date
         };
       }
 
-      grouped[key].receipts[item.receipt].qty += item.qty;
+      grouped[salesKey].receipts[item.receipt].qty+=item.qty;
 
-      if(!grouped[key].receipts[item.receipt].date){
-        grouped[key].receipts[item.receipt].date = item.date;
+      if(!grouped[salesKey].receipts[item.receipt].date){
+        grouped[salesKey].receipts[item.receipt].date=item.date;
       }
     }
-
   });
 
-  const ranking = Object.values(grouped)
-    .sort((a,b) => b.qty - a.qty || a.name.localeCompare(b.name));
+  const ranking=Object.values(grouped)
+    .sort((a,b)=>b.qty-a.qty||a.name.localeCompare(b.name));
 
-  // Nama produk diambil dari DISC NAME.
-  // Jika ada beberapa baris, pilih nilai pertama yang tidak kosong.
-  const description =
-    matching.find(item => item.desc && item.desc.trim())?.desc ||
-    "Nama produk belum tersedia";
+  // Ambil DISC NAME dari seluruh baris ARTICLE.
+  const description=
+    matching.find(item=>item.desc.trim()!=="")?.desc||"";
 
   return {
     matching,
     ranking,
     description,
-    totalQty:ranking.reduce((sum,item) => sum + item.qty,0),
-    totalSales:ranking.filter(item => item.qty > 0).length
+    totalQty:ranking.reduce((sum,item)=>sum+item.qty,0),
+    totalSales:ranking.filter(item=>item.qty>0).length
   };
 }
 
-
-/* =================================
-   RENDER DASHBOARD SEMUA ARTICLE
-================================= */
+/* RENDER DASHBOARD */
 
 function renderDashboard(){
 
-  const articles = getArticles();
-  const search = document.getElementById("searchAll")
-    .value.trim().toLowerCase();
+  const articles=getArticles();
+  const search=document.getElementById("searchAll").value.trim().toLowerCase();
+  const grid=document.getElementById("productGrid");
 
-  const grid = document.getElementById("productGrid");
+  let totalQty=0;
+  const totalSalesSet=new Set();
+  let soldArticles=0;
 
-  let totalQty = 0;
-  let totalSalesSet = new Set();
-  let soldArticles = 0;
+  const cards=[];
 
-  const cards = [];
+  articles.forEach(article=>{
 
-  articles.forEach(article => {
+    const data=getArticleRanking(article);
 
-    const data = getArticleRanking(article);
+    totalQty+=data.totalQty;
 
-    totalQty += data.totalQty;
-
-    data.ranking.forEach(item => {
-      if(item.qty > 0){
-        totalSalesSet.add(item.nip || item.name);
-      }
+    data.ranking.forEach(item=>{
+      if(item.qty>0)totalSalesSet.add(item.nip||item.name);
     });
 
-    if(data.totalQty > 0) soldArticles++;
+    if(data.totalQty>0)soldArticles++;
 
-    const searchMatches =
-      !search ||
-      article.toLowerCase().includes(search) ||
-      data.description.toLowerCase().includes(search) ||
-      data.ranking.some(item =>
-        item.name.toLowerCase().includes(search) ||
+    const searchMatches=
+      !search||
+      article.toLowerCase().includes(search)||
+      data.description.toLowerCase().includes(search)||
+      data.ranking.some(item=>
+        item.name.toLowerCase().includes(search)||
         item.nip.toLowerCase().includes(search)
       );
 
-    if(!searchMatches) return;
+    if(!searchMatches)return;
 
-    const filteredRanking = search
-      ? data.ranking.filter(item =>
-          article.toLowerCase().includes(search) ||
-          data.description.toLowerCase().includes(search) ||
-          item.name.toLowerCase().includes(search) ||
-          item.nip.toLowerCase().includes(search)
-        )
-      : data.ranking;
+    const filteredRanking=search?
+      data.ranking.filter(item=>
+        article.toLowerCase().includes(search)||
+        data.description.toLowerCase().includes(search)||
+        item.name.toLowerCase().includes(search)||
+        item.nip.toLowerCase().includes(search)
+      ):data.ranking;
 
-    cards.push({
-      article,
-      data,
-      ranking:filteredRanking
-    });
-
+    cards.push({article,data,ranking:filteredRanking});
   });
 
-  document.getElementById("totalQty").textContent =
-    numberFormat(totalQty);
+  document.getElementById("totalQty").textContent=numberFormat(totalQty);
+  document.getElementById("totalSales").textContent=numberFormat(totalSalesSet.size);
+  document.getElementById("soldArticles").textContent=numberFormat(soldArticles);
+  document.getElementById("totalArticles").textContent=numberFormat(articles.length);
 
-  document.getElementById("totalSales").textContent =
-    numberFormat(totalSalesSet.size);
+  document.getElementById("dashboardInfo").textContent=
+    search?cards.length+" ARTICLE ditemukan":articles.length+" ARTICLE ditampilkan";
 
-  document.getElementById("soldArticles").textContent =
-    numberFormat(soldArticles);
-
-  document.getElementById("totalArticles").textContent =
-    numberFormat(articles.length);
-
-  document.getElementById("dashboardInfo").textContent =
-    search
-      ? cards.length + " ARTICLE ditemukan"
-      : articles.length + " ARTICLE ditampilkan";
-
-  grid.innerHTML = "";
+  grid.innerHTML="";
 
   if(!articles.length){
-
-    grid.innerHTML =
-      '<div class="panel empty" style="grid-column:1/-1">' +
-      'Belum ada ARTICLE. Silakan tambahkan melalui menu ADMIN.' +
-      '</div>';
-
+    grid.innerHTML='<div class="panel empty" style="grid-column:1/-1">Belum ada ARTICLE. Silakan tambahkan melalui menu ADMIN.</div>';
     return;
   }
 
   if(!cards.length){
-
-    grid.innerHTML =
-      '<div class="panel empty" style="grid-column:1/-1">' +
-      'Tidak ada hasil pencarian.' +
-      '</div>';
-
+    grid.innerHTML='<div class="panel empty" style="grid-column:1/-1">Tidak ada hasil pencarian.</div>';
     return;
   }
 
-  cards.forEach(({article,data,ranking}) => {
+  cards.forEach(({article,data,ranking})=>{
 
-    const card = document.createElement("div");
-    card.className = "product-card";
+    const card=document.createElement("div");
+    card.className="product-card";
 
-    const head = document.createElement("div");
-    head.className = "product-head";
+    const head=document.createElement("div");
+    head.className="product-head";
 
-    const top = document.createElement("div");
-    top.className = "product-top";
+    const top=document.createElement("div");
+    top.className="product-top";
 
-    const badge = document.createElement("span");
-    badge.className = "article-badge";
-    badge.textContent = "ARTICLE " + article;
+    const badge=document.createElement("span");
+    badge.className="article-badge";
+    badge.textContent="ARTICLE "+article;
 
-    const total = document.createElement("span");
-    total.className = "product-total";
-    total.textContent = "QTY " + numberFormat(data.totalQty);
+    const total=document.createElement("span");
+    total.className="product-total";
+    total.textContent="QTY "+numberFormat(data.totalQty);
 
     top.appendChild(badge);
     top.appendChild(total);
 
-    const productName = document.createElement("div");
-    productName.className = "product-name";
-    productName.textContent = data.description;
+    const productName=document.createElement("div");
+    productName.className="product-name";
 
-    const meta = document.createElement("div");
-    meta.className = "product-meta";
-    meta.innerHTML =
-      "<span>" + numberFormat(data.totalSales) + " SALES</span>" +
-      "<span>" + Object.keys(data.ranking.reduce((obj,item) => {
+    // Nama barang tetap ditampilkan jika ditemukan.
+    productName.textContent=data.description||"Nama barang belum ditemukan di data sumber";
+
+    const receiptTotal=Object.keys(
+      data.ranking.reduce((obj,item)=>{
         Object.assign(obj,item.receipts);
         return obj;
-      },{})).length + " RECEIPT</span>";
+      },{})
+    ).length;
+
+    const meta=document.createElement("div");
+    meta.className="product-meta";
+    meta.innerHTML=
+      "<span>"+numberFormat(data.totalSales)+" SALES</span>"+
+      "<span>"+numberFormat(receiptTotal)+" RECEIPT</span>";
 
     head.appendChild(top);
     head.appendChild(productName);
     head.appendChild(meta);
-
     card.appendChild(head);
 
-    if(!data.matching.length){
-
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent = "Belum ada penjualan.";
+    // Jika tidak ada transaksi atau QTY = 0.
+    if(data.totalQty<=0||!data.ranking.length){
+      const empty=document.createElement("div");
+      empty.className="empty";
+      empty.textContent="Belum ada penjualan.";
       card.appendChild(empty);
-
       grid.appendChild(card);
       return;
     }
 
-    const table = document.createElement("table");
-    table.className = "sales-table";
+    const table=document.createElement("table");
+    table.className="sales-table";
 
-    const thead = document.createElement("thead");
-    thead.innerHTML =
-      "<tr>" +
-      "<th>RANK</th>" +
-      "<th>SALES / NIP</th>" +
-      "<th>QTY</th>" +
-      "<th>RECEIPT</th>" +
+    const thead=document.createElement("thead");
+    thead.innerHTML=
+      "<tr>"+
+      "<th>RANK</th>"+
+      "<th>SALES / NIP</th>"+
+      "<th>QTY</th>"+
+      "<th>RECEIPT</th>"+
       "</tr>";
 
     table.appendChild(thead);
 
-    const tbody = document.createElement("tbody");
+    const tbody=document.createElement("tbody");
 
-    ranking.forEach((item,index) => {
+    ranking.forEach((item,index)=>{
 
-      const tr = document.createElement("tr");
+      const tr=document.createElement("tr");
 
-      const rankCell = document.createElement("td");
-      const rank = document.createElement("span");
+      const rankCell=document.createElement("td");
+      const rank=document.createElement("span");
 
-      rank.className = "rank " +
-        (index === 0 ? "r1" :
-         index === 1 ? "r2" :
-         index === 2 ? "r3" : "");
+      rank.className="rank "+
+        (index===0?"r1":index===1?"r2":index===2?"r3":"");
 
-      rank.textContent = index + 1;
+      rank.textContent=index+1;
       rankCell.appendChild(rank);
 
-      const nameCell = document.createElement("td");
+      const nameCell=document.createElement("td");
 
-      const name = document.createElement("div");
-      name.className = "sales-name";
-      name.textContent = item.name;
+      const name=document.createElement("div");
+      name.className="sales-name";
+      name.textContent=item.name;
 
-      const nip = document.createElement("div");
-      nip.className = "sales-nip";
-      nip.textContent = item.nip;
+      const nip=document.createElement("div");
+      nip.className="sales-nip";
+      nip.textContent=item.nip;
 
       nameCell.appendChild(name);
       nameCell.appendChild(nip);
 
-      const qtyCell = document.createElement("td");
+      const qtyCell=document.createElement("td");
 
-      const qty = document.createElement("span");
-      qty.className = "qty";
-      qty.textContent = numberFormat(item.qty);
+      const qty=document.createElement("span");
+      qty.className="qty";
+      qty.textContent=numberFormat(item.qty);
 
       qtyCell.appendChild(qty);
 
-      const receiptCell = document.createElement("td");
+      const receiptCell=document.createElement("td");
 
-      const receiptButton = document.createElement("button");
-      receiptButton.className = "receipt-btn";
+      const receiptButton=document.createElement("button");
+      receiptButton.className="receipt-btn";
 
-      const receiptCount = Object.keys(item.receipts).length;
+      receiptButton.textContent=Object.keys(item.receipts).length;
 
-      receiptButton.textContent = receiptCount;
-
-      receiptButton.onclick = () => {
+      receiptButton.onclick=()=>{
         showReceipts(item,article,data.description);
       };
 
@@ -1554,108 +807,88 @@ function renderDashboard(){
       tr.appendChild(receiptCell);
 
       tbody.appendChild(tr);
-
     });
 
-    if(search && ranking.length === 0){
-
-      const tr = document.createElement("tr");
-      tr.innerHTML =
-        '<td colspan="4" class="empty">Sales tidak ditemukan.</td>';
+    if(search&&ranking.length===0){
+      const tr=document.createElement("tr");
+      tr.innerHTML='<td colspan="4" class="empty">Sales tidak ditemukan.</td>';
       tbody.appendChild(tr);
-
     }
 
     table.appendChild(tbody);
     card.appendChild(table);
-
     grid.appendChild(card);
-
   });
-
 }
 
-
-/* =================================
-   DETAIL RECEIPT
-================================= */
+/* DETAIL RECEIPT */
 
 function showReceipts(sales,article,description){
 
-  const modal = document.getElementById("receiptModal");
-  const content = document.getElementById("receiptContent");
+  const modal=document.getElementById("receiptModal");
+  const content=document.getElementById("receiptContent");
 
-  content.innerHTML = "";
+  content.innerHTML="";
 
-  const receipts = Object.entries(sales.receipts)
-    .sort((a,b) => a[0].localeCompare(b[0]));
+  const receipts=Object.entries(sales.receipts)
+    .sort((a,b)=>a[0].localeCompare(b[0]));
 
-  const summary = document.createElement("div");
-  summary.className = "receipt-summary";
+  const summary=document.createElement("div");
+  summary.className="receipt-summary";
 
-  const name = document.createElement("strong");
-  name.textContent = sales.name;
+  const name=document.createElement("strong");
+  name.textContent=sales.name;
 
-  const detail = document.createElement("div");
-  detail.textContent =
-    "NIP: " + sales.nip + " | ARTICLE: " + article;
+  const detail=document.createElement("div");
+  detail.textContent="NIP: "+sales.nip+" | ARTICLE: "+article;
 
-  const product = document.createElement("div");
-  product.textContent = "Produk: " + description;
+  const product=document.createElement("div");
+  product.textContent="Produk: "+(description||"-");
 
-  const total = document.createElement("div");
-  total.style.color = "#159b68";
-  total.style.fontWeight = "bold";
-  total.textContent =
-    "Jumlah receipt: " + numberFormat(receipts.length) +
-    " | Total Qty: " + numberFormat(sales.qty);
+  const total=document.createElement("div");
+  total.style.color="#159b68";
+  total.style.fontWeight="bold";
+  total.textContent="Jumlah receipt: "+numberFormat(receipts.length)+
+    " | Total Qty: "+numberFormat(sales.qty);
 
   summary.appendChild(name);
   summary.appendChild(detail);
   summary.appendChild(product);
   summary.appendChild(total);
-
   content.appendChild(summary);
 
-  const list = document.createElement("div");
-  list.className = "receipt-list";
+  const list=document.createElement("div");
+  list.className="receipt-list";
 
   if(!receipts.length){
-
-    list.innerHTML =
-      '<div class="empty">Tidak ada nomor receipt.</div>';
-
+    list.innerHTML='<div class="empty">Tidak ada nomor receipt.</div>';
   }else{
+    receipts.forEach(([receipt,info],index)=>{
 
-    receipts.forEach(([receipt,info],index) => {
+      const item=document.createElement("div");
+      item.className="receipt-item";
 
-      const item = document.createElement("div");
-      item.className = "receipt-item";
+      const left=document.createElement("div");
 
-      const left = document.createElement("div");
+      const number=document.createElement("div");
+      number.className="receipt-number";
+      number.textContent=(index+1)+". "+receipt;
 
-      const number = document.createElement("div");
-      number.className = "receipt-number";
-      number.textContent = (index + 1) + ". " + receipt;
-
-      const date = document.createElement("div");
-      date.className = "receipt-date";
-      date.textContent = "Tanggal: " + (info.date || "-");
+      const date=document.createElement("div");
+      date.className="receipt-date";
+      date.textContent="Tanggal: "+(info.date||"-");
 
       left.appendChild(number);
       left.appendChild(date);
 
-      const quantity = document.createElement("span");
-      quantity.className = "receipt-qty";
-      quantity.textContent = "Qty: " + numberFormat(info.qty);
+      const quantity=document.createElement("span");
+      quantity.className="receipt-qty";
+      quantity.textContent="Qty: "+numberFormat(info.qty);
 
       item.appendChild(left);
       item.appendChild(quantity);
-
       list.appendChild(item);
-
     });
-
   }
 
   content.appendChild(list);
@@ -1663,72 +896,45 @@ function showReceipts(sales,article,description){
 }
 
 function closeReceipt(){
-  document.getElementById("receiptModal")
-    .classList.remove("show");
+  document.getElementById("receiptModal").classList.remove("show");
 }
 
 function closeModalOutside(event){
-  if(event.target.id === "receiptModal"){
-    closeReceipt();
-  }
+  if(event.target.id==="receiptModal")closeReceipt();
 }
 
-
-/* =================================
-   MODE SCREENSHOT
-================================= */
+/* MODE SCREENSHOT */
 
 function toggleScreenshot(){
 
-  screenshotMode = !screenshotMode;
+  screenshotMode=!screenshotMode;
 
-  document.body.classList.toggle(
-    "screenshot-mode",
-    screenshotMode
-  );
+  document.body.classList.toggle("screenshot-mode",screenshotMode);
 
-  const button = document.querySelector(
-    ".control-row .btn-dark"
-  );
+  const button=document.querySelector(".control-row .btn-dark");
 
-  button.textContent = screenshotMode
-    ? "✕ KELUAR SCREENSHOT"
-    : "⛶ MODE SCREENSHOT";
+  button.textContent=screenshotMode?
+    "✕ KELUAR SCREENSHOT":
+    "⛶ MODE SCREENSHOT";
 
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
+/* SHORTCUT */
 
-/* =================================
-   SHORTCUT
-================================= */
+document.getElementById("articleInput").addEventListener("keydown",function(event){
+  if(event.key==="Enter"&&(event.ctrlKey||event.metaKey)){
+    addArticles();
+  }
+});
 
-document.getElementById("articleInput")
-  .addEventListener("keydown",function(event){
-
-    if(event.key === "Enter" &&
-      (event.ctrlKey || event.metaKey)){
-      addArticles();
-    }
-
-  });
-
-
-/* =================================
-   AUTO REFRESH
-================================= */
+/* AUTO REFRESH */
 
 populateArticles();
 loadData();
 
-// Refresh otomatis setiap 2 menit
 setInterval(function(){
-  if(!isLoading){
-    loadData();
-  }
+  if(!isLoading)loadData();
 },120000);
 
 </script>
